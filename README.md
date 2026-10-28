@@ -68,8 +68,14 @@ powershell -ExecutionPolicy Bypass -File "C:\Efka Engineering System\scripts\ver
   idle-timeout `.wslconfig`, Scheduled Task 9Router, kesehatan gateway, kecocokan pin image
   di **semua** salinan skrip, version control tiap proyek, dan sisa disk.
 
-Ide pakai: daftarkan sebagai Scheduled Task harian, atau panggil dari Skill `efka-system-doctor`
-(bahasa alami: "cek kesiapan sistem").
+Sudah terjadwal otomatis lewat dua Scheduled Task:
+
+| Task | Kapan | Cakupan |
+|---|---|---|
+| `Efka System Doctor` | harian 08:00 | lingkungan + rahasia + drift + repo (tanpa membangunkan WSL) |
+| `Efka System Verify (logon)` | 3 menit setelah logon | semua seksi termasuk gateway 9Router |
+
+Bisa juga dipanggil manual dari Skill `efka-system-doctor` ("cek kesiapan sistem").
 
 ---
 
