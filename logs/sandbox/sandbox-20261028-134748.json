@@ -1,0 +1,31 @@
+﻿{
+    "receipt_id":  "176334aa-a626-45ba-afdb-b8ed6e8775a2",
+    "timestamp":  "2026-10-28T13:47:48",
+    "actor":  "agent/qoder",
+    "tool":  "sandbox-run",
+    "argv":  [
+                 "sh",
+                 "-lc",
+                 "env | grep -c ^EES_SENTINEL= || true"
+             ],
+    "cwd":  "/work",
+    "host_workdir":  "C:\\Efka Engineering System",
+    "mount_mode":  "ro",
+    "image":  "docker.io/library/alpine@sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+    "network":  "none",
+    "limits":  {
+                   "memory_mb":  512,
+                   "cpus":  1,
+                   "pids":  128,
+                   "timeout_s":  60
+               },
+    "exit_code":  0,
+    "duration_ms":  1476,
+    "output":  {
+                   "bytes":  2,
+                   "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                   "excerpt":  "0\n"
+               },
+    "limits_enforced":  true,
+    "verdict":  "pass"
+}
