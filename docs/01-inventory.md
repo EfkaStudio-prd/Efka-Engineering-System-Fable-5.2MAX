@@ -92,6 +92,6 @@ extension tester. Bukan kebutuhan otomatis — lihat peta jalan (`05-roadmap.md`
 | F-03 | `mcp.json` menunjuk node ke folder winget versi-spesifik | MCP clickup mati saat node di-upgrade | ⏳ menunggu keputusan (lihat `03-mcp.md`) |
 | F-04 | plugin security-scan/qoder-context tidak muncul di daftar skill sesi | kemampuan scan & knowledge-plan tak otomatis terpanggil | ⏳ cek setelah restart IDE |
 | F-05 | `C:\9Router_Backup` dan `Default Project` bukan repo git | tanpa riwayat perubahan | ✅ ditutup 28 Okt: 3 repo git (hub + 2 proyek), tag `baseline-20261028` |
-| F-06 | `~\.qoder\mcp-router.json` memuat API key plaintext di folder profil | risiko bocor kalau profil ikut backup/sync | ⏳ atur pengecualian backup |
+| F-06 | `~\.qoder\mcp-router.json` memuat API key plaintext di folder profil | risiko bocor kalau profil ikut backup/sync | ✅ **audit 28 Okt**: `OneDrive\Documents` tidak ada, shell folder Documents = `%USERPROFILE%\Documents` (tidak dialihkan ke OneDrive), dan `.qoder`/`.mcp-auth` berada di luar OneDrive → tidak ada sinkronisasi cloud yang membawa kredensial |
 | F-07 | Ada beberapa ekosistem agen sekaligus (`~\.agents`, `~\.codex`, `~\.ao`, `~\.cloudbase-mcp`) | konten skill bisa dobel & beda versi | ℹ️ dipantau; belum ada konflik nyata |
 | F-08 | Memori AI punya dua entri tumpang tindih soal `.wslconfig` | retrieval noise | ✅ dirapikan hari ini |
