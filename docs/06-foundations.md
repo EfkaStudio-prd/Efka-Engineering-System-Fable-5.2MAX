@@ -54,6 +54,15 @@ tidak ada `git push` tanpa diminta (tidak ada remote yang dikonfigurasi).
 - isi: blok private key, field JSON `apiKey|token|secret|password` dengan nilai panjang,
   AWS access key, Bearer token, dan assignment `password=…` dengan nilai nyata
   (baris berisi `example|contoh|placeholder|<…>` diabaikan)
+- nama kunci ber-prefix juga tertangkap (`db_password=`, `my_token=`, `client_secret=`) lewat
+  regex `[A-Za-z0-9_.-]*(password|passwd|secret|token|api_?key|access_?key|private_?key|client_?secret)\s*[=:]`
+
+Penjaganya bukan sekadar skrip manual: satu implementasi hook hidup di
+`C:\Efka Engineering System\.githooks\pre-commit` dan tiap repo diarahkan lewat
+`git config core.hooksPath "C:/Efka Engineering System/.githooks"`. Commit yang mengandung
+kredensial ditolak — terbukti dengan uji `db_password=…`: commit exit 1, jumlah commit tidak
+bertambah. Bypass yang disadari: `git commit --no-verify`. `verify-all.ps1` ikut memeriksa
+`core.hooksPath` tiap repo supaya guard tidak pernah lepas tanpa ketahuan.
 
 Kredensial yang memang harus ada di mesin ini tetap di luar repo:
 `C:\Users\Pongo\.qoder\mcp-router.json`, `C:\Users\Pongo\.mcp-auth\*_tokens.json`,

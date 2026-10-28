@@ -48,7 +48,7 @@ $textRules = @(
     @{ Name = 'aws access key';    Pattern = 'AKIA[0-9A-Z]{16}' },
     @{ Name = 'bearer token';      Pattern = 'Bearer\s+[A-Za-z0-9_\-\.]{24,}' }
 )
-$assignmentRule = @{ Name = 'secret assignment'; Pattern = '(?im)^\s*(password|passwd|secret|token|api_?key)\s*[=:]\s*[^\s#]{8,}\s*$' }
+$assignmentRule = @{ Name = 'secret assignment'; Pattern = '(?im)^\s*[A-Za-z0-9_.\-]*(password|passwd|secret|token|api_?key|access_?key|private_?key|client_?secret)\s*[=:]\s*[^\s#]{8,}\s*$' }
 $placeholder = '(?i)(example|contoh|placeholder|redacted|xxx|<[^>]+>|\*\*\*|changeme|your[-_]?)'
 
 function Get-Masked([string]$Text) {

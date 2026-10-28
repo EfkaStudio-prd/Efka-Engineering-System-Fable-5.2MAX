@@ -84,6 +84,9 @@ foreach ($repo in $repos) {
     $dirty = @(& git -C $repo status --porcelain 2>$null | Where-Object { $_ })
     $branch = (& git -C $repo rev-parse --abbrev-ref HEAD 2>$null)
     if (-not $branch) { $branch = 'HEAD' }
+    $hp = (& git -C $repo config --get core.hooksPath 2>$null)
+    if (-not $hp) { $repoLines += "WARN $leaf : core.hooksPath unset - secret guard inactive" }
+    elseif ($hp -notmatch 'Efka Engineering System') { $repoLines += "WARN $leaf : hooksPath=$hp" }
     if ($dirty.Count -eq 0) { $repoLines += "OK   $leaf : clean on $branch" }
     else { $repoLines += "WARN $leaf : $($dirty.Count) uncommitted change(s) on $branch" }
 }

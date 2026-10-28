@@ -86,6 +86,9 @@ Ide pakai: daftarkan sebagai Scheduled Task harian, atau panggil dari Skill `efk
    dan isi volume 9Router tidak pernah disalin ke folder ini.
 5. **Idempotent & bisa di-rollback.** Skrip operasional boleh dijalankan ulang; perubahan file
    besar selalu diarsipkan dulu (contoh: `default-project-pre-sync-20261028.zip`).
+6. **Commit dijaga hook.** Ketiga repo memakai `core.hooksPath` ke `.githooks\pre-commit` di
+   folder ini; commit yang mengandung kredensial ditolak otomatis. `git commit --no-verify`
+   hanya untuk kasus yang kamu yakini aman.
 
 ---
 
