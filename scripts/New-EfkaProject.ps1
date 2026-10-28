@@ -14,12 +14,14 @@ param(
     [Parameter(Mandatory = $true)][string]$Path,
     [Parameter(Mandatory = $true)][string]$Name,
     [ValidateSet('generic', 'node', 'python', 'dotnet', 'docs')][string]$Kind = 'generic',
-    [string]$HubRoot = 'C:\Efka Engineering System',
+    [string]$HubRoot = '',
     [switch]$Force,
     [switch]$DryRun
 )
 
-$ErrorActionPreference = 'Stop'
+Stop = 'Stop'
+if ([string]::IsNullOrWhiteSpace($HubRoot)) { $HubRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path }
+$hubScan = Join-Path $HubRoot 'scripts\scan-secrets.ps1'
 
 if ((Test-Path -LiteralPath $Path) -and -not $Force) {
     $existing = @(Get-ChildItem -LiteralPath $Path -Force -ErrorAction SilentlyContinue)
@@ -62,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\check.ps1
 
 ## Referensi sistem
 
-- ``C:\Efka Engineering System\README.md``
+- ``$HubRoot\README.md``
 "@
 
 $check = @"
@@ -78,7 +80,7 @@ param()
 `$fail = 0
 
 Write-Output '== secrets =='
-& powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\Efka Engineering System\scripts\scan-secrets.ps1' -Paths `$PSScriptRoot
+& powershell -NoProfile -ExecutionPolicy Bypass -File '$hubScan' -Paths `$PSScriptRoot
 if (`$LASTEXITCODE -ne 0) { `$fail++ }
 
 Write-Output '== project checks =='

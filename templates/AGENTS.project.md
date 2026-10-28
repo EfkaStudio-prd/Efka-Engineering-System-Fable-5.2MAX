@@ -50,5 +50,5 @@ tidak relevan, jangan biarkan kosong. Target: agen (atau manusia) bisa beroperas
 
 ## 8. Referensi
 
-- Dokumen sistem: `C:\Efka Engineering System\README.md`
-- Pemeriksaan mesin: `C:\Efka Engineering System\scripts\system-doctor.ps1`
+- Dokumen sistem: `<hub>\README.md`
+- Pemeriksaan mesin: `<hub>\scripts\system-doctor.ps1`

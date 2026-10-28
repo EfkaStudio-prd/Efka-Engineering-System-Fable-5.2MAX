@@ -1,263 +1,163 @@
 <#
 .SYNOPSIS
-  Production-readiness doctor for the Efka Engineering System on this laptop.
+  Portable readiness doctor for the Efka Engineering System (any host, any agent).
 .DESCRIPTION
-  Read-only. Checks the toolchain, Qoder plugins, skills, MCP configuration,
-  WSL/9Router runtime, and project hygiene, then prints a status table.
-  Exit code 0 = no FAIL, 1 = at least one FAIL (usable in automation).
-  Re-run it after every IDE update, Node upgrade, or 9Router version change.
-.USAGE
-  powershell -ExecutionPolicy Bypass -File .\scripts\system-doctor.ps1
-  powershell -ExecutionPolicy Bypass -File .\scripts\system-doctor.ps1 -Json
-  powershell -ExecutionPolicy Bypass -File .\scripts\system-doctor.ps1 -SkipWsl
+  Read-only. Checks the toolchain, agent surfaces (Qoder/OpenCode/Claude/Codex),
+  MCP configuration, git repositories, secret-file hygiene, and disk headroom.
+  Exit code 0 = no FAIL, 1 = at least one FAIL.
+.PARAMETER Repos
+  Extra git repositories to check. Default: the hub folder itself plus any
+  sibling folder that already contains a .git directory.
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File .\system-doctor.ps1
+  powershell -ExecutionPolicy Bypass -File .\system-doctor.ps1 -Repos 'C:\work\api','C:\work\web' -Json
 #>
 [CmdletBinding()]
 param(
-    [switch]$Json,
-    [switch]$SkipWsl,
-    [string]$HubRoot = 'C:\Efka Engineering System',
-    [string]$QoderRoot = "$env:USERPROFILE\.qoder",
-    [string]$Distro = 'Ubuntu-24.04'
+    [string[]]$Repos = @(),
+    [string]$HubRoot = '',
+    [switch]$Json
 )
 
 $ErrorActionPreference = 'Continue'
+if ([string]::IsNullOrWhiteSpace($HubRoot)) {
+    $probe = $PSScriptRoot
+    while ($probe -and -not (Test-Path -LiteralPath (Join-Path $probe 'manifest.json'))) {
+        $parentDir = Split-Path $probe -Parent
+        if ($parentDir -eq $probe) { break }
+        $probe = $parentDir
+    }
+    $HubRoot = if ($probe) { $probe } else { (Resolve-Path (Join-Path $PSScriptRoot '..')).Path }
+}
 $results = New-Object System.Collections.ArrayList
 
-function Add-Result {
-    param([string]$Area, [string]$Item, [string]$Status, [string]$Detail)
+function Add-Result([string]$Area, [string]$Item, [string]$Status, [string]$Detail) {
     [void]$results.Add([pscustomobject]@{ Area = $Area; Item = $Item; Status = $Status; Detail = $Detail })
 }
 
-function Convert-ToWslPath([string]$WinPath) {
-    $drv = $WinPath.Substring(0, 1).ToLowerInvariant()
-    return "/mnt/$drv" + ($WinPath.Substring(2).Replace('\', '/'))
+function Resolve-Tool([string[]]$Candidates) {
+    foreach ($c in $Candidates) {
+        if (-not $c) { continue }
+        $cmd = Get-Command $c -ErrorAction SilentlyContinue
+        if ($cmd) { return $cmd.Source }
+        if (Test-Path -LiteralPath $c) { return $c }
+    }
+    return $null
 }
 
-# ---------- 1. Toolchain ----------
-$required = @{ git = 'git'; node = 'node'; npm = 'npm'; python = 'python'; uv = 'uv' }
-# Command plus fallback paths: winget/MSIX installs only reach PATH after a shell restart.
-$optional = [ordered]@{
-    dotnet = @('dotnet')
-    java   = @('java')
-    code   = @('code')
+# ---------- toolchain ----------
+$tools = [ordered]@{
+    git    = @('git')
+    node   = @('node')
+    npm    = @('npm')
+    python = @('python', 'python3')
+    uv     = @('uv')
     pwsh   = @('pwsh', (Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\pwsh.exe'), (Join-Path $env:ProgramFiles 'PowerShell\7\pwsh.exe'))
     jq     = @('jq') + @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages') -Filter 'jq.exe' -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    gh     = @('gh')
+    rg     = @('rg')
+    podman = @('podman')
 }
-foreach ($k in $required.Keys) {
-    $c = Get-Command $required[$k] -ErrorAction SilentlyContinue
-    if ($c) {
-        $ver = switch ($k) {
-            'git'    { (& git --version) }
-            'node'   { (& node --version) }
-            'npm'    { ((& npm --version) -join ' ') }
-            'python' { ((& python --version) -join ' ') }
-            'uv'     { ((& uv --version) -join ' ') }
-        }
-        Add-Result 'toolchain' $k 'OK' $ver
-    }
-    else { Add-Result 'toolchain' $k 'FAIL' 'not on PATH' }
-}
-foreach ($k in $optional.Keys) {
-    $found = $null
-    foreach ($cand in $optional[$k]) {
-        if (-not $cand) { continue }
-        $cmd = Get-Command $cand -ErrorAction SilentlyContinue
-        if ($cmd) { $found = $cmd.Source; break }
-        if (Test-Path -LiteralPath $cand) { $found = $cand; break }
-    }
-    if ($found) {
-        $ver = ''
-        if ($k -eq 'pwsh') { $ver = (& $found -NoProfile -Command '$PSVersionTable.PSVersion.ToString()' 2>$null) }
-        elseif ($k -eq 'jq') { $ver = (& $found --version 2>$null) }
-        $detail = if ($ver) { "$found ($ver)" } else { $found }
-        Add-Result 'toolchain' $k 'OK' $detail
-    }
-    else {
-        # pwsh and jq are part of the documented toolchain (docs/07), so a miss is a WARN.
-        $st = if ($k -in @('pwsh', 'jq')) { 'WARN' } else { 'INFO' }
-        Add-Result 'toolchain' $k $st 'not found (see docs/07-toolchain.md)'
-    }
+$required = @('git')
+foreach ($name in $tools.Keys) {
+    $found = Resolve-Tool $tools[$name]
+    if ($found) { Add-Result 'toolchain' $name 'OK' $found }
+    elseif ($required -contains $name) { Add-Result 'toolchain' $name 'FAIL' 'required but not found' }
+    else { Add-Result 'toolchain' $name 'INFO' 'not installed (optional)' }
 }
 
-# ---------- 2. Qoder plugins ----------
-$plugFile = Join-Path $QoderRoot 'plugins\installed_plugins_v2.json'
-if (Test-Path -LiteralPath $plugFile) {
-    try {
-        $plugins = (Get-Content -LiteralPath $plugFile -Raw | ConvertFrom-Json).plugins
-        foreach ($p in $plugins.PSObject.Properties) {
-            $entry = $p.Value | Select-Object -First 1
-            $st = if ($entry.enabled) { 'OK' } else { 'WARN' }
-            Add-Result 'plugin' $p.Name $st ("v{0} scope={1}" -f $entry.version, $entry.scope)
-        }
-    }
-    catch { Add-Result 'plugin' 'installed_plugins_v2.json' 'FAIL' "parse error: $_" }
+# ---------- agent surfaces ----------
+$surfaces = [ordered]@{
+    'qoder'    = @{ Path = (Join-Path $env:USERPROFILE '.qoder'); Skills = 'skills' }
+    'opencode' = @{ Path = (Join-Path $env:USERPROFILE '.config\opencode'); Skills = 'skills' }
+    'claude'   = @{ Path = (Join-Path $env:USERPROFILE '.claude'); Skills = 'skills' }
+    'codex'    = @{ Path = (Join-Path $env:USERPROFILE '.codex'); Skills = 'skills' }
 }
-else { Add-Result 'plugin' 'installed_plugins_v2.json' 'FAIL' 'missing - Qoder profile not found?' }
-
-# ---------- 3. Skills ----------
-$skillRoots = @{
-    'user'   = (Join-Path $QoderRoot 'skills')
-    'agents' = "$env:USERPROFILE\.agents\skills"
-    'plugin' = (Join-Path $QoderRoot 'plugins\cache')
-}
-foreach ($r in $skillRoots.Keys) {
-    $path = $skillRoots[$r]
-    if (-not (Test-Path -LiteralPath $path)) {
-        $st = if ($r -eq 'user') { 'WARN' } else { 'INFO' }
-        Add-Result 'skill' "$r skills" $st "$path does not exist"
-        continue
+foreach ($name in $surfaces.Keys) {
+    $s = $surfaces[$name]
+    if (-not (Test-Path -LiteralPath $s.Path)) { Add-Result 'agent' $name 'INFO' 'not installed'; continue }
+    $skillDir = Join-Path $s.Path $s.Skills
+    $count = 0
+    if (Test-Path -LiteralPath $skillDir) {
+        $count = @(Get-ChildItem -LiteralPath $skillDir -Recurse -Filter 'SKILL.md' -ErrorAction SilentlyContinue).Count
     }
-    $found = @(Get-ChildItem -LiteralPath $path -Recurse -Filter 'SKILL.md' -ErrorAction SilentlyContinue)
-    $names = ($found | ForEach-Object { $_.Directory.Name } | Sort-Object -Unique) -join ', '
-    $status = if ($found.Count -eq 0) { 'WARN' } else { 'OK' }
-    Add-Result 'skill' "$r skills" $status ("{0}: {1}" -f $found.Count, $names)
+    Add-Result 'agent' $name 'OK' ("config present, {0} skill(s)" -f $count)
 }
 
-# ---------- 4. MCP configuration ----------
-$mcpFile = Join-Path $QoderRoot 'mcp.json'
+# ---------- MCP (Qoder user config, generic) ----------
+$mcpFile = Join-Path $env:USERPROFILE '.qoder\mcp.json'
 if (Test-Path -LiteralPath $mcpFile) {
     try {
         $servers = (Get-Content -LiteralPath $mcpFile -Raw | ConvertFrom-Json).mcpServers
         $names = @($servers.PSObject.Properties.Name)
-        if ($names.Count -eq 0) {
-            Add-Result 'mcp' 'servers' 'INFO' 'none configured'
-        }
+        if ($names.Count -eq 0) { Add-Result 'mcp' 'servers' 'INFO' 'none configured' }
         foreach ($n in $names) {
-            $s = $servers.$n
-            $exe = $s.command
-            if ($exe -and -not (Test-Path -LiteralPath $exe)) {
-                Add-Result 'mcp' $n 'FAIL' "command not found: $exe"
-                continue
+            $cmd = $servers.$n.command
+            if ($cmd -and -not (Test-Path -LiteralPath $cmd) -and -not (Get-Command $cmd -ErrorAction SilentlyContinue)) {
+                Add-Result 'mcp' $n 'FAIL' "command not found: $cmd"
             }
-            $detail = "type=$($s.type) command=$exe"
-            if ($exe -and $exe -match 'WinGet\\Packages\\.*node') {
-                $detail += ' [fragile: pinned to a winget Node folder; breaks on Node upgrade]'
-                Add-Result 'mcp' $n 'WARN' $detail
-            }
-            else { Add-Result 'mcp' $n 'OK' $detail }
+            else { Add-Result 'mcp' $n 'OK' ("type=" + $servers.$n.type) }
         }
     }
     catch { Add-Result 'mcp' 'mcp.json' 'FAIL' "parse error: $_" }
 }
-else { Add-Result 'mcp' 'mcp.json' 'INFO' 'no user MCP config yet' }
+else { Add-Result 'mcp' 'mcp.json' 'INFO' 'no MCP config for this profile' }
 
-$authDir = "$env:USERPROFILE\.mcp-auth"
-$tokens = @(Get-ChildItem -LiteralPath $authDir -Recurse -Filter '*_tokens.json' -ErrorAction SilentlyContinue)
-if ($tokens.Count -gt 0) {
-    $newest = ($tokens | Sort-Object LastWriteTime -Descending | Select-Object -First 1)
-    $ageDays = [int]((Get-Date) - $newest.LastWriteTime).TotalDays
-    $st = if ($ageDays -gt 30) { 'WARN' } else { 'OK' }
-    Add-Result 'mcp' 'oauth tokens' $st ("{0} file(s), newest {1} day(s) old" -f $tokens.Count, $ageDays)
-}
-else { Add-Result 'mcp' 'oauth tokens' 'WARN' 'no cached OAuth tokens - a remote MCP server may never have authorized' }
-
-if (Test-Path -LiteralPath (Join-Path $QoderRoot 'mcp-router.json')) {
-    Add-Result 'mcp' 'secrets' 'INFO' 'mcp-router.json holds a live API key and mcp.json holds tokens - never commit or paste these into shared docs'
-}
-
-# ---------- 5. WSL + 9Router runtime ----------
-if (-not $SkipWsl) {
-    $wslCfg = "$env:USERPROFILE\.wslconfig"
-    if (Test-Path -LiteralPath $wslCfg) {
-        $cfg = [System.IO.File]::ReadAllText($wslCfg)
-        foreach ($key in @('vmIdleTimeout=-1', 'instanceIdleTimeout=-1')) {
-            if ($cfg -match "(?m)^\s*$([regex]::Escape($key))\s*$") {
-                Add-Result 'wsl' $key 'OK' 'present in .wslconfig'
-            }
-            else {
-                Add-Result 'wsl' $key 'FAIL' "missing - the WSL VM will idle-shutdown and take the gateway down. Run C:\9Router_Backup\restore-wslconfig-idle.ps1"
-            }
-        }
-    }
-    else { Add-Result 'wsl' '.wslconfig' 'WARN' 'file missing' }
-
-    $task = Get-ScheduledTask -TaskName '9Router Autostart' -ErrorAction SilentlyContinue
-    if ($task) { Add-Result 'wsl' '9Router Autostart task' 'OK' "state=$($task.State)" }
-    else { Add-Result 'wsl' '9Router Autostart task' 'FAIL' 'not registered - gateway will not start at logon' }
-
-    # Gateway probe (Windows side, through WSL localhost forwarding).
-    $code = (& curl.exe --max-time 8 --silent --output NUL --write-out '%{http_code}' http://localhost:20128/) 2>$null
-    if ($code -in @('200', '307')) { Add-Result '9router' 'gateway http' 'OK' "HTTP $code" }
-    else { Add-Result '9router' 'gateway http' 'WARN' "HTTP '$code' - WSL may simply be stopped (expected when idle by design? run: wsl -d $Distro -- systemctl --user start 9router-podman.service)" }
-
-    # Image pin consistency: live container vs the two script copies.
-    $digest = $null
-    if ($code -in @('200', '307')) {
-        $probe = Join-Path $env:TEMP 'efka-doctor-digest.txt'
-        $unixProbe = Convert-ToWslPath $probe
-        & wsl.exe -d $Distro -- bash -c "podman inspect --format '{{.ImageDigest}}' 9router > '$unixProbe' 2>&1" | Out-Null
-        if (Test-Path -LiteralPath $probe) {
-            $digest = ((Get-Content -LiteralPath $probe -Raw) -join '').Trim()
-            Remove-Item -LiteralPath $probe -Force -ErrorAction SilentlyContinue
-        }
-    }
-    if ($digest -and $digest -match '^sha256:[0-9a-f]{64}$') {
-        Add-Result '9router' 'live image' 'OK' $digest
-        $pinPaths = @(
-            'C:\Users\Pongo\Documents\Default Project\scripts\9router-podman-run.sh',
-            'C:\Users\Pongo\Documents\Default Project\scripts\install-9router-podman.sh',
-            'C:\Users\Pongo\Documents\Default Project\scripts\check-9router-podman.sh',
-            'C:\Users\Pongo\Documents\Default Project\scripts\update-9router-image.sh',
-            'C:\9Router_Backup\files\9router-podman-run.sh',
-            'C:\9Router_Backup\files\install-9router-podman.sh',
-            'C:\9Router_Backup\files\check-9router-podman.sh'
-        )
-        foreach ($pp in $pinPaths) {
-            $leaf = Split-Path $pp -Leaf
-            if (-not (Test-Path -LiteralPath $pp)) { Add-Result '9router' "pin $leaf" 'WARN' "missing $pp"; continue }
-            $txt = [System.IO.File]::ReadAllText($pp)
-            if ($txt.Contains($digest)) { Add-Result '9router' "pin $leaf" 'OK' 'matches live digest' }
-            elseif ($txt -notmatch '@sha256:') {
-                # Parameterized by tag (the updater), so it cannot go stale.
-                Add-Result '9router' "pin $leaf" 'INFO' 'no digest pinned - takes a tag argument'
-            }
-            else { Add-Result '9router' "pin $leaf" 'FAIL' 'pins a different digest - running it would downgrade the service; fix with C:\9Router_Backup\sync-default-project.ps1' }
-        }
-    }
-    elseif (-not $SkipWsl) {
-        Add-Result '9router' 'live image' 'INFO' 'digest unreadable (gateway stopped?)'
-    }
-}
-
-# ---------- 6. Project hygiene ----------
-$projects = @(
-    @{ Path = 'C:\9Router_Backup'; Readme = 'README.md' },
-    @{ Path = 'C:\Users\Pongo\Documents\Default Project'; Readme = 'README.md' },
-    @{ Path = $HubRoot; Readme = 'README.md' }
-)
-foreach ($pj in $projects) {
-    if (-not (Test-Path -LiteralPath $pj.Path)) { Add-Result 'project' $pj.Path 'FAIL' 'missing'; continue }
-    $hasReadme = Test-Path -LiteralPath (Join-Path $pj.Path $pj.Readme)
-    $isRepo = Test-Path -LiteralPath (Join-Path $pj.Path '.git')
-    $st = if ($hasReadme -and $isRepo) { 'OK' } elseif ($hasReadme) { 'WARN' } else { 'FAIL' }
-    $detail = "readme=$hasReadme git=$isRepo"
-    if ($hasReadme -and -not $isRepo) { $detail += ' - no version control: git init recommended' }
-    Add-Result 'project' (Split-Path $pj.Path -Leaf) $st $detail
-}
-
-# ---------- 7. Capacity ----------
-$drive = (Get-PSDrive -Name C)
-$freeGB = [math]::Round(($drive.Free / 1GB), 1)
-$st = if ($freeGB -lt 20) { 'FAIL' } elseif ($freeGB -lt 60) { 'WARN' } else { 'OK' }
-Add-Result 'capacity' 'C: free' $st "$freeGB GB free"
-
-# ---------- Output ----------
-$counts = @($results) | Group-Object Status -AsHashTable
-if (-not $counts) { $counts = @{} }
-foreach ($s in @('FAIL', 'WARN', 'OK', 'INFO')) {
-    $n = 0
-    if ($counts.ContainsKey($s)) { $n = $counts[$s].Count }
-    Write-Output ("{0,-5} {1}" -f $s, $n)
-}
-Write-Output ''
-if ($Json) {
-    ConvertTo-Json -Input @($results) -Depth 4 | Write-Output
-}
+# ---------- repositories ----------
+$repoList = @($HubRoot)
+if ($Repos.Count -gt 0) { $repoList += $Repos }
 else {
-    $results | Format-Table -AutoSize Area, Item, Status, Detail | Out-String -Width 220 | Write-Output
+    $parent = Split-Path $HubRoot -Parent
+    $repoList += @(Get-ChildItem -LiteralPath $parent -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -ne $HubRoot -and (Test-Path -LiteralPath (Join-Path $_.FullName '.git')) } |
+            ForEach-Object { $_.FullName })
 }
-Write-Output ("Doctor finished: {0} check(s), FAIL={1} WARN={2}" -f $results.Count, $(if ($counts.ContainsKey('FAIL')) { $counts['FAIL'].Count } else { 0 }), $(if ($counts.ContainsKey('WARN')) { $counts['WARN'].Count } else { 0 }))
+foreach ($repo in ($repoList | Select-Object -Unique)) {
+    $leaf = Split-Path $repo -Leaf
+    if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
+        Add-Result 'repo' $leaf 'WARN' 'not a git repository (git init recommended)'
+        continue
+    }
+    $probe = @(& git -C $repo rev-parse --is-inside-work-tree 2>$null)
+    if ($probe.Count -eq 0) { Add-Result 'repo' $leaf 'WARN' 'git not usable in this context'; continue }
+    $dirty = @(& git -C $repo status --porcelain 2>$null | Where-Object { $_ })
+    $branch = (& git -C $repo rev-parse --abbrev-ref HEAD 2>$null)
+    if (-not $branch) { $branch = 'HEAD' }
+    $hp = (& git -C $repo config --get core.hooksPath 2>$null)
+    $st = if ($dirty.Count -eq 0) { 'OK' } else { 'WARN' }
+    Add-Result 'repo' $leaf $st ("{0}, {1} change(s), hooksPath={2}" -f $branch, $dirty.Count, $(if ($hp) { $hp } else { 'unset' }))
+}
 
-$failCount = 0
-if ($counts.ContainsKey('FAIL')) { $failCount = $counts['FAIL'].Count }
-exit $(if ($failCount -gt 0) { 1 } else { 0 })
+# ---------- secret files that must never be committed ----------
+$secretNames = @('mcp-router.json', 'initial-password.env', '.env')
+$leaks = @(Get-ChildItem -LiteralPath $HubRoot -Recurse -File -Force -ErrorAction SilentlyContinue |
+        Where-Object { $secretNames -contains $_.Name -and $_.FullName -notmatch '\\\.git\\' })
+if ($leaks.Count -gt 0) {
+    foreach ($l in $leaks) { Add-Result 'secrets' $l.Name 'FAIL' ('credential file inside the hub: ' + $l.FullName) }
+}
+else { Add-Result 'secrets' 'credential files' 'OK' 'none found inside the hub' }
+
+# ---------- capacity ----------
+$driveLetter = (Split-Path $HubRoot -Qualifier).TrimEnd(':')
+$freeGB = 0
+try {
+    $d = Get-PSDrive -Name $driveLetter -ErrorAction Stop
+    $freeGB = [math]::Round(($d.Free / 1GB), 1)
+    $st = if ($freeGB -lt 20) { 'FAIL' } elseif ($freeGB -lt 60) { 'WARN' } else { 'OK' }
+    Add-Result 'capacity' ($driveLetter + ': free') $st ("$freeGB GB free")
+}
+catch { Add-Result 'capacity' 'disk' 'INFO' 'could not read free space' }
+
+Write-Output ''
+if ($Json) { ConvertTo-Json -Input @($results) -Depth 4 | Write-Output }
+else { $results | Format-Table -AutoSize Area, Item, Status, Detail | Out-String -Width 200 | Write-Output }
+
+$counts = @($results) | Group-Object Status -AsHashTable
+$fail = 0; $warn = 0; $ok = 0
+if ($counts) {
+    if ($counts.ContainsKey('FAIL')) { $fail = $counts['FAIL'].Count }
+    if ($counts.ContainsKey('WARN')) { $warn = $counts['WARN'].Count }
+    if ($counts.ContainsKey('OK')) { $ok = $counts['OK'].Count }
+}
+Write-Output ("doctor: OK={0} WARN={1} FAIL={2}" -f $ok, $warn, $fail)
+exit $(if ($fail -gt 0) { 1 } else { 0 })
