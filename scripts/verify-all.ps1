@@ -114,6 +114,16 @@ if (-not $NoLog) {
     ($sections | Format-Table -AutoSize Section, Status, Detail | Out-String -Width 240) |
         Set-Content -LiteralPath $textPath -Encoding UTF8
     Write-Output ("log: {0}" -f $jsonPath)
+
+    # Keep the newest 60 runs (~1 month at two runs per day); logs are ignored by git
+    # but would otherwise grow without bound.
+    $allLogs = @(Get-ChildItem -LiteralPath $logDir -Filter 'verify-*' -File | Sort-Object LastWriteTime -Descending)
+    if ($allLogs.Count -gt 60) {
+        $allLogs | Select-Object -Skip 60 | ForEach-Object {
+            Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
+        }
+        Write-Output ("pruned {0} old log file(s); retention = 60" -f ($allLogs.Count - 60))
+    }
 }
 
 exit $(if ($fail -gt 0) { 1 } else { 0 })

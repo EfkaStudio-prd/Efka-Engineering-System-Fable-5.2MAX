@@ -82,7 +82,9 @@ Dua Scheduled Task menutup dua kebutuhan berbeda:
 | `Efka System Verify (logon)` | 3 menit setelah logon | **semua lima seksi**, termasuk gateway | saat itu WSL sudah dinyalakan `9Router Autostart`, jadi gateway benar-benar terperiksa |
 
 Keduanya berjalan sebagai user yang sama dengan sesi interaktif, tanpa hak admin, dan menulis log
-ke folder yang sama. Gate lengkap pertama yang seluruhnya hijau (28 Okt 2026):
+ke folder yang sama. Retensi log: `verify-all.ps1` menyimpan **60 run terakhir** (≈1 bulan pada
+2 run/hari) lalu memangkas yang lebih tua, jadi folder `logs\` tidak tumbuh tanpa batas.
+Gate lengkap yang hijau (28 Okt 2026, doctor 37 pemeriksaan):
 `doctor OK · secrets OK · drift OK · gateway OK · repos OK`.
 
 Membaca tren:
