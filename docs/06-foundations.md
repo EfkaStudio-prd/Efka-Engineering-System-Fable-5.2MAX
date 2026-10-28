@@ -71,9 +71,19 @@ Kredensial yang memang harus ada di mesin ini tetap di luar repo:
 ## 5. Observabilitas
 
 Setiap eksekusi `verify-all.ps1` menulis `logs\verify-<timestamp>.json` (mesin-baca) dan `.txt`
-(manusia-baca). Scheduled Task **`Efka System Doctor`** menjalankannya harian sehingga tren
-FAIL/WARN terlihat tanpa harus ingat menjalankan manual. Log di-ignore oleh git; yang dilacak
-hanya `logs\.gitkeep`.
+(manusia-baca), jadi tren FAIL/WARN terlihat tanpa harus ingat menjalankan manual. Log di-ignore
+oleh git; yang dilacak hanya `logs\.gitkeep`.
+
+Dua Scheduled Task menutup dua kebutuhan berbeda:
+
+| Task | Kapan | Cakupan | Alasan |
+|---|---|---|---|
+| `Efka System Doctor` | harian 08:00 | doctor + secrets + drift + repos (`-SkipWsl`) | tidak pernah membangunkan WSL hanya untuk memeriksa |
+| `Efka System Verify (logon)` | 3 menit setelah logon | **semua lima seksi**, termasuk gateway | saat itu WSL sudah dinyalakan `9Router Autostart`, jadi gateway benar-benar terperiksa |
+
+Keduanya berjalan sebagai user yang sama dengan sesi interaktif, tanpa hak admin, dan menulis log
+ke folder yang sama. Gate lengkap pertama yang seluruhnya hijau (28 Okt 2026):
+`doctor OK · secrets OK · drift OK · gateway OK · repos OK`.
 
 Membaca tren:
 
