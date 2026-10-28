@@ -96,3 +96,4 @@ nama proyek), `.gitignore` sesuai jenis, `.gitattributes` (EOL aman), `docs\`, `
 | Tidak ada CI remote | gerbang hanya berjalan lokal | tambah workflow saat ada remote GitHub (`gh` sudah terpasang) |
 | Tanpa coverage/test wajib | "selesai" masih bergantung pada test yang ditulis | `check.ps1` per proyek sudah menyediakan kaitnya |
 | OneDrive aktif di profil user | risiko file sensitif ikut tersinkron | pastikan `.qoder`/`.mcp-auth` tidak berada di folder yang disinkronkan (butuh keputusanmu, tidak saya ubah) |
+| Gate dijalankan di dalam sandbox IDE | proses anak (nested `powershell`) bisa diblokir sehingga seksi tampak kosong | jalankan dari terminal biasa atau lewat Scheduled Task; sejak 28 Okt gate menandainya `WARN`, bukan `FAIL` palsu |

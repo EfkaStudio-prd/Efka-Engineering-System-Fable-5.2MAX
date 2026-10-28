@@ -40,6 +40,11 @@ function Invoke-Step {
     }
     $out = @(& powershell -NoProfile -ExecutionPolicy Bypass -File $ScriptPath @Arguments 2>&1 | ForEach-Object { $_.ToString() })
     $code = $LASTEXITCODE
+    if ($null -eq $code -and $out.Count -eq 0) {
+        # Some IDE sandboxes block nested host processes; that is not a system failure.
+        Add-Section $Name 'WARN' 'child produced no output (sandboxed invocation?) - re-run from a normal terminal' @()
+        return
+    }
     $status = if ($code -eq 0) { 'OK' } else { 'FAIL' }
     $summary = ($out | Select-Object -Last 3) -join ' | '
     Add-Section $Name $status ("exit={0}; {1}" -f $code, $summary) $out
@@ -78,6 +83,7 @@ foreach ($repo in $repos) {
     }
     $dirty = @(& git -C $repo status --porcelain 2>$null | Where-Object { $_ })
     $branch = (& git -C $repo rev-parse --abbrev-ref HEAD 2>$null)
+    if (-not $branch) { $branch = 'HEAD' }
     if ($dirty.Count -eq 0) { $repoLines += "OK   $leaf : clean on $branch" }
     else { $repoLines += "WARN $leaf : $($dirty.Count) uncommitted change(s) on $branch" }
 }
