@@ -41,8 +41,8 @@ function Invoke-Step {
     $out = @(& powershell -NoProfile -ExecutionPolicy Bypass -File $ScriptPath @Arguments 2>&1 | ForEach-Object { $_.ToString() })
     $code = $LASTEXITCODE
     if ($null -eq $code -and $out.Count -eq 0) {
-        # Some IDE sandboxes block nested host processes; that is not a system failure.
-        Add-Section $Name 'WARN' 'child produced no output (sandboxed invocation?) - re-run from a normal terminal' @()
+        # Some IDE sandboxes block nested host processes entirely; that is not a system failure.
+        Add-Section $Name 'WARN' 'child process could not start (sandboxed/denied invocation) - re-run from a normal terminal' @()
         return
     }
     $status = if ($code -eq 0) { 'OK' } else { 'FAIL' }
@@ -81,6 +81,13 @@ foreach ($repo in $repos) {
         $failures++
         continue
     }
+    # If git cannot even run here (restricted sandbox), say so instead of pretending
+    # core.hooksPath is unset.
+    $probe = @(& git -C $repo rev-parse --is-inside-work-tree 2>$null)
+    if ($probe.Count -eq 0) {
+        $repoLines += "WARN $leaf : git not usable in this context (sandboxed invocation?)"
+        continue
+    }
     $dirty = @(& git -C $repo status --porcelain 2>$null | Where-Object { $_ })
     $branch = (& git -C $repo rev-parse --abbrev-ref HEAD 2>$null)
     if (-not $branch) { $branch = 'HEAD' }
@@ -109,11 +116,16 @@ if (-not $NoLog) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
     $jsonPath = Join-Path $logDir ("verify-$stamp.json")
     $textPath = Join-Path $logDir ("verify-$stamp.txt")
-    ConvertTo-Json -Input @{ timestamp = (Get-Date).ToString('s'); ok = $ok; warn = $warn; fail = $fail; sections = @($sections) } -Depth 5 |
-        Set-Content -LiteralPath $jsonPath -Encoding UTF8
-    ($sections | Format-Table -AutoSize Section, Status, Detail | Out-String -Width 240) |
-        Set-Content -LiteralPath $textPath -Encoding UTF8
-    Write-Output ("log: {0}" -f $jsonPath)
+    try {
+        ConvertTo-Json -Input @{ timestamp = (Get-Date).ToString('s'); ok = $ok; warn = $warn; fail = $fail; sections = @($sections) } -Depth 5 |
+            Set-Content -LiteralPath $jsonPath -Encoding UTF8 -ErrorAction Stop
+        ($sections | Format-Table -AutoSize Section, Status, Detail | Out-String -Width 240) |
+            Set-Content -LiteralPath $textPath -Encoding UTF8 -ErrorAction Stop
+        Write-Output ("log: {0}" -f $jsonPath)
+    }
+    catch {
+        Write-Output ('log NOT written (access denied in this context): ' + $_.Exception.Message)
+    }
 
     # Keep the newest 60 runs (~1 month at two runs per day); logs are ignored by git
     # but would otherwise grow without bound.
