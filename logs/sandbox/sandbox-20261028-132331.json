@@ -1,0 +1,31 @@
+﻿{
+    "receipt_id":  "e6df0dfc-9c50-4e31-a1f2-77a839fd760e",
+    "timestamp":  "2026-10-28T13:23:31",
+    "actor":  "agent/qoder",
+    "tool":  "sandbox-run",
+    "argv":  [
+                 "sh",
+                 "-lc",
+                 "wget -q -T 3 -O- https://example.com \u003e/dev/null 2\u003e\u00261 \u0026\u0026 exit 9 || exit 0"
+             ],
+    "cwd":  "/work",
+    "host_workdir":  "C:\\Efka Engineering System",
+    "mount_mode":  "ro",
+    "image":  "docker.io/library/alpine@sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+    "network":  "none",
+    "limits":  {
+                   "memory_mb":  512,
+                   "cpus":  1,
+                   "pids":  128,
+                   "timeout_s":  60
+               },
+    "exit_code":  0,
+    "duration_ms":  9743,
+    "output":  {
+                   "bytes":  0,
+                   "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                   "excerpt":  ""
+               },
+    "limits_enforced":  true,
+    "verdict":  "pass"
+}
