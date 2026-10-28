@@ -1,0 +1,5 @@
+# Efka Engineering System
+logs/*.json
+logs/*.txt
+*.bak
+*.tmp
