@@ -109,8 +109,8 @@ nama proyek), `.gitignore` sesuai jenis, `.gitattributes` (EOL aman), `docs\`, `
 
 | Kekurangan | Dampak | Jalan keluar |
 |---|---|---|
-| `pwsh` (PowerShell 7) tidak ada | skrip hanya diuji di PS 5.1; operator `??`, `-Parallel`, `ConvertFrom-Json -AsHashtable` tidak tersedia | `winget install Microsoft.PowerShell` (butuh jaringan + persetujuan) |
-| `jq` tidak ada | olahan JSON di shell WSL kurang nyaman | `sudo apt install jq` di WSL (butuh jaringan) |
+| ~~`pwsh` (PowerShell 7) tidak ada~~ | **selesai 28 Okt**: pwsh 7.6.9 terpasang; skrip sistem tetap kompatibel PS 5.1 agar aman di sesi Task Scheduler | `winget upgrade Microsoft.PowerShell` |
+| ~~`jq` tidak ada~~ | **selesai 28 Okt**: jq 1.8.2 terpasang; dipakai membaca `logs\verify-*.json` | `winget upgrade jqlang.jq` |
 | Tanpa linter/formatter JS-Python di level mesin | gaya kode belum ditegakkan otomatis | tambahkan per proyek (`eslint`, `prettier`, `ruff`) saat proyeknya ada |
 | Tidak ada CI remote | gerbang hanya berjalan lokal | tambah workflow saat ada remote GitHub (`gh` sudah terpasang) |
 | Tanpa coverage/test wajib | "selesai" masih bergantung pada test yang ditulis | `check.ps1` per proyek sudah menyediakan kaitnya |

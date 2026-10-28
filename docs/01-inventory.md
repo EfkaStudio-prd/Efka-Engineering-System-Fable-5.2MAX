@@ -14,6 +14,8 @@ Semua baris di bawah dihasilkan dari perintah nyata, bukan asumsi. Perintah sumb
 | uv / uvx | 0.12.18 (2026-09-22) | dipakai proyek SketchUp MCP |
 | dotnet | `C:\Program Files\dotnet\dotnet.exe` | tersedia |
 | java | Zulu 11 JRE | cukup untuk jalan, bukan build |
+| pwsh (PowerShell 7) | 7.6.9 — `…\WindowsApps\pwsh.exe` | dipasang 28 Okt via winget (MSIX) |
+| jq | 1.8.2 — `…\WinGet\Packages\jqlang.jq_*\jq.exe` | dipasang 28 Okt; PATH efek setelah restart |
 | docker / podman (Windows) | tidak ada | sengaja: kontainer hidup di WSL |
 | code (CLI) | `…\Qoder IDE\bin\code.cmd` | Qoder |
 

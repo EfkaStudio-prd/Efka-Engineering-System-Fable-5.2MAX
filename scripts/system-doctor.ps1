@@ -35,7 +35,14 @@ function Convert-ToWslPath([string]$WinPath) {
 
 # ---------- 1. Toolchain ----------
 $required = @{ git = 'git'; node = 'node'; npm = 'npm'; python = 'python'; uv = 'uv' }
-$optional = @{ dotnet = 'dotnet'; java = 'java'; code = 'code' }
+# Command plus fallback paths: winget/MSIX installs only reach PATH after a shell restart.
+$optional = [ordered]@{
+    dotnet = @('dotnet')
+    java   = @('java')
+    code   = @('code')
+    pwsh   = @('pwsh', (Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\pwsh.exe'), (Join-Path $env:ProgramFiles 'PowerShell\7\pwsh.exe'))
+    jq     = @('jq') + @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages') -Filter 'jq.exe' -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+}
 foreach ($k in $required.Keys) {
     $c = Get-Command $required[$k] -ErrorAction SilentlyContinue
     if ($c) {
@@ -51,9 +58,25 @@ foreach ($k in $required.Keys) {
     else { Add-Result 'toolchain' $k 'FAIL' 'not on PATH' }
 }
 foreach ($k in $optional.Keys) {
-    $c = Get-Command $optional[$k] -ErrorAction SilentlyContinue
-    if ($c) { Add-Result 'toolchain' $k 'OK' $c.Source }
-    else { Add-Result 'toolchain' $k 'INFO' 'not installed (optional)' }
+    $found = $null
+    foreach ($cand in $optional[$k]) {
+        if (-not $cand) { continue }
+        $cmd = Get-Command $cand -ErrorAction SilentlyContinue
+        if ($cmd) { $found = $cmd.Source; break }
+        if (Test-Path -LiteralPath $cand) { $found = $cand; break }
+    }
+    if ($found) {
+        $ver = ''
+        if ($k -eq 'pwsh') { $ver = (& $found -NoProfile -Command '$PSVersionTable.PSVersion.ToString()' 2>$null) }
+        elseif ($k -eq 'jq') { $ver = (& $found --version 2>$null) }
+        $detail = if ($ver) { "$found ($ver)" } else { $found }
+        Add-Result 'toolchain' $k 'OK' $detail
+    }
+    else {
+        # pwsh and jq are part of the documented toolchain (docs/07), so a miss is a WARN.
+        $st = if ($k -in @('pwsh', 'jq')) { 'WARN' } else { 'INFO' }
+        Add-Result 'toolchain' $k $st 'not found (see docs/07-toolchain.md)'
+    }
 }
 
 # ---------- 2. Qoder plugins ----------

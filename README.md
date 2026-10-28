@@ -25,6 +25,8 @@ AI, skrip operasional, dan rencana peningkatan.
 | `docs/03-mcp.md` | kondisi MCP, verifikasi, dan cara menambah server | cek sebelum menambah integrasi |
 | `docs/04-memory-knowledge.md` | aturan memori & knowledge base agen AI | dibaca tiap kali mau mencatat "kenangan" |
 | `docs/05-roadmap.md` | rencana peningkatan bertingkat + keputusan yang butuh persetujuan | eksekusi urut P0 → P1 → P2 |
+| `docs/06-foundations.md` | enam pilar pondasi produksi + daftar kekurangan yang jujur | baca setelah mengubah apa pun |
+| `docs/07-toolchain.md` | katalog tool: fungsi, upgrade, uninstall, dan yang sengaja tidak dipasang | saat menambah/mencabut tool |
 | `scripts/system-doctor.ps1` | pemeriksa kesiapan **lingkungan**, read-only, exit code 1 kalau ada FAIL | lihat §3 |
 | `scripts/verify-all.ps1` | **gerbang produksi**: doctor + secrets + drift + gateway + repos, menulis log | §3 |
 | `scripts/scan-secrets.ps1` | pemindai kredensial ber-keyakinan tinggi (nama file + isi) | dipanggil `verify-all` |
@@ -38,7 +40,7 @@ AI, skrip operasional, dan rencana peningkatan.
 
 | Lapisan | Status | Detail |
 |---|---|---|
-| Toolchain Windows | ✅ | git 2.55, node 24.19, npm 11.17, python 3.13, uv 0.12.18, dotnet, Java 11 JRE |
+| Toolchain Windows | ✅ | git 2.55, node 24.19, npm 11.17, python 3.13, uv 0.12.18, **pwsh 7.6.9**, **jq 1.8.2**, gh, rg, dotnet, Java 11 JRE |
 | Runtime Linux | ✅ | WSL2 (Ubuntu-24.04), podman 4.9.3 rootless, node 22.23, python 3.12 |
 | Qoder plugins | ✅ 5 | better-harness 0.2.9, computer-use 1.0.1, qoder-create-plugin 0.1.0, security-scan 0.9.4, qoder-context 1.0.61 |
 | Skills | ✅ 12 sumber | 5 dari `~/.agents/skills`, 7 dari plugin, + built-in IDE |
