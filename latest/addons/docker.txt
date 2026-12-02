@@ -7,7 +7,7 @@ debconf: delaying package configuration, since apt-utils is not installed
 PASS  L3.max2404.clone  Perintah README: apt install git + git clone ke ~/.ees/src 
 PASS  L3.max2404.root_refused  install.sh menolak dijalankan sebagai root 
 INFO  L3.max2404.sandbox_in_container  Sandbox di dalam container (tergantung izin container, bukan kit) sys.sandbox=PASS install_rc=0
-PASS  L3.max2404.install.rc  install.sh --yes --profile max dari OS kosong: rc 0, 128 detik 
+PASS  L3.max2404.install.rc  install.sh --yes --profile max dari OS kosong: rc 0, 112 detik 
 PASS  L3.max2404.doctor  ees doctor: tidak ada FAIL selain sandbox container 
 PASS  L3.max2404.claude  Claude Code terpasang: 2.1.331 (Claude Code) 
 PASS  L3.max2404.deps  Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz) 
@@ -25,5 +25,5 @@ PASS  L4.max2404.dotnet  dotnet: ilspycmd mendekompilasi DLL uji menjadi C# (ils
 PASS  L4.max2404.kaitai  kaitai: .ksy uji dikompilasi jadi parser Python (kaitai-struct-compiler 0.11) 
 PASS  L4.max2404.android  android: jadx 1.5.7 jalan dengan JDK 
 PASS  L4.max2404.gh  gh: GitHub CLI terpasang (gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)) 
-FAIL  L4.max2404.native  native: Ghidra headless mengimpor biner uji rc=1 ev/.ees/runtime/ghidra/Ghidra/Features/Swift/ghidra_scripts (HeadlessAnalyzer)   INFO  HEADLESS: execution starts (HeadlessAnalyzer)   INFO  Creating proje
+PASS  L4.max2404.native  native: Ghidra headless mengimpor biner uji 
 PASS  L3.max2404.uninstall  install.sh --uninstall: blok PATH dan perintah ees hilang 

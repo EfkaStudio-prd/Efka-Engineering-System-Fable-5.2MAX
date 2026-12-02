@@ -41,12 +41,12 @@ Tidak disentuh: ~/.claude/settings.json, kredensial, proyek yang sudah ada.
   ilspycmd siap: ilspycmd: 9.1.0.7988
 
 == Add-on: kaitai
-  sha256 kaitai-struct-compiler_0.11_all.deb = 28d6b6ec917e394ed41cb6f62169a8f6b584d9a5242cbe0785b0568d95e032ea (belum dipin)
+  checksum cocok: kaitai-struct-compiler_0.11_all.deb
   kaitai-struct-compiler 0.11
 
 == Add-on: android
   memasang lewat apt: default-jdk-headless
-  sha256 jadx-1.5.7.zip = 1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3 (belum dipin)
+  checksum cocok: jadx-1.5.7.zip
   jadx 1.5.7 siap
 
 == Add-on: gh
@@ -54,7 +54,7 @@ Tidak disentuh: ~/.claude/settings.json, kredensial, proyek yang sudah ada.
   gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3). Login: gh auth login
 
 == Add-on: native
-  sha256 ghidra_12.2_PUBLIC_20261016.zip = 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67 (belum dipin)
+  checksum cocok: ghidra_12.2_PUBLIC_20261016.zip
   memasang lewat apt: openjdk-25-jdk-headless
   Ghidra minta JDK 25, memakai /usr/lib/jvm/java-25-openjdk-amd64
   Ghidra siap: ghidra-headless <folder proyek> <nama> -import <file>

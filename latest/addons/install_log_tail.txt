@@ -5,7 +5,7 @@ INFO  Using log config file: jar:file:/home/dev/.ees/runtime/ghidra/Ghidra/Frame
 INFO  Using log file: /home/dev/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
 INFO  Loading user preferences: /home/dev/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
 INFO  Searching for classes... (ClassSearcher)  
-INFO  Class search complete (864 ms) (ClassSearcher)  
+INFO  Class search complete (810 ms) (ClassSearcher)  
 INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
 INFO  Initializing Random Number Generator... (SecureRandomFactory)  
 INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
@@ -14,7 +14,7 @@ INFO  Loaded 112 trusted CA certificates from the OS trust store. (DefaultTrustM
 INFO  Loaded 112 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
 INFO  Starting cache cleanup: /var/tmp/dev-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
 INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
-INFO  Headless startup complete (2720 ms) (AnalyzeHeadless)  
+INFO  Headless startup complete (2333 ms) (AnalyzeHeadless)  
 INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
 INFO  HEADLESS Script Paths:
     /home/dev/.ees/runtime/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
@@ -40,10 +40,10 @@ INFO  HEADLESS Script Paths:
     /home/dev/.ees/runtime/ghidra/Ghidra/Processors/JVM/ghidra_scripts
     /home/dev/.ees/runtime/ghidra/Ghidra/Features/Swift/ghidra_scripts (HeadlessAnalyzer)  
 INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
-INFO  Creating project: /tmp/tmp.kiZ40f5Qhk/smoke (HeadlessAnalyzer)  
-INFO  Creating project: /tmp/tmp.kiZ40f5Qhk/smoke (DefaultProject)  
+INFO  Creating project: /tmp/tmp.F7EwDZD7Pz/smoke (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp.F7EwDZD7Pz/smoke (DefaultProject)  
 INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
-INFO       project: /tmp/tmp.kiZ40f5Qhk/smoke (HeadlessAnalyzer)  
+INFO       project: /tmp/tmp.F7EwDZD7Pz/smoke (HeadlessAnalyzer)  
 INFO  IMPORTING: file:///usr/bin/true (HeadlessAnalyzer)  
 INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
 INFO  Using Language/Compiler: x86:LE:64:default:gcc (ProgramLoader)  
@@ -65,16 +65,16 @@ INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)
 INFO  /true: file created (dev) (LocalFileSystem)  
 INFO  REPORT: Save succeeded for: /true (smoke:/true) (HeadlessAnalyzer)  
 INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
-2026-12-02T03:55:04Z   Ghidra siap: ghidra-headless <folder proyek> <nama> -import <file>
-2026-12-02T03:55:04Z 
-2026-12-02T03:55:04Z == Perintah ees
-2026-12-02T03:55:04Z   ~/.local/bin/ees -> /home/dev/.ees/src/bin/ees
-2026-12-02T03:55:04Z 
-2026-12-02T03:55:04Z == PATH
-2026-12-02T03:55:04Z   blok PATH ditambahkan ke /home/dev/.bashrc (berlaku di terminal baru)
-2026-12-02T03:55:04Z 
-2026-12-02T03:55:04Z == Pemeriksaan akhir (ees doctor)
-2026-12-02T03:55:05Z 
-2026-12-02T03:55:05Z Selesai. Buka terminal baru, lalu:
-2026-12-02T03:55:05Z   ees new proyek-pertama && cd proyek-pertama && claude
-2026-12-02T03:55:05Z   di dalam Claude Code ketik: /ees-start
+2026-12-02T04:09:54Z   Ghidra siap: ghidra-headless <folder proyek> <nama> -import <file>
+2026-12-02T04:09:54Z 
+2026-12-02T04:09:54Z == Perintah ees
+2026-12-02T04:09:54Z   ~/.local/bin/ees -> /home/dev/.ees/src/bin/ees
+2026-12-02T04:09:54Z 
+2026-12-02T04:09:54Z == PATH
+2026-12-02T04:09:54Z   blok PATH ditambahkan ke /home/dev/.bashrc (berlaku di terminal baru)
+2026-12-02T04:09:54Z 
+2026-12-02T04:09:54Z == Pemeriksaan akhir (ees doctor)
+2026-12-02T04:09:54Z 
+2026-12-02T04:09:54Z Selesai. Buka terminal baru, lalu:
+2026-12-02T04:09:54Z   ees new proyek-pertama && cd proyek-pertama && claude
+2026-12-02T04:09:54Z   di dalam Claude Code ketik: /ees-start

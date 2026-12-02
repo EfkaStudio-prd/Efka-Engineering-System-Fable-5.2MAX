@@ -5,4 +5,4 @@
 {"id":"L4.max2404.kaitai","layer":"L4","name":"kaitai: .ksy uji dikompilasi jadi parser Python (kaitai-struct-compiler 0.11)","status":"PASS","critical":false,"detail":""}
 {"id":"L4.max2404.android","layer":"L4","name":"android: jadx 1.5.7 jalan dengan JDK","status":"PASS","critical":false,"detail":""}
 {"id":"L4.max2404.gh","layer":"L4","name":"gh: GitHub CLI terpasang (gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3))","status":"PASS","critical":false,"detail":""}
-{"id":"L4.max2404.native","layer":"L4","name":"native: Ghidra headless mengimpor biner uji","status":"FAIL","critical":false,"detail":"rc=1 ev/.ees/runtime/ghidra/Ghidra/Features/Swift/ghidra_scripts (HeadlessAnalyzer)   INFO  HEADLESS: execution starts (HeadlessAnalyzer)   INFO  Creating project: /tmp/tmp.bDNVZNcedl/gh/smoke (HeadlessAnalyzer)   ERROR Abort due to error: Directory not found: /tmp/tmp.bDNVZNcedl/gh (HeadlessAnalyzer)  "}
+{"id":"L4.max2404.native","layer":"L4","name":"native: Ghidra headless mengimpor biner uji","status":"PASS","critical":false,"detail":""}
