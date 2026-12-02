@@ -1,5 +1,5 @@
 5b4579aebe6a39e7860ee56b162d8642ec5c0a27 .github/workflows/ci.yml
-2806fbec39b0caf5f0bfb705532e68e0a4a939b3 CHANGELOG.md
+82af0c7785fbaaa156ef051c556cd01db555f398 CHANGELOG.md
 3296c1d89a6e68230fbe93fc8d8dc1f725637865 LICENSE
 a459b13798f5642e728f9c0a739544c038b4631d README.md
 9c218192d17986deaae8bc0282631166cebaea34 VERSION
@@ -11,7 +11,7 @@ a459b13798f5642e728f9c0a739544c038b4631d README.md
 ef7d013605aed4263836431d112b03ea26c805a3 addons/kaitai.sh
 0e0f27ad06f9acc0cfa75265beb22fc6e72cab6d addons/native.sh
 bda8abf9ed6a27c4e0432333294a45d879352d25 addons/node.sh
-48ffb3bf387de121e562af2e952f10b5fd56d25a addons/pins.env
+d3024b9f4af1f4058aa4e3bef8a350ceaf74ed5b addons/pins.env
 a7e2a6784693064ca35ef3b36feb06bd656e340c addons/re.sh
 992475d55f10f0efc1062fd64d96e487b33f7f7d bin/ees
 2e2c03ca16fd7b429960875e0e109f81ac1d8514 docs/ACCEPTANCE.md
@@ -94,7 +94,7 @@ b8f2d13d2d6469f2f74d7abdbbb5c288ac31712f tests/fixtures/guard_bash.jsonl
 47f50ad3e5b5eebb63f825cb79a76f020087bd27 tests/l2_cli.py
 8f5de9a7c18972570ef8f79c5f179980fccab88c tests/l2_extra.py
 dd8b97c02a92d3bc5c6901757fa87cc5ca170f57 tests/run.py
-8593705770ef34a6c738c4c4161172c6c4dde122 tools/ci/addons_smoke.sh
+f2a8e9d8468183fcb91b7af239386afeb9b86fc9 tools/ci/addons_smoke.sh
 c1132a07f3f8f74f427d19a0414bad72d2654a76 tools/ci/container.sh
 ead33cf8236bb3ff0123c190789593335b08b84c tools/ci/in_container.sh
 0c5d12cab15ebb12b39428223f6201c8026a0ed3 tools/ci/lib.sh

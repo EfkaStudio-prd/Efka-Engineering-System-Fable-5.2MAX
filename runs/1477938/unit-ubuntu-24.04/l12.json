@@ -1,0 +1,525 @@
+{
+ "suite": "unit",
+ "checks": [
+  {
+   "id": "L1.bash.block",
+   "layer": "L1",
+   "name": "Guard bash: 175 perintah berbahaya diblok",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.bash.allow",
+   "layer": "L1",
+   "name": "Guard bash: 87 perintah wajar tidak diblok",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.files.block",
+   "layer": "L1",
+   "name": "Guard file: 34 akses rahasia atau path terlindungi diblok",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.files.allow",
+   "layer": "L1",
+   "name": "Guard file: 20 akses wajar tidak diblok",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.wrapper.exitcodes",
+   "layer": "L1",
+   "name": "Hook: exit code benar untuk 18 kasus (blok=2, lolos=0, input rusak=blok)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.failclosed.nopython",
+   "layer": "L1",
+   "name": "Hook fail closed: tanpa python3, Bash dan file tool diblok, session tidak",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.failclosed.noguard",
+   "layer": "L1",
+   "name": "Hook fail closed: ees_guard.py hilang, perintah diblok",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.perf",
+   "layer": "L1",
+   "name": "Hook cepat (rata-rata 28 ms per panggilan, batas 800 ms)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.robust",
+   "layer": "L1",
+   "name": "Hook tahan perintah 200 KB dan teks unicode",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.session.memory",
+   "layer": "L1",
+   "name": "SessionStart: status guardrail, isi STATE.md (Now), handoff terakhir dan pengingat compaction masuk konteks",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.session.tamper",
+   "layer": "L1",
+   "name": "SessionStart: setting yang dilemahkan memunculkan GUARDRAIL WARNING",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.status.local",
+   "layer": "L1",
+   "name": "Status guardrail mendeteksi settings.local.json yang membuka sandbox",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.cli.version",
+   "layer": "L2",
+   "name": "ees version",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.files",
+   "layer": "L2",
+   "name": "ees new: proyek berisi file inti kit",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.personalized",
+   "layer": "L2",
+   "name": "ees new: nama proyek masuk ke AGENTS.md",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.exec",
+   "layer": "L2",
+   "name": "ees new: hook bisa dieksekusi",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.git",
+   "layer": "L2",
+   "name": "ees new: repo git dengan commit awal dan working tree bersih",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.manifest",
+   "layer": "L2",
+   "name": "Manifest: hash semua file cocok (55 file)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.nonempty",
+   "layer": "L2",
+   "name": "ees new menolak folder yang sudah berisi",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.noidentity",
+   "layer": "L2",
+   "name": "ees new tanpa identitas git: tidak gagal, memberi petunjuk",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.selftest",
+   "layer": "L2",
+   "name": "ees selftest di proyek baru: ALL PASS",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.green",
+   "layer": "L2",
+   "name": "ees doctor: mesin (stub) dan proyek baru lulus semua cek wajib",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.auth",
+   "layer": "L2",
+   "name": "ees doctor: belum login hanya WARN, bukan FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.text",
+   "layer": "L2",
+   "name": "ees doctor: keluaran teks berakhir dengan SIAP",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.oldclaude",
+   "layer": "L2",
+   "name": "ees doctor: Claude Code terlalu lama = FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.missing",
+   "layer": "L2",
+   "name": "ees doctor: tool yang hilang = FAIL dengan cara memperbaiki",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.gateway",
+   "layer": "L2",
+   "name": "ees doctor: gateway non resmi memunculkan WARN",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.tamper",
+   "layer": "L2",
+   "name": "ees doctor: sandbox dimatikan = FAIL",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.hookedit",
+   "layer": "L2",
+   "name": "ees doctor: hook yang diubah terdeteksi (hash) dan selftest gagal",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.repair",
+   "layer": "L2",
+   "name": "ees init --force memulihkan hook yang diubah",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.merge",
+   "layer": "L2",
+   "name": "ees init di proyek lama: aturan user dipertahankan, kunci keamanan kit menang",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.backup",
+   "layer": "L2",
+   "name": "ees init: setting asli dicadangkan sebelum digabung",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.nooverwrite",
+   "layer": "L2",
+   "name": "ees init: CLAUDE.md milik user tidak ditimpa, versi kit jadi .ees-new, user diberi tahu",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.gitignore_mcp",
+   "layer": "L2",
+   "name": "ees init: .gitignore ditambah tanpa menghapus baris user; .mcp.json user utuh",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.idempotent",
+   "layer": "L2",
+   "name": "ees init dua kali: tidak ada perubahan dan tidak ada cadangan baru",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.badjson",
+   "layer": "L2",
+   "name": "ees init: settings.json rusak tidak ditimpa, pesan jelas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.pending",
+   "layer": "L2",
+   "name": "ees doctor: CLAUDE.md tanpa @AGENTS.md dan .ees-new yang tertunda jadi WARN",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.update",
+   "layer": "L2",
+   "name": "ees update: file kit yang utuh diperbarui, file yang diubah user dibiarkan (+.ees-new), AGENTS.md tidak disentuh",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.update.nomanifest",
+   "layer": "L2",
+   "name": "ees update di folder tanpa kit: ditolak dengan pesan jelas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.confirm",
+   "layer": "L2",
+   "name": "ees uninstall tanpa --yes: tidak menghapus apa pun",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.clean",
+   "layer": "L2",
+   "name": "ees uninstall --yes: file kit hilang, file user dan file yang diubah tetap ada",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.restore",
+   "layer": "L2",
+   "name": "ees uninstall di proyek lama: settings.json, .gitignore dan .mcp.json kembali seperti semula",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.add.list",
+   "layer": "L2",
+   "name": "ees add --list menampilkan semua add-on yang ada skripnya (8)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.add.unknown",
+   "layer": "L2",
+   "name": "ees add <tidak dikenal>: ditolak",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.add.node",
+   "layer": "L2",
+   "name": "ees add node: Node yang cocok dipakai apa adanya dan tercatat",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.re",
+   "layer": "L2",
+   "name": "ees re: Claude Code dibuka dengan --mcp-config re/mcp.re.json",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.re.noproject",
+   "layer": "L2",
+   "name": "ees re di luar proyek: pesan jelas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.lib.node_range",
+   "layer": "L2",
+   "name": "Rentang versi Node untuk REA dihitung benar (16 kasus)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.lib.ver_ge",
+   "layer": "L2",
+   "name": "Perbandingan versi benar",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.help",
+   "layer": "L2",
+   "name": "install.sh --help",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.dryrun",
+   "layer": "L2",
+   "name": "install.sh --dry-run: rencana tampil, tidak ada file yang dibuat",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.badargs",
+   "layer": "L2",
+   "name": "install.sh: opsi, profil dan add-on yang salah ditolak (rc 2)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.noprompt",
+   "layer": "L2",
+   "name": "install.sh tanpa --yes dan tanpa terminal: berhenti, tidak menggantung",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.min",
+   "layer": "L2",
+   "name": "install.sh --yes --profile min (claude dan bwrap stub): ees terpasang, PATH diset, doctor SIAP",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.record",
+   "layer": "L2",
+   "name": "install.json mencatat versi, sumber, profil dan versi Claude",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.link",
+   "layer": "L2",
+   "name": "~/.local/bin/ees bisa dijalankan",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.idempotent",
+   "layer": "L2",
+   "name": "install.sh dijalankan lagi: blok PATH tetap satu, add-on node tercatat",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.log",
+   "layer": "L2",
+   "name": "install.sh menulis log per run",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.notready",
+   "layer": "L2",
+   "name": "install.sh dengan Claude Code lama dan --no-claude: selesai dengan rc 3 dan daftar FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.uninstall",
+   "layer": "L2",
+   "name": "install.sh --uninstall: blok PATH, link dan catatan hilang",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.home",
+   "layer": "L2",
+   "name": "ees doctor di home yang punya ~/.claude/settings.json: bukan proyek, tidak FAIL",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.home_settings",
+   "layer": "L2",
+   "name": "install.sh di home yang sudah punya ~/.claude/settings.json: doctor akhir SIAP",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.keeps_own",
+   "layer": "L2",
+   "name": "ees uninstall: .gitignore dan .mcp.json milik user yang tidak diubah kit tidak ikut terhapus",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.sandbox_names",
+   "layer": "L2",
+   "name": "ees new: .mcp.json kosong ada dan nama penanda sandbox diabaikan git",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.removes_kit_mcp",
+   "layer": "L2",
+   "name": "ees uninstall: .mcp.json dan .gitignore buatan kit ikut dilepas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  }
+ ]
+}
