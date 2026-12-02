@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Add-on native: Ghidra (pinned release) + JDK 21, for native binaries and firmware. Large download (hundreds of MB).
-# Static analysis only. Never flash a device from this machine.
+# Add-on native: Ghidra (pinned release) + the JDK that release asks for, for native binaries and firmware.
+# Large download (hundreds of MB). Static analysis only. Never flash a device from this machine.
 set -u
 ROOT="${EES_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 . "$ROOT/lib/common.sh"
 . "$ROOT/addons/pins.env"
-if dry; then log "  [dry-run] pasang JDK 21, unduh $GHIDRA_ZIP (tag $GHIDRA_TAG) ke $EES_RUNTIME/ghidra"; exit 0; fi
-have javac || apt_install openjdk-21-jdk-headless || { warn "JDK 21 gagal dipasang"; exit 1; }
+if dry; then log "  [dry-run] unduh $GHIDRA_ZIP (tag $GHIDRA_TAG) ke $EES_RUNTIME/ghidra, pasang JDK yang diminta rilis itu"; exit 0; fi
 have unzip || apt_install unzip || exit 1
 d="$EES_RUNTIME/ghidra"
 if [ ! -f "$d/support/analyzeHeadless" ]; then
@@ -18,8 +17,17 @@ if [ ! -f "$d/support/analyzeHeadless" ]; then
   rm -rf "$d" && mv "$top" "$d"
   rm -rf "$t"
 fi
-chmod +x "$d/support/analyzeHeadless" "$d/ghidraRun" 2>/dev/null
-mkdir -p "$EES_BIN"
+jmin="$(sed -n 's/^application\.java\.min=\([0-9]*\).*/\1/p' "$d/Ghidra/application.properties" 2>/dev/null | head -1)"
+jmin="${jmin:-21}"
+jdk_home() { local h; for h in /usr/lib/jvm/java-"$1"-openjdk-*; do [ -x "$h/bin/javac" ] && { echo "$h"; return 0; }; done; return 1; }
+jh="$(jdk_home "$jmin")" || { apt_install "openjdk-$jmin-jdk-headless" && jh="$(jdk_home "$jmin")"; } \
+  || { warn "Ghidra $GHIDRA_TAG minta JDK $jmin, dan paket openjdk-$jmin-jdk-headless tidak bisa dipasang lewat apt"; exit 1; }
+log "  Ghidra minta JDK $jmin, memakai $jh"
+lp="$d/support/launch.properties"
+[ -f "$lp" ] && sed -i '/^JAVA_HOME_OVERRIDE=/d' "$lp"
+printf 'JAVA_HOME_OVERRIDE=%s\n' "$jh" >> "$lp"
+chmod +x "$d/support/analyzeHeadless" "$d/support/launch.sh" "$d/ghidraRun" 2>/dev/null
+mkdir -p "$EES_BIN" && rm -f "$EES_BIN/ghidra-headless"
 printf '#!/usr/bin/env bash\nexec "%s/support/analyzeHeadless" "$@"\n' "$d" > "$EES_BIN/ghidra-headless"
 chmod +x "$EES_BIN/ghidra-headless"
 t="$(mktemp -d)"

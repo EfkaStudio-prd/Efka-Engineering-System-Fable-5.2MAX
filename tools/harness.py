@@ -143,7 +143,7 @@ def run_scenario(sc, proj, out_dir, tag):
     first = next((r for r in mock.log if r["idx"] == 0), None)
     if first and sc.get("save_first"):
         open(os.path.join(d, "first_request.txt"), "w").write("TOOLS: %s\n\n== SYSTEM (head)\n%s\n\n== FIRST USER MESSAGE (head)\n%s\n" %
-                                                             (", ".join(first["tools"]), first.get("system", "")[:3000], first.get("first", "")[:14000]))
+                                                             (", ".join(first["tools"]), first.get("system", "")[:3000], first.get("first", "")[:22000]))
     print("\n".join(lines))
     print("")
 

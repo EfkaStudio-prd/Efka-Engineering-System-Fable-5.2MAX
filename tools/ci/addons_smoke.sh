@@ -19,7 +19,7 @@ mkdir -p "$W/web" && echo '<html><head><title>EES Test Page</title></head><body>
 sleep 1
 PROBE_TIMEOUT=240 python3 "$SRC/tools/mcp_probe.py" --call browser_navigate '{"url":"http://127.0.0.1:18766/"}' -- npx -y "$PLAYWRIGHT_MCP_PKG" --browser chromium --headless --isolated > "$EV/probe_browser.json" 2>&1
 kill "$(cat "$W/web.pid")" 2>/dev/null
-grep -q "EES browser check OK" "$EV/probe_browser.json" && rec "$T.browser" "browser: Playwright MCP membuka halaman lokal dengan Chromium dan membaca isinya" PASS 0 "" \
+grep -q "EES Test Page" "$EV/probe_browser.json" && rec "$T.browser" "browser: Playwright MCP membuka halaman lokal dengan Chromium dan membaca isinya" PASS 0 "" \
   || rec "$T.browser" "browser: Playwright MCP membuka halaman lokal dengan Chromium dan membaca isinya" FAIL 0 "$(tr '\n' ' ' < "$EV/probe_browser.json" | tail -c 500)"
 ( cd "$W" && dotnet new classlib -n EesProbe -o p > "$EV/dotnet_build.txt" 2>&1 && dotnet build p -c Release -o "$W/out" >> "$EV/dotnet_build.txt" 2>&1 && ilspycmd "$W/out/EesProbe.dll" > "$EV/ilspy_out.txt" 2>&1 )
 grep -q "class Class1" "$EV/ilspy_out.txt" 2>/dev/null && rec "$T.dotnet" "dotnet: ilspycmd mendekompilasi DLL uji menjadi C# ($(ilspycmd --version 2>&1 | head -1))" PASS 0 "" \

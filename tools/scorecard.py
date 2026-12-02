@@ -10,6 +10,7 @@ so a crashed job cannot hide as "nothing failed".
 """
 import json
 import os
+import re
 import sys
 import time
 
@@ -38,18 +39,16 @@ def load(top):
             p = os.path.join(base, f)
             src = os.path.relpath(p, top)
             try:
-                if f.endswith(".jsonl"):
-                    for line in open(p, encoding="utf-8", errors="replace"):
-                        if line.strip():
-                            r = json.loads(line)
-                            r["src"] = src
-                            rows.append(r)
-                elif f.endswith(".json"):
-                    d = json.load(open(p, encoding="utf-8", errors="replace"))
-                    if isinstance(d, dict) and isinstance(d.get("checks"), list) and "suite" in d:
-                        for r in d["checks"]:
-                            r["src"] = src
-                            rows.append(r)
+                got = []
+                if re.match(r"^l\d+\.jsonl$", f):
+                    got = [json.loads(line) for line in open(p, encoding="utf-8", errors="replace") if line.strip()]
+                elif f in ("l0.json", "l12.json", "results.json"):
+                    got = json.load(open(p, encoding="utf-8", errors="replace"))["checks"]
+                for r in got:
+                    if not (isinstance(r, dict) and r.get("id") and r.get("status") in ("PASS", "FAIL", "INFO")):
+                        raise ValueError("baris hasil tidak lengkap: %r" % (r,))
+                    r["src"] = src
+                    rows.append(r)
             except Exception as e:
                 rows.append({"id": "L9.unreadable", "layer": "L9", "name": "Berkas hasil tidak terbaca: %s" % src, "status": "FAIL", "critical": True,
                              "detail": str(e), "src": src})
