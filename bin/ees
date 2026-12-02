@@ -183,6 +183,7 @@ def install_kit(proj, force=False):
         dst = os.path.join(proj, rel)
         new = rd(src)
         if rel in MERGERS:
+            pre = bool(old[rel].get("preexisting")) if rel in old else os.path.exists(dst)
             if os.path.exists(dst):
                 cur = rd(dst)
                 merged = MERGERS[rel](cur, new)
@@ -195,7 +196,7 @@ def install_kit(proj, force=False):
             else:
                 wr(dst, new)
                 rep["added"].append(rel)
-            files[rel] = {"sha256": sha(rd(dst)), "mode": "merge"}
+            files[rel] = {"sha256": sha(rd(dst)), "mode": "merge", "preexisting": pre}
             continue
         if not os.path.exists(dst):
             wr(dst, new)
@@ -331,6 +332,8 @@ def cmd_uninstall(a):
         if info.get("mode") == "merge" and orig:
             wr(dst, rd(orig))
             restored.append(rel)
+        elif info.get("mode") == "merge" and info.get("preexisting"):
+            kept.append(rel)
         elif sha(rd(dst)) == info.get("sha256"):
             os.remove(dst)
             removed.append(rel)

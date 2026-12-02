@@ -15,3 +15,14 @@ build/
 .venv/
 __pycache__/
 .DS_Store
+# Names the Claude Code sandbox shows inside the project while a command runs. They are placeholders, not real files.
+.bash_profile
+.bashrc
+.profile
+.zprofile
+.zshrc
+.gitconfig
+.gitmodules
+.ripgreprc
+.idea
+.vscode

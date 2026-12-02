@@ -13,13 +13,8 @@ pw="$(npm view "$PLAYWRIGHT_MCP_PKG" dependencies.playwright 2>> "$EES_LOG" | tr
 [ -n "$pw" ] || { warn "versi playwright di dalam $PLAYWRIGHT_MCP_PKG tidak terbaca"; exit 1; }
 log "  memasang Chromium untuk playwright $pw (ruang user, ~/.cache/ms-playwright)"
 timeout 900 npx -y "playwright@$pw" install chromium >> "$EES_LOG" 2>&1 || { warn "unduhan Chromium gagal"; exit 1; }
-deps="$(timeout 120 npx -y "playwright@$pw" install-deps --dry-run chromium 2>> "$EES_LOG" | grep -o 'apt-get install -y[^"]*' | head -1 \
-        | sed -e 's/apt-get install -y//' -e 's/--no-install-recommends//')"
-if [ -n "$deps" ]; then
-  # shellcheck disable=SC2086
-  apt_install $deps || warn "pustaka sistem Chromium belum lengkap; browser mungkin tidak bisa start"
-else
-  warn "daftar pustaka sistem Chromium tidak terbaca; kalau browser gagal start jalankan: npx playwright@$pw install-deps chromium"
-fi
+log "  memasang pustaka sistem Chromium lewat apt (bisa minta password sudo)"
+timeout 900 npx -y "playwright@$pw" install-deps chromium >> "$EES_LOG" 2>&1 \
+  || { warn "pustaka sistem Chromium gagal dipasang. Jalankan sendiri: npx -y playwright@$pw install-deps chromium"; exit 1; }
 log "  Playwright MCP siap ($PLAYWRIGHT_MCP_PKG, playwright $pw)"
 ees_record addon "browser=${PLAYWRIGHT_MCP_PKG##*@}"
