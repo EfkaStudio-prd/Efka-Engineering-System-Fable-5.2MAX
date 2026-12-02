@@ -14,8 +14,8 @@ Managed settings (remote): not fetched — no usable credentials for the setting
 Organization policy: not fetched: no API key or claude.ai sign-in for the policy lookup (apiKeyHelper keys are not used for it)
 
 API connectivity
-- API (api.anthropic.com): answered HTTP 200 in 83 ms
-- Sign-in (platform.claude.com): answered HTTP 200 in 111 ms
+- API (api.anthropic.com): answered HTTP 200 in 93 ms
+- Sign-in (platform.claude.com): answered HTTP 200 in 122 ms
 - ANTHROPIC_BASE_URL: not set · NODE_EXTRA_CA_CERTS: not set · CLAUDE_CODE_CLIENT_CERT: not set
 
 Remote Control

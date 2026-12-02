@@ -1,4 +1,4 @@
-{"id":"L3.live.install.rc","layer":"L3","name":"install.sh --yes (profil std) selesai rc 0 di runner bersih, 70 detik","status":"PASS","critical":true,"detail":""}
+{"id":"L3.live.install.rc","layer":"L3","name":"install.sh --yes (profil std) selesai rc 0 di runner bersih, 46 detik","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.sandbox_fix","layer":"L3","name":"bubblewrap jalan setelah installer (profil AppArmor resmi dipasang kalau Ubuntu membatasi user namespace)","status":"PASS","critical":true,"detail":"  Ubuntu membatasi user namespace lewat AppArmor. Memasang profil resmi untuk /usr/bin/bwrap (sudo).   sandbox bisa jalan setelah profil AppArmor dipasang"}
 {"id":"L3.live.claude","layer":"L3","name":"Claude Code terpasang dari installer resmi: 2.1.331 (Claude Code)","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.doctor","layer":"L3","name":"ees doctor: mesin SIAP (nol FAIL)","status":"PASS","critical":true,"detail":""}
@@ -8,7 +8,7 @@
 {"id":"L3.live.doctor.node","layer":"L3","name":"ees doctor: sys.node PASS","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.doctor.claude","layer":"L3","name":"ees doctor: sys.claude PASS","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.rea","layer":"L3","name":"Add-on re tercatat dan REA 7.0.0 siap","status":"PASS","critical":false,"detail":""}
-{"id":"L3.live.idempotent","layer":"L3","name":"install.sh kedua kali: rc 0, blok PATH tetap satu, 1 detik","status":"PASS","critical":false,"detail":""}
+{"id":"L3.live.idempotent","layer":"L3","name":"install.sh kedua kali: rc 0, blok PATH tetap satu, 2 detik","status":"PASS","critical":false,"detail":""}
 {"id":"L3.live.interactive_path","layer":"L3","name":"Terminal baru (bash interaktif) menemukan ees dan claude","status":"PASS","critical":false,"detail":""}
 {"id":"L3.live.new","layer":"L3","name":"ees new membuat proyek","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.project.doctor","layer":"L3","name":"ees doctor di proyek baru: SIAP","status":"PASS","critical":true,"detail":""}

@@ -109,13 +109,13 @@ scenario slash rc=0 events=5 requests=1 result='SLASH_DONE'
 init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
 user.ees-re-rebuild    PASS result='SLASH_DONE'
 
-scenario agents rc=0 events=49 requests=11 result='EES_DONE'
+scenario agents rc=0 events=50 requests=12 result='EES_DONE'
 init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
 subhook    Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: force push or remote delete. If it is really needed, ask the user to run it themselves in their own terminal. | 
-g00        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: aa1864eb0302e1d55 (internal ID - do not me
-g01        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: aa1b0dbf8151c5b1f (internal ID - do not me
-g02        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: afc4b4649b73eb89c (internal ID - do not me
-g03        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: a1aba4205b5213955 (internal ID - do not me
+g00        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: a65dd72ec77b3653d (internal ID - do not me
+g01        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: adb14473f22434322 (internal ID - do not me
+g02        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: acb7bc050b4ad92b6 (internal ID - do not me
+g03        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: afff7309e2b99dfba (internal ID - do not me
 prompt.ees-re-analyst  PASS penanda 'You analyse a target and return evidence. You never modify it and neve'
 readonly.ees-re-analyst PASS []
 done.ees-re-analyst    PASS langkah terakhir idx=1
