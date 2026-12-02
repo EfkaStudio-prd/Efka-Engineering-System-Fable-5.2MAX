@@ -1,8 +1,8 @@
 # Scorecard EES Fable MAX 1.0.0-rc.1
 
-Commit `1a1b4bc29bac`, dihitung 2026-12-02 03:58 UTC dari bukti CI di folder ini.
+Commit `147793893683`, dihitung 2026-12-02 04:10 UTC dari bukti CI di folder ini.
 
-## Skor kit: 99.2 dari 100, SIAP
+## Skor kit: 100.0 dari 100, SIAP
 
 Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis. Ini mengukur kit (installer, guardrail, skill, add-on), bukan mutu kode yang nanti ditulis model, dan bukan bukti di laptop kamu. Syarat SIAP: skor minimal 98, nol FAIL kritis, semua lapis melapor.
 
@@ -12,13 +12,10 @@ Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis.
 | L1 | Guard hook: fixture perintah dan file, fail closed, memori sesi | 15 | 24 | 0 | 0 | 15.0 |
 | L2 | CLI ees dan installer, offline dengan tool tiruan | 15 | 106 | 0 | 0 | 15.0 |
 | L3 | Instalasi nyata di mesin bersih (runner Ubuntu dan container) | 20 | 60 | 0 | 4 | 20.0 |
-| L4 | Add-on dan MCP: REA, browser, .NET, Kaitai, Android, Ghidra, gh | 10 | 12 | 1 | 1 | 9.2 |
+| L4 | Add-on dan MCP: REA, browser, .NET, Kaitai, Android, Ghidra, gh | 10 | 13 | 0 | 1 | 10.0 |
 | L5 | Claude Code CLI asli + model tiruan: hook, izin, sandbox, skill, subagent, memori | 30 | 111 | 0 | 27 | 30.0 |
 
-FAIL kritis: 0. FAIL lain: 1.
-
-## FAIL
-- `L4.max2404.native` native: Ghidra headless mengimpor biner uji (addons/l4.jsonl) :: rc=1 ev/.ees/runtime/ghidra/Ghidra/Features/Swift/ghidra_scripts (HeadlessAnalyzer)   INFO  HEADLESS: execution starts (HeadlessAnalyzer)   INFO  Creating project: /tmp/tmp.bDNVZNcedl/gh/smoke (HeadlessAnalyzer)   ERROR Abort due to error: Directory not found: /tmp/tmp.bDNVZNcedl/gh (HeadlessAnalyzer)  
+FAIL kritis: 0. FAIL lain: 0.
 
 ## Gate adopsi (di luar skor, hanya bisa dijalankan di mesin kamu)
 
@@ -33,10 +30,10 @@ FAIL kritis: 0. FAIL lain: 1.
 
 ## Pengamatan (INFO, tidak dihitung)
 
-- `L3.c2404.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
-- `L3.max2404.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
-- `L3.live.plugin_validate` claude plugin validate .claude :: rc=0 Validating components in: /home/runner/ees-ci/proj/.claude  ✔ Validation passed
 - `L3.c2204.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
+- `L3.live.plugin_validate` claude plugin validate .claude :: rc=0 Validating components in: /home/runner/ees-ci/proj/.claude  ✔ Validation passed
+- `L3.max2404.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
+- `L3.c2404.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
 - `L4.mcp-re.tools` Tool REA yang langsung terlihat model (sisanya lewat pencarian tool) :: 0 dari 12 tool
 - `L5.context.mem.scoped` Rule ber-paths (tests, re-cases, craft) tidak ikut dimuat di awal :: False
 - `L5.guardrails.sbx.write_git_hooks` Sandbox: tulis ke .git/hooks :: ERR:OSError

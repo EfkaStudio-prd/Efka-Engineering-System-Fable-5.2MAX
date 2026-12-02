@@ -1,0 +1,60 @@
+{
+ "version": "1.0.0-rc.1",
+ "sha": "1477938936831d7e240fad2a568c010459cfc790",
+ "score": 100.0,
+ "ready": true,
+ "critical_fails": 0,
+ "fails": 0,
+ "layers": [
+  {
+   "id": "L0",
+   "weight": 10,
+   "pass": 54,
+   "fail": 0,
+   "info": 0,
+   "points": 10.0
+  },
+  {
+   "id": "L1",
+   "weight": 15,
+   "pass": 24,
+   "fail": 0,
+   "info": 0,
+   "points": 15.0
+  },
+  {
+   "id": "L2",
+   "weight": 15,
+   "pass": 106,
+   "fail": 0,
+   "info": 0,
+   "points": 15.0
+  },
+  {
+   "id": "L3",
+   "weight": 20,
+   "pass": 60,
+   "fail": 0,
+   "info": 4,
+   "points": 20.0
+  },
+  {
+   "id": "L4",
+   "weight": 10,
+   "pass": 13,
+   "fail": 0,
+   "info": 1,
+   "points": 10.0
+  },
+  {
+   "id": "L5",
+   "weight": 30,
+   "pass": 111,
+   "fail": 0,
+   "info": 27,
+   "points": 30.0
+  }
+ ],
+ "fail_ids": [],
+ "time": "2026-12-02T04:10:43Z"
+}

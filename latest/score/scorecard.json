@@ -1,10 +1,10 @@
 {
  "version": "1.0.0-rc.1",
- "sha": "1a1b4bc29bac0266fb7e723343f07416dd1dad29",
- "score": 99.23,
+ "sha": "1477938936831d7e240fad2a568c010459cfc790",
+ "score": 100.0,
  "ready": true,
  "critical_fails": 0,
- "fails": 1,
+ "fails": 0,
  "layers": [
   {
    "id": "L0",
@@ -41,10 +41,10 @@
   {
    "id": "L4",
    "weight": 10,
-   "pass": 12,
-   "fail": 1,
+   "pass": 13,
+   "fail": 0,
    "info": 1,
-   "points": 9.23
+   "points": 10.0
   },
   {
    "id": "L5",
@@ -55,8 +55,6 @@
    "points": 30.0
   }
  ],
- "fail_ids": [
-  "L4.max2404.native"
- ],
- "time": "2026-12-02T03:58:05Z"
+ "fail_ids": [],
+ "time": "2026-12-02T04:10:43Z"
 }
