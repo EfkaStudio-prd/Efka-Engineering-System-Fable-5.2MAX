@@ -7,7 +7,7 @@
    "id": "sys.os",
    "name": "Sistem operasi",
    "status": "PASS",
-   "detail": "Linux (7.0.0-1020-azure)",
+   "detail": "Linux (7.0.0-1018-aws)",
    "fix": ""
   },
   {
@@ -42,7 +42,7 @@
    "id": "sys.auth",
    "name": "Login Claude",
    "status": "WARN",
-   "detail": "{",
+   "detail": "belum login",
    "fix": "Jalankan `claude`, lalu /login"
   },
   {
@@ -84,14 +84,14 @@
    "id": "sys.ram",
    "name": "RAM",
    "status": "PASS",
-   "detail": "7.7 GB",
+   "detail": "7.6 GB",
    "fix": ""
   },
   {
    "id": "sys.disk",
    "name": "Ruang disk",
    "status": "PASS",
-   "detail": "12.2 GB bebas",
+   "detail": "15.7 GB bebas",
    "fix": ""
   },
   {
@@ -109,53 +109,18 @@
    "fix": ""
   },
   {
-   "id": "proj.manifest",
-   "name": "Manifest kit",
-   "status": "WARN",
-   "detail": "tidak terbaca ([Errno 2] No such file or directory: '/home/runner/.ees/manifest.json')",
-   "fix": "ees init"
-  },
-  {
-   "id": "proj.guardrails",
-   "name": "Guardrail (hook, sandbox, bypass mati)",
-   "status": "FAIL",
-   "detail": "guard tidak bisa dimuat: [Errno 2] No such file or directory: '/home/runner/.claude/hooks/ees_guard.py'",
-   "fix": "ees init --force"
-  },
-  {
-   "id": "proj.selftest",
-   "name": "Uji guard (0 fixture)",
-   "status": "FAIL",
-   "detail": "guard tidak bisa dimuat: [Errno 2] No such file or directory: '/home/runner/.claude/hooks/ees_guard.py'",
-   "fix": "ees selftest"
-  },
-  {
-   "id": "proj.agents_md",
-   "name": "AGENTS.md",
-   "status": "WARN",
-   "detail": "tidak ada",
-   "fix": "ees init"
-  },
-  {
-   "id": "proj.claude_md",
-   "name": "CLAUDE.md mengimpor AGENTS.md",
-   "status": "WARN",
-   "detail": "tidak",
-   "fix": "Tambahkan baris `@AGENTS.md` di CLAUDE.md"
-  },
-  {
-   "id": "proj.git",
-   "name": "Repo git",
-   "status": "WARN",
-   "detail": "",
-   "fix": "git init"
+   "id": "proj.none",
+   "name": "Proyek",
+   "status": "INFO",
+   "detail": "/home/runner bukan proyek EES",
+   "fix": "ees new <nama>  atau  ees init"
   }
  ],
  "summary": {
   "PASS": 12,
-  "WARN": 6,
-  "FAIL": 2,
-  "INFO": 1
+  "WARN": 2,
+  "FAIL": 0,
+  "INFO": 2
  },
- "ready": false
+ "ready": true
 }

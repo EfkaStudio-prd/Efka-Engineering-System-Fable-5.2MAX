@@ -3,4 +3,4 @@ init: mode=acceptEdits sandbox=True mcp=[{"name": "playwright", "status": "conne
 w1         mcp__playwright__browser_navigate want=ran            decision=accept source=config kind=None error=False :: ### Ran Playwright code | ```js | await page.goto('http://127.0.0.1:18765/'); | ``` | ### Page | - Page URL: http://127.0.0.1:18765/ | - Page Title: EES Test Page | - Console: 1 errors, 0 warnings | ### Snapshot | - [Snapshot](.playwright
 connected              PASS {"playwright": "connected"}
 
-2 checks: 1 PASS, 1 FAIL, 0 INFO
+2 checks: 2 PASS, 0 FAIL, 0 INFO

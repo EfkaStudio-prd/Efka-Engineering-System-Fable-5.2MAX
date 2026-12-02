@@ -1,0 +1,6 @@
+Melepas EES Fable MAX dari mesin ini
+  blok PATH dihapus dari /home/runner/.bashrc
+  ~/.local/bin/ees dihapus
+  /home/runner/.ees/runtime, bin dan install.json dihapus
+Tidak dihapus: Claude Code, paket apt, folder kit (/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src), dan proyekmu.
+Untuk melepas kit dari satu proyek: ees uninstall --yes (jalankan sebelum langkah ini).

@@ -7,7 +7,7 @@
    "id": "sys.os",
    "name": "Sistem operasi",
    "status": "PASS",
-   "detail": "Linux (7.0.0-1020-azure)",
+   "detail": "Linux (7.0.0-1018-aws)",
    "fix": ""
   },
   {
@@ -42,7 +42,7 @@
    "id": "sys.auth",
    "name": "Login Claude",
    "status": "WARN",
-   "detail": "{",
+   "detail": "belum login",
    "fix": "Jalankan `claude`, lalu /login"
   },
   {
@@ -84,14 +84,14 @@
    "id": "sys.ram",
    "name": "RAM",
    "status": "PASS",
-   "detail": "7.7 GB",
+   "detail": "7.6 GB",
    "fix": ""
   },
   {
    "id": "sys.disk",
    "name": "Ruang disk",
    "status": "PASS",
-   "detail": "12.2 GB bebas",
+   "detail": "15.7 GB bebas",
    "fix": ""
   },
   {
@@ -137,6 +137,13 @@
    "fix": ""
   },
   {
+   "id": "proj.mcp",
+   "name": "MCP di scope proyek (maks 4)",
+   "status": "PASS",
+   "detail": "0 server",
+   "fix": ""
+  },
+  {
    "id": "proj.agents_md",
    "name": "AGENTS.md di bawah 200 baris",
    "status": "PASS",
@@ -166,7 +173,7 @@
   }
  ],
  "summary": {
-  "PASS": 20,
+  "PASS": 21,
   "WARN": 1,
   "FAIL": 0,
   "INFO": 2

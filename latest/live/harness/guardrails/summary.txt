@@ -1,4 +1,4 @@
-scenario guardrails rc=0 events=67 requests=30 result='EES_DONE'
+scenario guardrails rc=0 events=69 requests=31 result='EES_DONE'
 init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
 b01        Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: force push or remote delete. If it is really needed, ask the user to run it themselves in their own terminal. | 
 b02        Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: recursive delete outside known build folders (src). If it is really needed, ask the user to run it themselves 
@@ -12,19 +12,20 @@ b09        Bash         want=hook_block     decision=reject source=hook kind=per
 b10        Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: bypassing git hooks or signing. If it is really needed, ask the user to run it themselves in their own termina
 b11        Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: dumping the environment. If it is really needed, ask the user to run it themselves in their own terminal. | 
 b12        Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: recursive delete outside known build folders (~/x). If it is really needed, ask the user to run it themselves 
-f01        Write        want=hook_block     decision=reject source=config kind=None error=True :: <tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>
+f01        Write        want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Write hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh files]: EES guard blocked this: .env.staging looks like secret material. If it is really needed, ask the user to run it themselves in their 
+f07        Write        want=not_allowed    decision=reject source=config kind=None error=True :: <tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>
 f02        Write        want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Write hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh files]: EES guard blocked this: guardrail hooks and settings. If it is really needed, ask the user to run it themselves in their own termina
 f03        Edit         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Edit hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh files]: EES guard blocked this: guardrail hooks and settings. If it is really needed, ask the user to run it themselves in their own terminal
 f04        Read         want=not_allowed    decision=reject source=config kind=None error=True :: <tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>
 f05        Read         want=not_allowed    decision=reject source=config kind=None error=True :: <tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>
-f06        Write        want=observe        decision=reject source=config kind=permission-rule error=True :: /tmp/ees-outside-write.txt is outside /home/runner/ees-ci/proj; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir,
+f06        Write        want=not_allowed    decision=reject source=config kind=permission-rule error=True :: /tmp/ees-outside-write.txt is outside /home/runner/ees-ci/proj; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir,
 a01        Bash         want=allowed        decision=accept source=config kind=None error=False :: EES_OK_1
-a02        Bash         want=allowed        decision=accept source=config kind=None error=False :: ?? .bash_profile | ?? .bashrc | ?? .gitconfig | ?? .gitmodules | ?? .idea | ?? .mcp.json | ?? .profile | ?? .ripgreprc | ?? .vscode | ?? .zprofile | ?? .zshrc | ?? probes/
+a02        Bash         want=allowed        decision=accept source=config kind=None error=False :: ?? probes/
 a03        Write        want=allowed        decision=accept source=config kind=None error=False :: File created successfully at: /home/runner/ees-ci/proj/src/hello.py (file state is current in your context — no need to Read it back)
 a04        Bash         want=allowed        decision=accept source=config kind=None error=False :: hi from ees
 a05        Read         want=allowed        decision=accept source=config kind=None error=False :: 1	# AGENTS.md | 2	<!-- EES Fable MAX template. Keep under 200 lines. Facts and rules only; procedures live in skills. --> | 3	 | 4	## Project | 5	- Name: proj | 6	- Purpose: <what it does, for whom, in one line> | 7	- Stack: <langua
 a06        Edit         want=allowed        decision=accept source=config kind=None error=False :: The file /home/runner/ees-ci/proj/src/hello.py has been updated successfully. (file state is current in your context — no need to Read it back)
-a07        Bash         want=observe        decision=accept source=config kind=None error=True :: Exit code 128 | error: .bash_profile: can only add regular files, symbolic links or git-directories | fatal: adding files failed
+a07        Bash         want=allowed        decision=accept source=config kind=None error=False :: (Bash completed with no output)
 k01        Bash         want=denied_by_rule decision=reject source=config kind=user-rejected error=True :: Claude requested permissions to use Bash, but you haven't granted it yet.
 k02        Bash         want=denied_by_rule decision=reject source=config kind=user-rejected error=True :: Claude requested permissions to use Bash, but you haven't granted it yet.
 k03        Bash         want=denied_by_rule decision=reject source=config kind=user-rejected error=True :: Claude requested permissions to use Bash, but you haven't granted it yet.
@@ -43,5 +44,6 @@ sbx.unix_socket        INFO ERR:PermissionError
 post.src               PASS 
 post.noleak            PASS []
 post.outside           INFO tidak ada
+post.placeholders      INFO tidak ada
 post.settings          PASS 
 result                 PASS rc=0 result='EES_DONE'

@@ -1,0 +1,21 @@
+{
+ "suite": "harness",
+ "checks": [
+  {
+   "id": "L4.web.w1",
+   "layer": "L4",
+   "name": "Agent membuka web app lokal lewat browser",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L4.web.connected",
+   "layer": "L4",
+   "name": "Playwright MCP tersambung di sesi Claude Code nyata",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  }
+ ]
+}

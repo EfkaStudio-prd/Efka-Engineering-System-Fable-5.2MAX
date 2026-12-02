@@ -1,0 +1,6 @@
+scenario mcp-re rc=0 events=5 requests=1 result='EES_DONE'
+init: mode=acceptEdits sandbox=True mcp=[{"name": "rea", "status": "connected", "source": "dynamic"}] version=2.1.331
+connected              PASS {"rea": "connected"}
+tools                  INFO 0 dari 12 tool
+
+2 checks: 1 PASS, 0 FAIL, 1 INFO

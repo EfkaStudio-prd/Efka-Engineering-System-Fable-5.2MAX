@@ -8,9 +8,9 @@ hook.session           PASS EES Fable MAX 1.0.0-rc.1. Tracks: build G0-G8, rever
 mem.agents_md          PASS 
 mem.claude_md          PASS 
 mem.rules              PASS 
-mem.session            FAIL penanda tidak ada di request pertama (14488 karakter)
-mem.state              FAIL penanda tidak ada di request pertama (14488 karakter)
+mem.session            PASS 
+mem.state              PASS 
 mem.scoped             INFO False
-mem.skill_index        FAIL 0 dari 18
+mem.skill_index        PASS 15 dari 18
 stderr.clean           PASS 
 result                 PASS rc=0 result='EES_DONE'
