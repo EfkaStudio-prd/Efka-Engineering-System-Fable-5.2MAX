@@ -1,0 +1,93 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${GITHUB_SHA}"
+      - name: Lint and unit tests (L0, L1, L2)
+        run: bash src/tools/ci/unit.sh "$PWD/ev"
+      - name: Push evidence
+        if: always()
+        run: bash src/tools/push_evidence.sh ev "unit-${{ matrix.os }}"
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${GITHUB_SHA}"
+      - name: Live install, real CLI harness, MCP in session (L3, L5, L4)
+        run: bash src/tools/ci/live.sh "$PWD/ev"
+      - name: Push evidence
+        if: always()
+        run: bash src/tools/push_evidence.sh ev live
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: "ubuntu:24.04"
+            tag: c2404
+          - image: "ubuntu:22.04"
+            tag: c2204
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${GITHUB_SHA}"
+      - name: README one-liner in a fresh container (L3)
+        run: TAG="${{ matrix.tag }}" bash src/tools/ci/container.sh "${{ matrix.image }}" std "$PWD/ev"
+      - name: Push evidence
+        if: always()
+        run: bash src/tools/push_evidence.sh ev "container-${{ matrix.tag }}"
+  addons:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${GITHUB_SHA}"
+      - name: Profile max plus native in a fresh container (L3, L4)
+        run: TAG=max2404 bash src/tools/ci/container.sh "ubuntu:24.04" max "$PWD/ev" --with native
+      - name: Push evidence
+        if: always()
+        run: bash src/tools/push_evidence.sh ev addons
+  score:
+    needs: [unit, live, container, addons]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${GITHUB_SHA}"
+          git clone -q --depth 1 -b ci-evidence "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" evb
+      - name: Scorecard
+        run: python3 src/tools/scorecard.py --evidence "evb/runs/${GITHUB_SHA:0:7}" --sha "${GITHUB_SHA}" --out "$PWD/ev"
+      - name: Push evidence
+        if: always()
+        run: bash src/tools/push_evidence.sh ev score
