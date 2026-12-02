@@ -1,0 +1,3 @@
+scenario slash rc=0 events=5 requests=1 result='SLASH_DONE'
+init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
+user.ees-re-rebuild    PASS result='SLASH_DONE'

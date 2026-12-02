@@ -1,0 +1,6 @@
+  Node v22.23.5 sudah cocok
+  mengambil @playwright/mcp@0.0.86
+  memasang Chromium untuk playwright 1.66.0-alpha-2026-11-18 (ruang user, ~/.cache/ms-playwright)
+PERINGATAN: daftar pustaka sistem Chromium tidak terbaca; kalau browser gagal start jalankan: npx playwright@1.66.0-alpha-2026-11-18 install-deps chromium
+  Playwright MCP siap (@playwright/mcp@0.0.86, playwright 1.66.0-alpha-2026-11-18)
+  .mcp.json proyek ini sekarang punya server dari add-on browser

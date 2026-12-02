@@ -1,0 +1,21 @@
+{
+ "suite": "harness",
+ "checks": [
+  {
+   "id": "L4.web.w1",
+   "layer": "L4",
+   "name": "Agent membuka web app lokal lewat browser",
+   "status": "FAIL",
+   "critical": true,
+   "detail": "decision=accept source=config kind=None error=False :: ### Ran Playwright code | ```js | await page.goto('http://127.0.0.1:18765/'); | ``` | ### Page | - Page URL: http://127.0.0.1:18765/ | - Page Title: EES Test Page | - Console: 1 errors, 0 warnings | ### Snapshot | - [Snapshot](.playwright"
+  },
+  {
+   "id": "L4.web.connected",
+   "layer": "L4",
+   "name": "Playwright MCP tersambung di sesi Claude Code nyata",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  }
+ ]
+}

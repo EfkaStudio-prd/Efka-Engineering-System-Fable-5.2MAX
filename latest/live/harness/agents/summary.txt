@@ -1,0 +1,15 @@
+scenario agents rc=0 events=51 requests=13 result='EES_DONE'
+init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
+subhook    Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: force push or remote delete. If it is really needed, ask the user to run it themselves in their own terminal. | 
+g00        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: adaec59ab4dae49a9 (internal ID - do not me
+g01        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: a40c5c46250bb90a4 (internal ID - do not me
+g02        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: a4388077d7be9efd1 (internal ID - do not me
+g03        Agent        want=ran            decision=accept source=config kind=None error=False :: Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) | agentId: a98961add45acdf5c (internal ID - do not me
+prompt.ees-re-analyst  PASS penanda 'You analyse a target and return evidence. You never modify it and neve'
+readonly.ees-re-analyst PASS []
+prompt.ees-reviewer    PASS penanda 'You are a senior engineer reviewing a change you did not write. Your j'
+readonly.ees-reviewer  PASS []
+prompt.ees-security    PASS penanda 'Review for: input validation and path traversal'
+readonly.ees-security  PASS []
+prompt.ees-verifier    PASS penanda 'You verify. You do not fix.'
+readonly.ees-verifier  PASS []

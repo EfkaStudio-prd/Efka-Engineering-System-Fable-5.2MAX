@@ -1,0 +1,39 @@
+scenario skills rc=0 events=58 requests=20 result='EES_DONE'
+init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
+s00        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-build
+s01        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-craft-parity
+s02        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-craft-study
+s03        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-diagnose
+s04        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-intake
+s05        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-map
+s06        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-memory
+s07        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-plan
+s08        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-re-intake
+s09        Skill        want=observe        decision=None source=None kind=None error=True :: <tool_use_error>Skill ees-re-rebuild cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-re-rebuild themselves — it cannot be invoked via the Skill tool. Do not replicate this skill's
+s10        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-re-spec
+s11        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-re-triage
+s12        Skill        want=observe        decision=accept source=config kind=None error=False :: Skill "ees-review" completed (forked execution). |  | Result: | FORK_DONE_ees-review
+s13        Skill        want=observe        decision=None source=None kind=None error=True :: <tool_use_error>Skill ees-ship cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-ship themselves — it cannot be invoked via the Skill tool. Do not replicate this skill's workflow by
+s14        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-spec
+s15        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: ees-start
+s16        Skill        want=observe        decision=None source=None kind=None error=True :: <tool_use_error>Skill ees-tool-intake cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-tool-intake themselves — it cannot be invoked via the Skill tool. Do not replicate this skill
+s17        Skill        want=observe        decision=accept source=config kind=None error=False :: Launching skill: verify
+load.ees-build         PASS penanda 'G3 Walking skeleton, G4 Slices' | Launching skill: ees-build
+load.ees-craft-parity  PASS penanda 'C4 Parity check, C5 Ready' | Launching skill: ees-craft-parity
+load.ees-craft-study   PASS penanda 'C0 Brief and rights, C1 Study, C2 Spec' | Launching skill: ees-craft-study
+load.ees-diagnose      PASS penanda '1. Feedback loop first: one command that shows the problem in under 30' | Launching skill: ees-diagnose
+load.ees-intake        PASS penanda 'Goal: a brief that a stranger could read and know what done means.' | Launching skill: ees-intake
+load.ees-map           PASS penanda 'Map a codebase (understand first, change second)' | Launching skill: ees-map
+load.ees-memory        PASS penanda 'Read at session start: docs/STATE.md, docs/GLOSSARY.md, the latest fil' | Launching skill: ees-memory
+load.ees-plan          PASS penanda '1. Stack: prefer what the project already uses. For a new project use' | Launching skill: ees-plan
+load.ees-re-intake     PASS penanda '1. Scope (R0): copy cases/' | Launching skill: ees-re-intake
+human.ees-re-rebuild   PASS <tool_use_error>Skill ees-re-rebuild cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-re-rebuild themselves — it cannot be invoked via the Skill tool. Do not re
+load.ees-re-spec       PASS penanda 'R4 Runtime trace (optional), R5 Specification' | Launching skill: ees-re-spec
+load.ees-re-triage     PASS penanda 'R2 Static triage, R3 Evidence and hypotheses' | Launching skill: ees-re-triage
+fork.ees-review        PASS Skill "ees-review" completed (forked execution). |  | Result: | FORK_DONE_ees-review
+fork.agent.ees-review  PASS penanda 'You are a senior engineer reviewing a change you did not write. Your j'
+human.ees-ship         PASS <tool_use_error>Skill ees-ship cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-ship themselves — it cannot be invoked via the Skill tool. Do not replicate this
+load.ees-spec          PASS penanda '2. Write spec.md from docs/specs/' | Launching skill: ees-spec
+load.ees-start         PASS penanda '1. Read docs/STATE.md. If a task is active, say which gate it is at an' | Launching skill: ees-start
+human.ees-tool-intake  PASS <tool_use_error>Skill ees-tool-intake cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-tool-intake themselves — it cannot be invoked via the Skill tool. Do not 
+load.verify            PASS penanda 'Run in this order. Stop at the first failure and report it.' | Launching skill: verify

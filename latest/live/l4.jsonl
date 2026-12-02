@@ -1,0 +1,2 @@
+{"id":"L4.live.rea.probe","layer":"L4","name":"REA menjawab initialize dan tools/list (274 tool)","status":"PASS","critical":false,"detail":""}
+{"id":"L4.live.browser.install","layer":"L4","name":"ees add browser di runner: rc 0, .mcp.json proyek terisi","status":"PASS","critical":false,"detail":""}
