@@ -39,7 +39,7 @@ EES Fable MAX 1.0.0-rc.1 doctor
 [PASS] git                                      git version 2.34.1
 [PASS] Identitas git                            ees-ci@example.invalid
 [PASS] Claude Code                              2.1.331 (diuji dengan 2.1.331, minimum 2.1.314)
-[WARN] Login Claude                             {
+[WARN] Login Claude                             belum login
        perbaiki: Jalankan `claude`, lalu /login
 [PASS] Sandbox: bubblewrap                      /usr/bin/bwrap
 [PASS] Sandbox: socat                           /usr/bin/socat
@@ -50,19 +50,10 @@ EES Fable MAX 1.0.0-rc.1 doctor
 [PASS] Ruang disk                               11.6 GB bebas
 [PASS] PATH berisi ~/.local/bin                 /home/dev/.local/bin
 [INFO] Catatan instalasi                        profil std, add-on: node, re
-[WARN] Manifest kit                             tidak terbaca ([Errno 2] No such file or directory: '/home/dev/.ees/manifest.json')
-       perbaiki: ees init
-[FAIL] Guardrail (hook, sandbox, bypass mati)   guard tidak bisa dimuat: [Errno 2] No such file or directory: '/home/dev/.claude/hooks/ees_guard.py'
-       perbaiki: ees init --force
-[FAIL] Uji guard (0 fixture)                    guard tidak bisa dimuat: [Errno 2] No such file or directory: '/home/dev/.claude/hooks/ees_guard.py'
-       perbaiki: ees selftest
-[WARN] AGENTS.md                                tidak ada
-       perbaiki: ees init
-[WARN] CLAUDE.md mengimpor AGENTS.md            tidak
-       perbaiki: Tambahkan baris `@AGENTS.md` di CLAUDE.md
-[WARN] Repo git                                 
-       perbaiki: git init
+[INFO] Proyek                                   /home/dev bukan proyek EES
 
-Hasil: 13 PASS, 5 WARN, 2 FAIL -> BELUM SIAP (perbaiki yang FAIL)
+Hasil: 13 PASS, 1 WARN, 0 FAIL -> SIAP
 
-Terpasang, tapi masih ada yang harus dibereskan (lihat baris FAIL di atas). Log: /home/dev/.ees/logs/install-20261202-033006-3887.log
+Selesai. Buka terminal baru, lalu:
+  ees new proyek-pertama && cd proyek-pertama && claude
+  di dalam Claude Code ketik: /ees-start
