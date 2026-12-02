@@ -32,6 +32,7 @@ v="$(jadx --version 2>&1 | tail -1)"
 [ "$v" = "${JADX_TAG#v}" ] && rec "$T.android" "android: jadx $v jalan dengan JDK" PASS 0 "" || rec "$T.android" "android: jadx ${JADX_TAG#v} jalan dengan JDK" FAIL 0 "$v"
 ok "$T.gh" "gh: GitHub CLI terpasang ($(gh --version 2>&1 | head -1))" 0 gh --version
 if grep -q '"native"' "$HOME/.ees/install.json" 2>/dev/null; then
+  mkdir -p "$W/gh"
   timeout 600 ghidra-headless "$W/gh" smoke -import /bin/true -noanalysis > "$EV/ghidra.txt" 2>&1; grc=$?
   [ "$grc" = 0 ] && rec "$T.native" "native: Ghidra headless mengimpor biner uji" PASS 0 "" || rec "$T.native" "native: Ghidra headless mengimpor biner uji" FAIL 0 "rc=$grc $(tail -c 300 "$EV/ghidra.txt")"
 else
