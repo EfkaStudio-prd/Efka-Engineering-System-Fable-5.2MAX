@@ -60,7 +60,7 @@
   {
    "id": "L1.perf",
    "layer": "L1",
-   "name": "Hook cepat (rata-rata 29 ms per panggilan, batas 800 ms)",
+   "name": "Hook cepat (rata-rata 20 ms per panggilan, batas 800 ms)",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -140,7 +140,7 @@
   {
    "id": "L2.new.manifest",
    "layer": "L2",
-   "name": "Manifest: hash semua file cocok (54 file)",
+   "name": "Manifest: hash semua file cocok (55 file)",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -479,6 +479,46 @@
    "name": "install.sh --uninstall: blok PATH, link dan catatan hilang",
    "status": "PASS",
    "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.home",
+   "layer": "L2",
+   "name": "ees doctor di home yang punya ~/.claude/settings.json: bukan proyek, tidak FAIL",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.home_settings",
+   "layer": "L2",
+   "name": "install.sh di home yang sudah punya ~/.claude/settings.json: doctor akhir SIAP",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.keeps_own",
+   "layer": "L2",
+   "name": "ees uninstall: .gitignore dan .mcp.json milik user yang tidak diubah kit tidak ikut terhapus",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.sandbox_names",
+   "layer": "L2",
+   "name": "ees new: .mcp.json kosong ada dan nama penanda sandbox diabaikan git",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.removes_kit_mcp",
+   "layer": "L2",
+   "name": "ees uninstall: .mcp.json dan .gitignore buatan kit ikut dilepas",
+   "status": "PASS",
+   "critical": false,
    "detail": ""
   }
  ]
