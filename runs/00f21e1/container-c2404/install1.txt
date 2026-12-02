@@ -1,0 +1,71 @@
+Efka Engineering System Fable 5.2 MAX 1.0.0-rc.1
+Sumber kit : /home/dev/.ees/src
+Profil     : std   add-on: node re
+Yang akan dilakukan:
+  1. paket apt yang belum ada (pakai sudo): git curl ca-certificates python3 bubblewrap socat ripgrep jq unzip xz-utils
+  2. Claude Code dari installer resmi claude.ai (channel stable), kalau belum ada atau terlalu lama
+  3. cek sandbox bubblewrap; di Ubuntu 24.04+ pasang profil AppArmor resmi kalau perlu (sudo)
+  4. add-on: node re
+  5. perintah `ees` di ~/.local/bin, blok PATH di ~/.bashrc, catatan di /home/dev/.ees
+Tidak disentuh: ~/.claude/settings.json, kredensial, proyek yang sudah ada.
+
+== Paket sistem
+  memasang lewat apt: curl python3 bubblewrap socat ripgrep jq unzip xz-utils
+
+== Claude Code
+  installer resmi diunduh ke file (sha256 2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44), tidak di-pipe ke shell
+  Claude Code 2.1.331 terpasang
+
+== Sandbox (bubblewrap)
+  sandbox bisa jalan
+
+== Add-on: node
+  mengunduh Node v24 LTS ke /home/dev/.ees/runtime (ruang user, tanpa sudo)
+  Node v24.23.0 terpasang (checksum cocok)
+
+== Add-on: re
+  Node v24.23.0 sudah cocok
+  mengambil rea-agents@7.0.0 (sekali, masuk cache npm)
+  REA 7.0.0 siap. Pakai dari root proyek: ees re
+
+== Perintah ees
+  ~/.local/bin/ees -> /home/dev/.ees/src/bin/ees
+
+== PATH
+  blok PATH ditambahkan ke /home/dev/.bashrc (berlaku di terminal baru)
+
+== Pemeriksaan akhir (ees doctor)
+EES Fable MAX 1.0.0-rc.1 doctor
+[PASS] Sistem operasi                           Linux (7.0.0-1018-aws)
+[PASS] Python 3.8+                              3.12.3
+[PASS] git                                      git version 2.43.0
+[WARN] Identitas git                            belum diset
+       perbaiki: git config --global user.name "Nama" && git config --global user.email "email"
+[PASS] Claude Code                              2.1.331 (diuji dengan 2.1.331, minimum 2.1.314)
+[WARN] Login Claude                             {
+       perbaiki: Jalankan `claude`, lalu /login
+[PASS] Sandbox: bubblewrap                      /usr/bin/bwrap
+[PASS] Sandbox: socat                           /usr/bin/socat
+[PASS] Sandbox: bubblewrap bisa jalan           ok
+[PASS] Node.js untuk add-on RE dan browser      v24.23.0
+[PASS] Jalur model                              jalur resmi
+[PASS] RAM                                      7.6 GB
+[PASS] Ruang disk                               15.2 GB bebas
+[PASS] PATH berisi ~/.local/bin                 /home/dev/.local/bin
+[INFO] Catatan instalasi                        profil std, add-on: node, re
+[WARN] Manifest kit                             tidak terbaca ([Errno 2] No such file or directory: '/home/dev/.ees/manifest.json')
+       perbaiki: ees init
+[FAIL] Guardrail (hook, sandbox, bypass mati)   guard tidak bisa dimuat: [Errno 2] No such file or directory: '/home/dev/.claude/hooks/ees_guard.py'
+       perbaiki: ees init --force
+[FAIL] Uji guard (0 fixture)                    guard tidak bisa dimuat: [Errno 2] No such file or directory: '/home/dev/.claude/hooks/ees_guard.py'
+       perbaiki: ees selftest
+[WARN] AGENTS.md                                tidak ada
+       perbaiki: ees init
+[WARN] CLAUDE.md mengimpor AGENTS.md            tidak
+       perbaiki: Tambahkan baris `@AGENTS.md` di CLAUDE.md
+[WARN] Repo git                                 
+       perbaiki: git init
+
+Hasil: 12 PASS, 6 WARN, 2 FAIL -> BELUM SIAP (perbaiki yang FAIL)
+
+Terpasang, tapi masih ada yang harus dibereskan (lihat baris FAIL di atas). Log: /home/dev/.ees/logs/install-20261202-032927-2263.log

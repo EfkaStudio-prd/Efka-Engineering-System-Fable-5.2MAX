@@ -1,0 +1,6 @@
+Melepas EES Fable MAX dari mesin ini
+  blok PATH dihapus dari /home/dev/.bashrc
+  ~/.local/bin/ees dihapus
+  /home/dev/.ees/runtime, bin dan install.json dihapus
+Tidak dihapus: Claude Code, paket apt, folder kit (/home/dev/.ees/src), dan proyekmu.
+Untuk melepas kit dari satu proyek: ees uninstall --yes (jalankan sebelum langkah ini).
