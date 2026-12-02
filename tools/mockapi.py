@@ -64,7 +64,12 @@ class Mock:
         msgs = body.get("messages") or []
         tools = [t.get("name") for t in (body.get("tools") or [])]
         sys_text = text_of(body.get("system"))
-        first_text = text_of(msgs[0].get("content")) if msgs else ""
+        head = []
+        for m in msgs:
+            if m.get("role") == "assistant":
+                break
+            head.append(text_of(m.get("content")))
+        first_text = "\n".join(head)
         ti = self.pick(sys_text, first_text)
         idx = sum(1 for m in msgs if m.get("role") == "assistant")
         delta = []

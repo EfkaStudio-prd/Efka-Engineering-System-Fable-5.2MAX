@@ -103,8 +103,15 @@ def system_checks(root, ees_home):
         if os.environ.get("ANTHROPIC_API_KEY"):
             out.append(C("sys.auth", "Login Claude", "INFO", "memakai ANTHROPIC_API_KEY dari environment"))
         else:
-            out.append(C("sys.auth", "Login Claude", "PASS" if rc == 0 else "WARN", (o or e).splitlines()[0][:100] if (o or e) else "rc=%d" % rc,
-                         "" if rc == 0 else "Jalankan `claude`, lalu /login"))
+            logged, detail = rc == 0, ((o or e).splitlines()[0][:100] if (o or e) else "rc=%d" % rc)
+            try:
+                j = json.loads(o)
+                if isinstance(j, dict) and "loggedIn" in j:
+                    logged = bool(j["loggedIn"])
+                    detail = "sudah login (%s)" % (j.get("authMethod") or "ok") if logged else "belum login"
+            except Exception:
+                pass
+            out.append(C("sys.auth", "Login Claude", "PASS" if logged else "WARN", detail, "" if logged else "Jalankan `claude`, lalu /login"))
     else:
         out.append(C("sys.claude", "Claude Code", "FAIL", "tidak ada di PATH", "Jalankan ulang install.sh, lalu buka terminal baru"))
     for b, pkg in (("bwrap", "bubblewrap"), ("socat", "socat")):
@@ -217,7 +224,9 @@ def selftest(root, proj):
 def project_checks(root, proj, kit_version):
     out = []
     man_p = os.path.join(proj, ".ees", "manifest.json")
-    if not os.path.isfile(man_p) and not os.path.isfile(os.path.join(proj, ".claude", "settings.json")):
+    guard_p = os.path.join(proj, ".claude", "hooks", "ees_guard.py")
+    at_home = os.path.realpath(proj) == os.path.realpath(os.path.expanduser("~"))
+    if at_home or (not os.path.isfile(man_p) and not os.path.isfile(guard_p)):
         return [C("proj.none", "Proyek", "INFO", "%s bukan proyek EES" % proj, "ees new <nama>  atau  ees init")]
     man = {}
     try:
