@@ -14,12 +14,13 @@ sys.dont_write_bytecode = True
 from common import RES, TMP, check  # noqa: E402
 import l1_guard  # noqa: E402
 import l2_cli  # noqa: E402
+import l2_extra  # noqa: E402
 
 
 def main():
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else ""
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else ""
-    for name, fn in (("L1", l1_guard.l1), ("L2", l2_cli.l2)):
+    for name, fn in (("L1", l1_guard.l1), ("L2", l2_cli.l2), ("L2", l2_extra.l2x)):
         if only and only != name:
             continue
         try:

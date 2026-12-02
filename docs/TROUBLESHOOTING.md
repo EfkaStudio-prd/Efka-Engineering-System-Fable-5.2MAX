@@ -14,6 +14,7 @@ Mulai dari `ees doctor`. Setiap baris FAIL dan WARN punya baris `perbaiki:`.
 | doctor: file hook berbeda dari kit | hook diedit | periksa, atau pulihkan dengan `ees init --force` |
 | ada file `.ees-new` | file kamu berbeda dari versi kit | gabungkan manual, lalu hapus `.ees-new` |
 | "EES guard blocked this" | perintah masuk daftar blok | jalankan sendiri di terminal bila memang perlu; jangan minta agent mencari jalan lain |
+| agent melihat `.bashrc`, `.gitconfig` dan sejenisnya di folder proyek | penanda sandbox, bukan file asli | abaikan; sudah masuk `.gitignore` kit |
 | `git push` dari agent gagal | kredensial disembunyikan dari sandbox (sengaja) | push dari terminal kamu |
 | `ees re` gagal: Node di luar rentang | REA butuh Node 22.23.4+, 24.22.1+ atau 26.12.1+ | `ees add node` |
 | add-on gagal | jaringan atau paket | lihat log di `~/.ees/logs/`, ulangi `ees add <nama>` |
