@@ -47,7 +47,7 @@ EES Fable MAX 1.0.0-rc.1 doctor
 [PASS] Node.js untuk add-on RE dan browser      v24.23.0
 [PASS] Jalur model                              jalur resmi
 [PASS] RAM                                      7.7 GB
-[PASS] Ruang disk                               11.6 GB bebas
+[PASS] Ruang disk                               11.7 GB bebas
 [PASS] PATH berisi ~/.local/bin                 /home/dev/.local/bin
 [INFO] Catatan instalasi                        profil std, add-on: node, re
 [INFO] Proyek                                   /home/dev bukan proyek EES
