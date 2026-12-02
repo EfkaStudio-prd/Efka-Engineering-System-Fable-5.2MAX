@@ -1,0 +1,29 @@
+PASS  L0.json                    Semua file JSON valid
+PASS  L0.settings.security       settings.json: sandbox ketat, bypass mati, mode aman
+PASS  L0.settings.rules          settings.json: 61 aturan izin berbentuk benar, tidak ada allow yang terlalu lebar
+PASS  L0.settings.hooks          settings.json: empat hook terpasang lewat `bash ... guard.sh <mode>` (tidak bergantung bit eksekusi)
+PASS  L0.settings.credentials    settings.json: file dan variabel kredensial disembunyikan dari sandbox
+PASS  L0.settings.denywrite      settings.json: .claude dan .ees tidak bisa ditulis dari sandbox
+PASS  L0.kit.files               Kit berisi 32 file wajib (template, aturan, hook)
+PASS  L0.repo.files              Repo berisi 16 file wajib (installer, CLI, docs)
+PASS  L0.skills.frontmatter      Skill: 18 skill dengan frontmatter valid
+PASS  L0.skills.set              Skill: 18 skill wajib ada (build, RE, craft, bedah, pendukung)
+PASS  L0.skills.human            Skill gate manusia (ship, tool-intake, re-rebuild) tidak bisa dipanggil model
+PASS  L0.agents                  Subagent: 4 subagent valid dan tidak bisa mengedit file
+PASS  L0.rules                   Rules: frontmatter paths valid
+PASS  L0.xref.skills             Rujukan silang: semua nama skill dan subagent yang disebut di docs benar-benar ada
+PASS  L0.xref.claude_md          CLAUDE.md menyebut semua skill dan subagent kit, dan mengimpor AGENTS.md
+PASS  L0.agents_md               AGENTS.md: di bawah 200 baris dan punya semua bagian
+PASS  L0.links                   Tautan relatif di semua Markdown mengarah ke file yang ada
+PASS  L0.shell.syntax            Semua skrip shell lolos bash -n
+PASS  L0.shell.shellcheck        shellcheck tanpa temuan tingkat error
+PASS  L0.python.syntax           Semua file Python lolos kompilasi
+PASS  L0.pins.consistent         Pin versi konsisten antara pins.env dan konfigurasi MCP
+PASS  L0.pins.nolatest           Tidak ada @latest di kit, add-on atau installer
+PASS  L0.addons.consistent       Add-on: daftar di ees, skrip di addons/ dan profil installer cocok
+PASS  L0.version                 VERSION berformat semver dan tercatat di CHANGELOG
+PASS  L0.text.hygiene            Teks bersih: LF, newline akhir, tanpa em atau en dash
+PASS  L0.text.nosecrets          Tidak ada pola token atau kunci rahasia di repo
+PASS  L0.text.noleftover         Tidak ada sisa nama lama (ues-, UES-MAX)
+
+27 checks, 0 failed
