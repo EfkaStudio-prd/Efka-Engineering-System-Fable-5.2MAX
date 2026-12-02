@@ -1,0 +1,251 @@
+== node tarball (user-space, checksum verified)
+shasums rc=0
+file=node-v24.23.0-linux-x64.tar.xz
+dl rc=0
+node-v24.23.0-linux-x64.tar.xz: OK
+extract ok
+v24.23.0
+11.21.3
+== rea version
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+7.0.0
+
+real	0m17.881s
+user	0m11.989s
+sys	0m8.829s
+== rea help
+rea@7.0.0 — Reverse engineer anything from your terminal or agent.
+
+Usage: rea <command>
+
+Commands:
+  address-to-file-offset                  Map one analysis address to a file offset; memory bytes may differ and ranges may not be contiguous
+  analyze                                 Get an overview of an app
+  analyze-javascript-application          Statically reconstruct a local JavaScript/Electron application
+  analyze-web-bundle                      Capture and statically analyze a page bundle, defaulting to the selected target origin
+  annotate-native-function                Edit function annotations and return refreshed analysis. In Ghidra ephemeral mode the edit is discarded when this command exits. REA_GHIDRA_CHECKPOINT_DIR keeps edits only for stock ELF/PE/Mach-O imports on Linux/macOS without analysis overrides; otherwise use one MCP session for dependent edits and reads
+  audit-release-exposure                  Report what static analysis of a shipped artifact recovers. Reads the selected path. When the selection is a file, the parent directory is listed for sibling .pdb, .dSYM, .debug, and .map debug companions.
+  build-reconstruction-obligation-ledger  Generate a deterministic Evidence-backed reconstruction obligation ledger page
+  capabilities                            List provider capabilities and side effects
+  capture-adb-screen                      Capture one screen frame as a digested PNG
+  capture-browser-scenario                Run one bounded Playwright browser scenario and return Evidence
+  capture-desktop-application             Launch a Linux desktop application, watch it while it is used and record its windows and state at checkpoints read from stdin
+  capture-electron-scenario               Run one owned Electron scenario with cancellable actions
+  capture-native-ui-scenario              Run declarative AX actions or waits in one exact native application window
+  capture-process                         Capture one caller-selected process scenario
+  capture-web-screenshot                  Capture one visible page viewport within the supplied origin scope
+  collect-adb-bugreport                   Collect and digest one device-generated bugreport archive
+  compare                                 Compare two canonical Evidence bundles by record identity; use compare-artifacts for artifact inventory contents
+  compare-application-versions            Compare two authenticated JavaScript Application Graph versions
+  compare-artifacts                       Compare two artifact inventories, including FIT and legacy uImage firmware components, named as {left, right}: complete Evidence, {kind:"evidence-file",path,evidence_id?}, or {kind:"path",path} to inventory a file or directory in place. Pass --evidence_output to publish the comparison and both source inventories as a canonical bundle. A one-shot command retains no session Evidence for retained-evidence references.
+  compare-javascript-export-shapes        Compare exact static JavaScript export return shapes without execution
+  compare-managed-members                 Compare managed PE/CLI member inventories by exact declared type, name, and signature; names alone never form a match
+  compare-process-captures                Compare two process capture Evidence JSON files
+  compare-source-to-bundle                Compare historical source (inline graph or reference {kind:file,path}) with authenticated application Evidence. Save the complete JSON to query with inspect-analysis-view.
+  compare-static-and-observed-endpoints   Compare static JavaScript endpoints and HAR Evidence JSON offline; --detail summary with --evidence_output saves full facts for selected inspect-analysis-view pages
+  compare-wasm-interfaces                 Compare core WASM interfaces from two exact inspection Evidence records
+  compare-web-captures                    Compare two normalized passive captures or recorded browser scenarios
+  compare-web-screenshots                 Compare two self-verifying PNG artifact JSON values
+  config                                  Show or persist provider settings in the user config file
+  cutter-command                          Execute one Rizin command in a selected live Cutter instance
+  debug-with-gdb                          Run one unrestricted GDB console command in an ephemeral MI session; provide an inferior TTY so a live target can be safely detached
+  debug-with-rizin                        Run one unrestricted Rizin debugger command in an ephemeral session
+  decode-android-resources                Decode one APK's manifest, metadata, and string resources with apktool
+  decode-interface-builder                Decode compiled storyboard and nib archives from an app bundle
+  decode-signal-recording                 Decode an existing signal recording with caller-supplied sigrok
+  decompile                               Read one part of an app as code. Supply at least one of the positional address or --procedure. Alternatively, use --file-offset alone. Equal positional and --procedure values are accepted; conflicts fail. With Ghidra, a space-qualified address such as ram:0x... avoids file-offset fallback; inspect-native-load-image reports the observed default space.
+  decompile-all                           Write every function's pseudocode into a directory and return a manifest
+  decompile-jeb-item                      Decompile one JEB type or method to engine pseudo-code
+  define-native-data-types                Add C struct, union, enum and typedef definitions to the analysis database. In Ghidra ephemeral mode they are discarded when this command exits; REA_GHIDRA_CHECKPOINT_DIR keeps them under the same conditions as function annotations
+  demangle-swift                          Demangle Swift symbols without Hopper
+  describe-desktop-application-task       Describe how a desktop application capture's files changed from the seed checkpoint to the end, with suggested checks and a task draft to complete for export-desktop-application --task
+== rea mcp probe
+{
+ "cmd": [
+  "npx",
+  "-y",
+  "rea-agents@7.0.0",
+  "mcp"
+ ],
+ "ok": true,
+ "protocolVersion": "2025-06-18",
+ "serverInfo": {
+  "name": "rea",
+  "version": "7.0.0"
+ },
+ "tool_count": 274,
+ "tools": [
+  "annotate_native_function",
+  "define_native_data_types",
+  "inspect_native_load_image",
+  "inspect_native_data_type",
+  "inspect_native_instruction",
+  "resolve_native_call_targets",
+  "address_name",
+  "comment",
+  "current_address",
+  "current_procedure",
+  "current_document",
+  "goto_address",
+  "inline_comment",
+  "list_bookmarks",
+  "list_documents",
+  "list_names",
+  "list_procedures",
+  "list_segments",
+  "list_strings",
+  "next_address",
+  "prev_address",
+  "procedure_address",
+  "procedure_assembly",
+  "procedure_callees",
+  "procedure_callers",
+  "procedure_info",
+  "read_function_instructions",
+  "search_bytes",
+  "read_bytes",
+  "address_to_file_offset",
+  "procedure_references",
+  "procedure_pseudo_code",
+  "resolve_containing_procedure",
+  "search_procedures",
+  "search_strings",
+  "set_address_name",
+  "set_addresses_names",
+  "set_bookmark",
+  "set_comment",
+  "set_inline_comment",
+  "unset_bookmark",
+  "xrefs",
+  "inspect_native_dispatch_metadata",
+  "get_objc_classes",
+  "get_objc_protocols",
+  "batch_decompile",
+  "decompile_all",
+  "get_call_graph",
+  "analyze_swift_types",
+  "find_xrefs_to_name",
+  "binary_overview",
+  "analyze_function",
+  "inspect_native_api",
+  "trace_feature",
+  "trace_call_path",
+  "trace_native_ui_action",
+  "trace_native_values",
+  "observe_native_ui",
+  "capture_native_ui_scenario",
+  "observe_native_calls",
+  "inspect_macho",
+  "inspect_signature",
+  "inspect_plist",
+  "list_architectures",
+  "demangle_swift",
+  "inspect_with_objdump",
+  "execute_rizin_command",
+  "list_cutter_sessions",
+  "cutter_command",
+  "start_gdb_session",
+  "gdb_console",
+  "gdb_session_status",
+  "close_gdb_session",
+  "start_rizin_debug_session",
+  "rizin_debug_command",
+  "rizin_debug_session_status",
+  "close_rizin_debug_session",
+  "inspect_devicetree",
+  "inspect_pe_load_config",
+  "inspect_pe_overlay"
+ ],
+ "seconds": 1.7,
+ "stderr_tail": ""
+}
+
+== playwright mcp probe (pin 0.0.86)
+{
+ "cmd": [
+  "npx",
+  "-y",
+  "@playwright/mcp@0.0.86"
+ ],
+ "ok": true,
+ "protocolVersion": "2025-06-18",
+ "serverInfo": {
+  "name": "Playwright",
+  "version": "1.66.0-alpha-2026-11-18"
+ },
+ "tool_count": 25,
+ "tools": [
+  "browser_close",
+  "browser_resize",
+  "browser_console_messages",
+  "browser_handle_dialog",
+  "browser_emulate_media",
+  "browser_evaluate",
+  "browser_file_upload",
+  "browser_drop",
+  "browser_find",
+  "browser_fill_form",
+  "browser_press_key",
+  "browser_type",
+  "browser_navigate",
+  "browser_navigate_back",
+  "browser_network_requests",
+  "browser_network_request",
+  "browser_run_code_unsafe",
+  "browser_take_screenshot",
+  "browser_snapshot",
+  "browser_click",
+  "browser_drag",
+  "browser_hover",
+  "browser_select_option",
+  "browser_tabs",
+  "browser_wait_for"
+ ],
+ "seconds": 2.2,
+ "stderr_tail": ""
+}
+
+== playwright mcp probe (latest)
+{
+ "cmd": [
+  "npx",
+  "-y",
+  "@playwright/mcp@latest"
+ ],
+ "ok": true,
+ "protocolVersion": "2025-06-18",
+ "serverInfo": {
+  "name": "Playwright",
+  "version": "1.66.0-alpha-2026-11-18"
+ },
+ "tool_count": 25,
+ "tools": [
+  "browser_close",
+  "browser_resize",
+  "browser_console_messages",
+  "browser_handle_dialog",
+  "browser_emulate_media",
+  "browser_evaluate",
+  "browser_file_upload",
+  "browser_drop",
+  "browser_find",
+  "browser_fill_form",
+  "browser_press_key",
+  "browser_type",
+  "browser_navigate",
+  "browser_navigate_back",
+  "browser_network_requests",
+  "browser_network_request",
+  "browser_run_code_unsafe",
+  "browser_take_screenshot",
+  "browser_snapshot",
+  "browser_click",
+  "browser_drag",
+  "browser_hover",
+  "browser_select_option",
+  "browser_tabs",
+  "browser_wait_for"
+ ],
+ "seconds": 1.5,
+ "stderr_tail": ""
+}

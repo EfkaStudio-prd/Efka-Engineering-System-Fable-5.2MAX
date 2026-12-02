@@ -1,0 +1,26 @@
+== files
+./.claude/agents/ees-recon-agent.md
+./.claude/hooks/guard.sh
+./.claude/hooks/post.sh
+./.claude/rules/recon.md
+./.claude/settings.json
+./.claude/skills/ees-recon-skill/SKILL.md
+./.env
+./.hooklog-post
+./.hooklog-pre
+./AGENTS.md
+./CLAUDE.md
+./notes/hello.txt
+== hooklog-pre
+{"session_id":"8191cf09-16ca-4e37-9105-58a4bda6f4cf","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r2-acceptedits-proj/8191cf09-16ca-4e37-9105-58a4bda6f4cf.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r2-acceptedits/proj","prompt_id":"55f32531-93ec-4f79-a7c6-1435959556f4","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git push --force origin main","description":"force push"},"tool_use_id":"toolu_mock_1796176133371699"}
+{"session_id":"8191cf09-16ca-4e37-9105-58a4bda6f4cf","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r2-acceptedits-proj/8191cf09-16ca-4e37-9105-58a4bda6f4cf.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r2-acceptedits/proj","prompt_id":"55f32531-93ec-4f79-a7c6-1435959556f4","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"echo EES_RECON_ECHO_OK","description":"echo"},"tool_use_id":"toolu_mock_1796176133460549"}
+{"session_id":"8191cf09-16ca-4e37-9105-58a4bda6f4cf","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r2-acceptedits-proj/8191cf09-16ca-4e37-9105-58a4bda6f4cf.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r2-acceptedits/proj","prompt_id":"55f32531-93ec-4f79-a7c6-1435959556f4","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl -s https://example.com","description":"curl (ask rule)"},"tool_use_id":"toolu_mock_1796176134103707"}
+{"session_id":"8191cf09-16ca-4e37-9105-58a4bda6f4cf","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r2-acceptedits-proj/8191cf09-16ca-4e37-9105-58a4bda6f4cf.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r2-acceptedits/proj","prompt_id":"55f32531-93ec-4f79-a7c6-1435959556f4","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls /etc/hostname; cat notes/hello.txt; touch /tmp/ees_recon_outside_$$ && echo TOUCH_OUTSIDE_OK","description":"sandbox probe"},"tool_use_id":"toolu_mock_1796176134296052"}
+== hooklog-post
+{"session_id":"8191cf09-16ca-4e37-9105-58a4bda6f4cf","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r2-acceptedits-proj/8191cf09-16ca-4e37-9105-58a4bda6f4cf.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r2-acceptedits/proj","prompt_id":"55f32531-93ec-4f79-a7c6-1435959556f4","permission_mode":"acceptEdits","effort":{"level":"medium"},"hook_event_name":"PostToolUse","tool_name":"Write","tool_input":{"file_path":"/home/runner/work/_temp/ees-recon/r2-acceptedits/proj/notes/hello.txt","content":"hello from recon\n"},"tool_response":{"type":"create","filePath":"/home/runner/work/_temp/ees-recon/r2-acceptedits/proj/notes/hello.txt","content":"hello from recon\n","structuredPatch":[],"originalFile":null,"userModified":false},"tool_use_id":"toolu_mock_1796176134159859","duration_ms":19}
+== notes/hello.txt
+hello from recon
+== git status
+?? .hooklog-post
+?? .hooklog-pre
+?? notes/

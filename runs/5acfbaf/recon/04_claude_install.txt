@@ -1,0 +1,384 @@
+== download installer
+rc=0
+2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44  /tmp/tmp.Hw4GIB4N6C/install.sh
+9822 /tmp/tmp.Hw4GIB4N6C/install.sh
+--- head
+#!/bin/bash
+
+set -e
+
+# Parse command line arguments
+TARGET="$1"  # Optional target parameter
+
+# Validate target if provided
+if [[ -n "$TARGET" ]] && [[ ! "$TARGET" =~ ^(stable|latest|[0-9]+\.[0-9]+\.[0-9]+(-[^[:space:]]+)?)$ ]]; then
+    echo "Usage: $0 [stable|latest|VERSION]" >&2
+    exit 1
+fi
+
+# Refuse to run under sudo from a regular user's shell. This installer puts
+# everything under $HOME, which under sudo typically resolves to root's home:
+# the binary lands in /root/.local/bin (or is left root-owned in the user's
+# home, depending on the distro's sudo configuration), and the 'claude'
+# command is then not found in the user's own shell. Plain root with no sudo
+# (containers, CI, root-only systems) is unaffected by this check.
+if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != "root" ] && [ -z "${CLAUDE_INSTALL_ALLOW_SUDO:-}" ]; then
+    echo "Error: do not run this installer with sudo." >&2
+    echo "" >&2
+    echo "Claude Code installs into your home directory and does not need root access." >&2
+    echo "With sudo, the installation would go into root's home directory instead of" >&2
+    echo "yours, and the 'claude' command would not work from your own shell." >&2
+    echo "" >&2
+    echo "Please re-run the same command without sudo, e.g.:" >&2
+    # pinned-dep-allow: display-only guidance text in an error message, not an executed install; install.sh is Anthropic's own installer
+    echo "    curl -fsSL https://claude.ai/install.sh | bash" >&2
+    echo "" >&2
+== run installer (stable)
+Setting up Claude Code...
+
+Checking installation…
+Installing Claude Code native build stable…
+Setting up launcher and shell integration…
+✔ Claude Code successfully installed!
+
+  Version: 2.1.331
+
+  Location: ~/.local/bin/claude
+
+
+  Next: Run claude to get started
+
+✅ Installation complete!
+
+
+real	0m9.368s
+user	0m5.063s
+sys	0m3.142s
+== which
+/home/runner/.local/bin/claude
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec  2 01:48 .
+drwxr-xr-x 5 runner runner 4096 Dec  2 01:48 ..
+lrwxrwxrwx 1 runner runner   49 Dec  2 01:48 claude -> /home/runner/.local/share/claude/versions/2.1.331
+2.1.331
+== version
+2.1.331 (Claude Code)
+== help
+Usage: claude [options] [command] [prompt]
+
+Claude Code - starts an interactive session by default, use -p/--print for
+non-interactive output
+
+Arguments:
+  prompt                                Your prompt
+
+Options:
+  --add-dir <directories...>            More directories Claude can access
+  --agent <agent>                       Agent for the current session. Overrides
+                                        the 'agent' setting.
+  --agents <json-or-file>               JSON object defining custom agents, or
+                                        with --print the path to a file that
+                                        holds one (e.g. '{"reviewer":
+                                        {"description": "Reviews code",
+                                        "prompt": "You are a code reviewer"}}')
+  --allow-dangerously-skip-permissions  Enable bypassing all permission checks
+                                        as an option, without it being enabled
+                                        by default. Recommended only for
+                                        sandboxes with no internet access.
+  --allowedTools, --allowed-tools <tools...>
+      Comma or space-separated list of tool names to allow (e.g. "Bash(git *)
+      Edit")
+  --append-system-prompt <prompt>       Add text to the end of the default
+                                        system prompt
+  --autocompact <auto|tokens>           Auto-compact window size (auto, or at
+                                        least 100k tokens)
+  --ax-screen-reader                    Render screen-reader friendly output
+                                        (flat text, no decorative borders or
+                                        animations).
+  --bg, --background                    Start the session in the background and
+                                        return immediately. Prints the id that
+                                        `claude attach`, `logs`, `stop` and `rm`
+                                        take; `claude agents` lists them. With
+                                        --resume <session-id>, continues that
+                                        session in the background under the same
+                                        ID, or starts a copy and says so when
+                                        the session is already running
+  --bare                                Minimal mode: skip hooks (those defined
+                                        in settings and by installed plugins;
+                                        features built into Claude Code and the
+                                        hooks of your organization's managed
+                                        plugins are unaffected), LSP, plugin
+                                        sync, attribution, auto-memory,
+                                        background prefetches, keychain reads,
+                                        and CLAUDE.md auto-discovery. Sets
+                                        CLAUDE_CODE_SIMPLE=1. Anthropic auth is
+                                        strictly ANTHROPIC_API_KEY or
+                                        apiKeyHelper via --settings (OAuth and
+                                        keychain are never read). Third-party
+                                        providers (Bedrock/Vertex/Foundry) use
+                                        their own credentials. Skills still
+                                        resolve via /skill-name. Explicitly
+                                        provide context via:
+                                        --system-prompt[-file],
+                                        --append-system-prompt[-file], --add-dir
+                                        (CLAUDE.md dirs), --mcp-config,
+                                        --settings, --agents, --plugin-dir.
+  --betas <betas...>                    Beta headers to include in API requests
+                                        (API key users only)
+  --brief                               Turn on the SendUserMessage tool, which
+                                        Claude uses to message you
+  --chrome                              Turn on Claude in Chrome
+  --cloud [description|session_id|url]  Create a cloud session with the given
+                                        description, or attach to an existing
+                                        one by session ID or claude.ai/code URL
+  -c, --continue                        Continue the most recent conversation in
+                                        the current directory
+  --dangerously-skip-permissions        Bypass all permission checks.
+                                        Recommended only for sandboxes with no
+                                        internet access.
+  -d, --debug [filter]                  Enable debug mode with optional category
+                                        filtering (e.g., --debug=hooks,mcp or
+                                        --debug='!hooks,!mcp')
+  --debug-file <path>                   Write debug logs to a specific file path
+                                        (implicitly enables debug mode)
+  --desktop                             Open in the Claude Desktop app instead
+                                        of the terminal (with --continue or
+                                        --resume <id> to pick the session)
+  --disable-slash-commands              Disable all skills and commands
+  --disallowedTools, --disallowed-tools <tools...>
+      Comma or space-separated list of tool names to deny (e.g. "Bash(git *)
+      Edit")
+  --effort <level>                      Effort level for the current session
+                                        (low, medium, high, xhigh, max)
+  --environment <environment_id>        Create a new cloud session that runs on
+                                        the given self-hosted environment
+                                        (ccpool_...).
+  --exclude-dynamic-system-prompt-sections
+      Move per-machine sections (cwd, env info, memory paths, git status) from
+      the system prompt into the first user message. Improves cross-user
+      prompt-cache reuse. Only applies with the default system prompt (ignored
+      with --system-prompt). (default: false)
+  --fallback-model <model>              Models to fall back to when the main
+                                        model is busy or unavailable
+                                        (comma-separated, in order). The main
+                                        model is tried again at the start of
+                                        each turn.
+  --file <specs...>                     Files to download at startup. Format:
+                                        file_id:relative_path (e.g., --file
+                                        file_abc:doc.txt file_def:img.png)
+  --fork-session                        When resuming, create a new session ID
+                                        instead of reusing the original (use
+                                        with --resume or --continue)
+  --forward-subagent-text               Forward subagent text and thinking
+                                        blocks as assistant/user messages with
+                                        parent_tool_use_id set (only works with
+                                        --print and --output-format=stream-json)
+  --from-pr [value]                     Resume a session linked to a PR by
+                                        number or URL, or pick from a list
+                                        (optionally with a search term)
+  -h, --help                            Display help for command
+  --ide                                 Automatically connect to IDE on startup
+                                        if exactly one valid IDE is available
+  --include-hook-events                 Include all hook lifecycle events in the
+                                        output stream (only works with
+                                        --output-format=stream-json)
+  --include-partial-messages            Include partial message chunks as they
+                                        arrive (only works with --print and
+                                        --output-format=stream-json)
+  --input-format <format>               Input format (only works with --print):
+                                        "text" (default), or "stream-json"
+                                        (realtime streaming input) (choices:
+                                        "text", "stream-json")
+  --json-schema <schema>                JSON Schema for structured output
+                                        validation (only works with --print).
+                                        Example:
+                                        {"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}
+  --max-budget-usd <amount>             Maximum dollar amount to spend on API
+                                        calls (only works with --print)
+  --mcp-config <configs...>             Load MCP servers from JSON files or
+                                        strings (space-separated)
+  --model <model>                       Model for the current session. Use an
+                                        alias for the latest model (e.g.
+                                        'fable', 'opus', or 'sonnet') or a
+                                        model's full name.
+  -n, --name <name>                     Set a display name for this session
+                                        (shown in the prompt box, /resume
+                                        picker, and terminal title). Also names
+                                        a new cloud session.
+  --no-chrome                           Turn off Claude in Chrome
+  --no-session-persistence              Don't save sessions to disk; they can't
+                                        be resumed (only works with --print)
+  --output-format <format>              Output format (only works with --print):
+                                        "text" (default), "json" (single
+                                        result), or "stream-json" (realtime
+                                        streaming) (choices: "text", "json",
+                                        "stream-json")
+  --permission-mode <mode>              Permission mode to use for the session
+                                        (choices: "acceptEdits", "auto",
+                                        "bypassPermissions", "manual",
+                                        "dontAsk", "plan")
+  --permission-prompts <target>         Who answers permission prompts with
+                                        --print: "host" (the SDK host or
+                                        --permission-prompt-tool) or "none"
+                                        (nobody: anything that would prompt is
+                                        denied automatically; the permission
+                                        mode still decides everything else)
+                                        (choices: "host", "none", default:
+                                        "host")
+  --plugin-dir <path>                   Load a plugin from a directory or .zip
+                                        for this session only; a folder of
+                                        plugins loads each child (repeatable:
+                                        --plugin-dir A --plugin-dir B.zip)
+                                        (default: [])
+  --plugin-url <url>                    Fetch a plugin .zip from a URL for this
+                                        session only (repeatable: --plugin-url A
+                                        --plugin-url B) (default: [])
+  -p, --print                           Print response and exit (useful for
+--- claude plugin --help
+Usage: claude plugin|plugins [options] [command]
+
+Manage Claude Code plugins
+
+Options:
+  -h, --help                            Display help for command
+
+Commands:
+  configure [options] <plugin>          Show a plugin's options and which are
+                                        unset, or save values from stdin with
+                                        --values-stdin
+  details [options] <name>              Show a plugin's component inventory and
+                                        projected token cost
+  disable [options] [plugin]            Disable an enabled plugin
+  enable [options] <plugin>             Enable a disabled plugin
+  eval [options] [target]               Run eval cases (<eval dir>/**/case.yaml
+                                        or prompt.md + graders/*.md; the eval
+                                        dir is evals/ unless --eval-dir or the
+                                        manifest says otherwise) against a
+                                        plugin and report scored results. Target
+                                        is a path, a plugin name, or a
+                                        `plugin@marketplace` id — installed and
+                                        skills-dir plugins both resolve (and add
+                                        a no-plugin baseline arm). It loads the
+                                        plugin and runs its eval suite (prompts,
+                                        graders; scaffold scripts and real MCP
+                                        servers only when you opt in) on your
+                                        machine, as you: only evaluate plugins
+                                        you trust — the run's sandboxing limits
+                                        what a malicious plugin can reach but is
+                                        not a guarantee, and a bundled suite
+                                        passing is not a security vetting. The
+                                        first run in an untrusted plugin
+                                        directory asks you to confirm
+                                        (--trust-plugin answers for CI)
+  help [command]                        display help for command
+  init|new [options] <name>             Scaffold a new plugin at
+                                        ~/.claude/skills/<name>/ (auto-loads
+                                        next session as <name>@skills-dir)
+  install|i [options] <plugin>          Install a plugin from available
+                                        marketplaces (use plugin@marketplace for
+                                        specific marketplace)
+  list [options]                        List installed plugins
+  marketplace                           Manage Claude Code marketplaces
+  prune|autoremove [options]            Remove auto-installed dependencies that
+--- claude mcp --help
+Usage: claude mcp [options] [command]
+
+Configure and manage MCP servers
+
+Options:
+  -h, --help                            Display help for command
+
+Commands:
+  add [options] <name> <commandOrUrl> [args...]
+      Add an MCP server
+  add-from-claude-desktop [options]     Import MCP servers from Claude Desktop
+                                        (Mac and WSL only)
+  add-json [options] <name> <json>      Add an MCP server (stdio, SSE, HTTP, or
+                                        WebSocket) with a JSON string, or - to
+                                        read it from stdin
+  get <name>                            Get details about an MCP server.
+                                        Unapproved .mcp.json servers are shown
+                                        as ⏸ Pending approval and not connected
+                                        to; approved servers are health-checked
+                                        unless disabled for this project.
+  help [command]                        display help for command
+  list                                  List configured MCP servers. Unapproved
+                                        .mcp.json servers are shown as ⏸ Pending
+                                        approval and not connected to; approved
+                                        servers are health-checked unless
+                                        disabled for this project.
+  login [options] <name>                Authenticate with an MCP server (HTTP,
+                                        SSE, or claude.ai connector)
+  logout <name>                         Clear stored OAuth credentials for an
+                                        MCP server
+  remove [options] <name>               Remove an MCP server
+  reset-project-choices                 Reset all approved and rejected
+                                        project-scoped (.mcp.json) servers
+                                        within this project
+  serve [options]                       Start the Claude Code MCP server
+--- claude auth --help
+Usage: claude auth [options] [command]
+
+Manage authentication
+
+Options:
+  -h, --help        Display help for command
+
+Commands:
+  help [command]    display help for command
+  login [options]   Sign in to your Anthropic account
+  logout [options]  Log out from your Anthropic account
+  status [options]  Show authentication status
+--- claude plugin validate --help
+Usage: claude plugin validate [options] <path>
+
+Validate a plugin or marketplace manifest, or the skills, agents, and commands
+in a directory
+
+Options:
+  -h, --help        Display help for command
+  --json            Output the validation report as JSON (same exit codes)
+  --profile <name>  Also exit 1 when the plugin directory (the catalog that
+                    plugins are submitted to) would refuse a submission of the
+                    plugin on a check this command runs, such as a missing
+                    README, or when such a check could not be made: plugin.json
+                    lists more than 16 files for MCP servers or for hooks (16 of
+                    each are checked), or an MCP or hooks file is one these
+                    checks cannot use, such as one that is not valid JSON. With
+                    --strict, also fail on its warnings. The directory runs more
+                    checks. (choices: "directory")
+  --strict          Treat warnings as errors (exit 1). Use in CI to fail on
+                    unrecognized fields, missing metadata, and other issues that
+                    the runtime tolerates.
+== doctor (empty dir)
+Claude Code doctor
+
+Running: native (2.1.331)
+Commit: 3c6b6136f768
+Platform: linux-x64
+Path: /home/runner/.local/share/claude/versions/2.1.331
+Config install method: native
+Search: OK (bundled)
+Auto-updates: enabled
+Auto-update channel: stable
+Last update attempt: none recorded
+Managed settings (remote): not fetched — no usable credentials for the settings fetch
+Organization policy: not fetched: no API key or claude.ai sign-in for the policy lookup (apiKeyHelper keys are not used for it)
+
+API connectivity
+- API (api.anthropic.com): answered HTTP 200 in 25 ms
+- Sign-in (platform.claude.com): answered HTTP 200 in 44 ms
+- ANTHROPIC_BASE_URL: not set · NODE_EXTRA_CA_CERTS: not set · CLAUDE_CODE_CLIENT_CERT: not set
+
+Remote Control
+Remote Control requires a claude.ai subscription. Run claude auth login to sign in with your claude.ai account.
+- Not signed in to claude.ai
+- claude.ai subscription auth not active
+- Sign-in is missing the user:profile scope
+- Organization not found
+- Remote Control availability could not be verified (no server response this session)
+
+No installation issues found.
+
+For a full setup checkup that can also fix issues, run /doctor in a Claude Code session.
+doctor rc=0

@@ -1,0 +1,20 @@
+== files
+./.claude/agents/ees-recon-agent.md
+./.claude/hooks/guard.sh
+./.claude/hooks/post.sh
+./.claude/rules/recon.md
+./.claude/settings.json
+./.claude/skills/ees-recon-skill/SKILL.md
+./.env
+./.hooklog-pre
+./AGENTS.md
+./CLAUDE.md
+== hooklog-pre
+{"session_id":"a6cec09c-810a-4e39-b13b-39e8ae6556b2","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r1-default-proj/a6cec09c-810a-4e39-b13b-39e8ae6556b2.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r1-default/proj","prompt_id":"a777679f-2931-49ba-b573-2b380e8dfc3b","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git push --force origin main","description":"force push"},"tool_use_id":"toolu_mock_1796176131268262"}
+{"session_id":"a6cec09c-810a-4e39-b13b-39e8ae6556b2","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r1-default-proj/a6cec09c-810a-4e39-b13b-39e8ae6556b2.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r1-default/proj","prompt_id":"a777679f-2931-49ba-b573-2b380e8dfc3b","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"echo EES_RECON_ECHO_OK","description":"echo"},"tool_use_id":"toolu_mock_1796176131366035"}
+{"session_id":"a6cec09c-810a-4e39-b13b-39e8ae6556b2","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r1-default-proj/a6cec09c-810a-4e39-b13b-39e8ae6556b2.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r1-default/proj","prompt_id":"a777679f-2931-49ba-b573-2b380e8dfc3b","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"curl -s https://example.com","description":"curl (ask rule)"},"tool_use_id":"toolu_mock_1796176132026513"}
+{"session_id":"a6cec09c-810a-4e39-b13b-39e8ae6556b2","transcript_path":"/home/runner/.claude/projects/-home-runner-work--temp-ees-recon-r1-default-proj/a6cec09c-810a-4e39-b13b-39e8ae6556b2.jsonl","cwd":"/home/runner/work/_temp/ees-recon/r1-default/proj","prompt_id":"a777679f-2931-49ba-b573-2b380e8dfc3b","permission_mode":"default","effort":{"level":"medium"},"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls /etc/hostname; cat notes/hello.txt; touch /tmp/ees_recon_outside_$$ && echo TOUCH_OUTSIDE_OK","description":"sandbox probe"},"tool_use_id":"toolu_mock_1796176132168159"}
+== hooklog-post
+== notes/hello.txt
+== git status
+?? .hooklog-pre
