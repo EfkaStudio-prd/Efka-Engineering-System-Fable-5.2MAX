@@ -1,80 +1,80 @@
-Adding debian:UCA_Global_G2_Root.pem
-Adding debian:USERTrust_ECC_Certification_Authority.pem
-Adding debian:USERTrust_RSA_Certification_Authority.pem
-Adding debian:certSIGN_Root_CA_G2.pem
-Adding debian:e-Szigno_Root_CA_2017.pem
-Adding debian:e-Szigno_TLS_Root_CA_2023.pem
-Adding debian:vTrus_ECC_Root_CA.pem
-Adding debian:vTrus_Root_CA.pem
-done.
-Setting up default-jre-headless (2:1.21-75+exp1) ...
-Setting up kaitai-struct-compiler (0.11) ...
-2026-12-02T03:30:14Z   kaitai-struct-compiler 0.11
-2026-12-02T03:30:14Z 
-2026-12-02T03:30:14Z == Add-on: android
-2026-12-02T03:30:14Z   memasang lewat apt: default-jdk-headless
-debconf: delaying package configuration, since apt-utils is not installed
-Selecting previously unselected package openjdk-21-jdk-headless:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16504 files and directories currently installed.)
-Preparing to unpack .../openjdk-21-jdk-headless_21.0.13.1+2-1~24.04.1_amd64.deb ...
-Unpacking openjdk-21-jdk-headless:amd64 (21.0.13.1+2-1~24.04.1) ...
-Selecting previously unselected package default-jdk-headless.
-Preparing to unpack .../default-jdk-headless_2%3a1.21-75+exp1_amd64.deb ...
-Unpacking default-jdk-headless (2:1.21-75+exp1) ...
-Setting up openjdk-21-jdk-headless:amd64 (21.0.13.1+2-1~24.04.1) ...
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jar to provide /usr/bin/jar (jar) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jarsigner to provide /usr/bin/jarsigner (jarsigner) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/javac to provide /usr/bin/javac (javac) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/javadoc to provide /usr/bin/javadoc (javadoc) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/javap to provide /usr/bin/javap (javap) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jcmd to provide /usr/bin/jcmd (jcmd) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jdb to provide /usr/bin/jdb (jdb) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jdeprscan to provide /usr/bin/jdeprscan (jdeprscan) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jdeps to provide /usr/bin/jdeps (jdeps) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jfr to provide /usr/bin/jfr (jfr) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jimage to provide /usr/bin/jimage (jimage) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jinfo to provide /usr/bin/jinfo (jinfo) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jlink to provide /usr/bin/jlink (jlink) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jmap to provide /usr/bin/jmap (jmap) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jmod to provide /usr/bin/jmod (jmod) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jps to provide /usr/bin/jps (jps) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jrunscript to provide /usr/bin/jrunscript (jrunscript) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jshell to provide /usr/bin/jshell (jshell) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jstack to provide /usr/bin/jstack (jstack) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jstat to provide /usr/bin/jstat (jstat) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jstatd to provide /usr/bin/jstatd (jstatd) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jwebserver to provide /usr/bin/jwebserver (jwebserver) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/serialver to provide /usr/bin/serialver (serialver) in auto mode
-update-alternatives: using /usr/lib/jvm/java-21-openjdk-amd64/bin/jhsdb to provide /usr/bin/jhsdb (jhsdb) in auto mode
-Setting up default-jdk-headless (2:1.21-75+exp1) ...
-2026-12-02T03:30:17Z   sha256 jadx-1.5.7.zip = 1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3 (belum dipin)
-2026-12-02T03:30:18Z   jadx 1.5.7 siap
-2026-12-02T03:30:18Z 
-2026-12-02T03:30:18Z == Add-on: gh
-2026-12-02T03:30:18Z   memasang lewat apt: gh
-debconf: delaying package configuration, since apt-utils is not installed
-Selecting previously unselected package gh.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16634 files and directories currently installed.)
-Preparing to unpack .../gh_2.45.0-1ubuntu0.3_amd64.deb ...
-Unpacking gh (2.45.0-1ubuntu0.3) ...
-Setting up gh (2.45.0-1ubuntu0.3) ...
-2026-12-02T03:30:20Z   gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3). Login: gh auth login
-2026-12-02T03:30:20Z 
-2026-12-02T03:30:20Z == Add-on: native
-2026-12-02T03:30:23Z   sha256 ghidra_12.2_PUBLIC_20261016.zip = 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67 (belum dipin)
+openjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-24.04.1-Ubuntu, mixed mode)
+INFO  Using log config file: jar:file:/home/dev/.ees/runtime/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/dev/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/dev/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (864 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 112 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 112 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 112 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /var/tmp/dev-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (2720 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/dev/.ees/runtime/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /home/dev/.ees/runtime/ghidra/Ghidra/Features/Swift/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp.kiZ40f5Qhk/smoke (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp.kiZ40f5Qhk/smoke (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/tmp.kiZ40f5Qhk/smoke (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///usr/bin/true (HeadlessAnalyzer)  
+INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:64:default:gcc (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///usr/bin/true?MD5=7aaf1ee17c032a6fc4fc7f2310dffecd...
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
 
-ERROR: Unable to prompt user for JDK path, no TTY detected.
-Please refer to the Getting Started document's Troubleshooting section.
-2026-12-02T03:30:28Z PERINGATAN: Ghidra terpasang tapi uji headless gagal (lihat log)
-2026-12-02T03:30:28Z PERINGATAN: add-on native gagal
-2026-12-02T03:30:28Z 
-2026-12-02T03:30:28Z == Perintah ees
-2026-12-02T03:30:28Z   ~/.local/bin/ees -> /home/dev/.ees/src/bin/ees
-2026-12-02T03:30:28Z 
-2026-12-02T03:30:28Z == PATH
-2026-12-02T03:30:28Z   blok PATH ditambahkan ke /home/dev/.bashrc (berlaku di terminal baru)
-2026-12-02T03:30:28Z 
-2026-12-02T03:30:28Z == Pemeriksaan akhir (ees doctor)
-2026-12-02T03:30:29Z 
-2026-12-02T03:30:29Z Belum beres: addon:dotnet addon:native
-2026-12-02T03:30:29Z Terpasang, tapi masih ada yang harus dibereskan (lihat baris FAIL di atas). Log: /home/dev/.ees/logs/install-20261202-032926-2263.log
+Linking the External Programs of 'true' to imported libraries...
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/true] - 36 unresolved symbols, no external libraries configured - skipping
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  /true: file created (dev) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /true (smoke:/true) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
+2026-12-02T03:55:04Z   Ghidra siap: ghidra-headless <folder proyek> <nama> -import <file>
+2026-12-02T03:55:04Z 
+2026-12-02T03:55:04Z == Perintah ees
+2026-12-02T03:55:04Z   ~/.local/bin/ees -> /home/dev/.ees/src/bin/ees
+2026-12-02T03:55:04Z 
+2026-12-02T03:55:04Z == PATH
+2026-12-02T03:55:04Z   blok PATH ditambahkan ke /home/dev/.bashrc (berlaku di terminal baru)
+2026-12-02T03:55:04Z 
+2026-12-02T03:55:04Z == Pemeriksaan akhir (ees doctor)
+2026-12-02T03:55:05Z 
+2026-12-02T03:55:05Z Selesai. Buka terminal baru, lalu:
+2026-12-02T03:55:05Z   ees new proyek-pertama && cd proyek-pertama && claude
+2026-12-02T03:55:05Z   di dalam Claude Code ketik: /ees-start

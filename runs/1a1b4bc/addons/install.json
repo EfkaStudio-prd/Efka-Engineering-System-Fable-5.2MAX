@@ -1,0 +1,27 @@
+{
+ "addon_versions": {
+  "android": "1.5.7",
+  "browser": "0.0.86",
+  "dotnet": "ilspycmd: 9.1.0.7988",
+  "gh": "2.45.0",
+  "kaitai": "0.11",
+  "native": "Ghidra_12.2_build",
+  "node": "v24.23.0",
+  "re": "7.0.0"
+ },
+ "addons": [
+  "android",
+  "browser",
+  "dotnet",
+  "gh",
+  "kaitai",
+  "native",
+  "node",
+  "re"
+ ],
+ "claude": "2.1.331",
+ "profile": "max",
+ "src": "/home/dev/.ees/src",
+ "updated_at": "2026-12-02T03:55:25",
+ "version": "1.0.0-rc.1"
+}

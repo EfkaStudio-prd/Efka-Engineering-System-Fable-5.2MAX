@@ -6,9 +6,9 @@ Status: Downloaded newer image for ubuntu:24.04
 debconf: delaying package configuration, since apt-utils is not installed
 PASS  L3.max2404.clone  Perintah README: apt install git + git clone ke ~/.ees/src 
 PASS  L3.max2404.root_refused  install.sh menolak dijalankan sebagai root 
-INFO  L3.max2404.sandbox_in_container  Sandbox di dalam container (tergantung izin container, bukan kit) sys.sandbox=PASS install_rc=3
-FAIL  L3.max2404.install.rc  install.sh --yes --profile max dari OS kosong rc=3 fails=[proj.guardrails proj.selftest] PERINGATAN: add-on dotnet gagal PERINGATAN: Ghidra terpasang tapi uji headless gagal (lihat log) PERINGATAN: add-on n
-FAIL  L3.max2404.doctor  ees doctor: tidak ada FAIL selain sandbox container fails=[proj.guardrails proj.selftest]
+INFO  L3.max2404.sandbox_in_container  Sandbox di dalam container (tergantung izin container, bukan kit) sys.sandbox=PASS install_rc=0
+PASS  L3.max2404.install.rc  install.sh --yes --profile max dari OS kosong: rc 0, 128 detik 
+PASS  L3.max2404.doctor  ees doctor: tidak ada FAIL selain sandbox container 
 PASS  L3.max2404.claude  Claude Code terpasang: 2.1.331 (Claude Code) 
 PASS  L3.max2404.deps  Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz) 
 PASS  L3.max2404.interactive_path  Terminal baru (bash interaktif) menemukan ees dan claude 
@@ -20,10 +20,10 @@ PASS  L3.max2404.project.guardrails  ees doctor proyek: guardrail, hook utuh dan
 PASS  L3.max2404.idempotent  install.sh kedua kali: hasil sama, blok PATH tetap satu 
 PASS  L4.max2404.node  node: Node ruang user dalam rentang REA (v24.23.0) 
 PASS  L4.max2404.re  re: REA menjawab initialize dan tools/list (274 tool) 
-FAIL  L4.max2404.browser  browser: Playwright MCP membuka halaman lokal dengan Chromium dan membaca isinya me: error while loading shared libraries: libatk-1.0.so.0: cannot open shared object file: No such file or directory\\nCall log:\\n  - <launching> /home/dev/.ca
-FAIL  L4.max2404.dotnet  dotnet: ilspycmd mendekompilasi DLL uji menjadi C# EesProbe.csproj (in 303 ms). Restore succeeded.   MSBuild version 17.8.64+8859a167a for .NET   Determining projects to restore...   All projects are up-to-date 
+PASS  L4.max2404.browser  browser: Playwright MCP membuka halaman lokal dengan Chromium dan membaca isinya 
+PASS  L4.max2404.dotnet  dotnet: ilspycmd mendekompilasi DLL uji menjadi C# (ilspycmd: 9.1.0.7988) 
 PASS  L4.max2404.kaitai  kaitai: .ksy uji dikompilasi jadi parser Python (kaitai-struct-compiler 0.11) 
 PASS  L4.max2404.android  android: jadx 1.5.7 jalan dengan JDK 
 PASS  L4.max2404.gh  gh: GitHub CLI terpasang (gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)) 
-FAIL  L4.max2404.native  native: Ghidra terpasang add-on native tidak tercatat di install.json;   sha256 ghidra_12.2_PUBLIC_20261016.zip = 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67 (belum
+FAIL  L4.max2404.native  native: Ghidra headless mengimpor biner uji rc=1 ev/.ees/runtime/ghidra/Ghidra/Features/Swift/ghidra_scripts (HeadlessAnalyzer)   INFO  HEADLESS: execution starts (HeadlessAnalyzer)   INFO  Creating proje
 PASS  L3.max2404.uninstall  install.sh --uninstall: blok PATH dan perintah ees hilang 

@@ -1,0 +1,15 @@
+{"id":"L3.max2404.clone","layer":"L3","name":"Perintah README: apt install git + git clone ke ~/.ees/src","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.root_refused","layer":"L3","name":"install.sh menolak dijalankan sebagai root","status":"PASS","critical":false,"detail":""}
+{"id":"L3.max2404.sandbox_in_container","layer":"L3","name":"Sandbox di dalam container (tergantung izin container, bukan kit)","status":"INFO","critical":false,"detail":"sys.sandbox=PASS install_rc=0"}
+{"id":"L3.max2404.install.rc","layer":"L3","name":"install.sh --yes --profile max dari OS kosong: rc 0, 128 detik","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.doctor","layer":"L3","name":"ees doctor: tidak ada FAIL selain sandbox container","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.claude","layer":"L3","name":"Claude Code terpasang: 2.1.331 (Claude Code)","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.deps","layer":"L3","name":"Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz)","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.interactive_path","layer":"L3","name":"Terminal baru (bash interaktif) menemukan ees dan claude","status":"PASS","critical":false,"detail":""}
+{"id":"L3.max2404.node","layer":"L3","name":"Node ruang user terpasang dengan checksum cocok: v24.23.0","status":"PASS","critical":false,"detail":""}
+{"id":"L3.max2404.rea","layer":"L3","name":"REA 7.0.0 siap dipakai","status":"PASS","critical":false,"detail":""}
+{"id":"L3.max2404.new","layer":"L3","name":"ees new membuat proyek","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.selftest","layer":"L3","name":"ees selftest: selftest guard: 323 fixture, 0 gagal -> ALL PASS","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.project.guardrails","layer":"L3","name":"ees doctor proyek: guardrail, hook utuh dan selftest PASS","status":"PASS","critical":true,"detail":""}
+{"id":"L3.max2404.idempotent","layer":"L3","name":"install.sh kedua kali: hasil sama, blok PATH tetap satu","status":"PASS","critical":false,"detail":""}
+{"id":"L3.max2404.uninstall","layer":"L3","name":"install.sh --uninstall: blok PATH dan perintah ees hilang","status":"PASS","critical":false,"detail":""}
