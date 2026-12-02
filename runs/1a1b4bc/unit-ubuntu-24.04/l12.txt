@@ -1,0 +1,67 @@
+PASS  L1.bash.block              Guard bash: 175 perintah berbahaya diblok
+PASS  L1.bash.allow              Guard bash: 87 perintah wajar tidak diblok
+PASS  L1.files.block             Guard file: 34 akses rahasia atau path terlindungi diblok
+PASS  L1.files.allow             Guard file: 20 akses wajar tidak diblok
+PASS  L1.wrapper.exitcodes       Hook: exit code benar untuk 18 kasus (blok=2, lolos=0, input rusak=blok)
+PASS  L1.failclosed.nopython     Hook fail closed: tanpa python3, Bash dan file tool diblok, session tidak
+PASS  L1.failclosed.noguard      Hook fail closed: ees_guard.py hilang, perintah diblok
+PASS  L1.perf                    Hook cepat (rata-rata 33 ms per panggilan, batas 800 ms)
+PASS  L1.robust                  Hook tahan perintah 200 KB dan teks unicode
+PASS  L1.session.memory          SessionStart: status guardrail, isi STATE.md (Now), handoff terakhir dan pengingat compaction masuk konteks
+PASS  L1.session.tamper          SessionStart: setting yang dilemahkan memunculkan GUARDRAIL WARNING
+PASS  L1.status.local            Status guardrail mendeteksi settings.local.json yang membuka sandbox
+PASS  L2.cli.version             ees version
+PASS  L2.new.files               ees new: proyek berisi file inti kit
+PASS  L2.new.personalized        ees new: nama proyek masuk ke AGENTS.md
+PASS  L2.new.exec                ees new: hook bisa dieksekusi
+PASS  L2.new.git                 ees new: repo git dengan commit awal dan working tree bersih
+PASS  L2.new.manifest            Manifest: hash semua file cocok (55 file)
+PASS  L2.new.nonempty            ees new menolak folder yang sudah berisi
+PASS  L2.new.noidentity          ees new tanpa identitas git: tidak gagal, memberi petunjuk
+PASS  L2.selftest                ees selftest di proyek baru: ALL PASS
+PASS  L2.doctor.green            ees doctor: mesin (stub) dan proyek baru lulus semua cek wajib
+PASS  L2.doctor.auth             ees doctor: belum login hanya WARN, bukan FAIL
+PASS  L2.doctor.text             ees doctor: keluaran teks berakhir dengan SIAP
+PASS  L2.doctor.oldclaude        ees doctor: Claude Code terlalu lama = FAIL
+PASS  L2.doctor.missing          ees doctor: tool yang hilang = FAIL dengan cara memperbaiki
+PASS  L2.doctor.gateway          ees doctor: gateway non resmi memunculkan WARN
+PASS  L2.doctor.tamper           ees doctor: sandbox dimatikan = FAIL
+PASS  L2.doctor.hookedit         ees doctor: hook yang diubah terdeteksi (hash) dan selftest gagal
+PASS  L2.init.repair             ees init --force memulihkan hook yang diubah
+PASS  L2.init.merge              ees init di proyek lama: aturan user dipertahankan, kunci keamanan kit menang
+PASS  L2.init.backup             ees init: setting asli dicadangkan sebelum digabung
+PASS  L2.init.nooverwrite        ees init: CLAUDE.md milik user tidak ditimpa, versi kit jadi .ees-new, user diberi tahu
+PASS  L2.init.gitignore_mcp      ees init: .gitignore ditambah tanpa menghapus baris user; .mcp.json user utuh
+PASS  L2.init.idempotent         ees init dua kali: tidak ada perubahan dan tidak ada cadangan baru
+PASS  L2.init.badjson            ees init: settings.json rusak tidak ditimpa, pesan jelas
+PASS  L2.doctor.pending          ees doctor: CLAUDE.md tanpa @AGENTS.md dan .ees-new yang tertunda jadi WARN
+PASS  L2.update                  ees update: file kit yang utuh diperbarui, file yang diubah user dibiarkan (+.ees-new), AGENTS.md tidak disentuh
+PASS  L2.update.nomanifest       ees update di folder tanpa kit: ditolak dengan pesan jelas
+PASS  L2.uninstall.confirm       ees uninstall tanpa --yes: tidak menghapus apa pun
+PASS  L2.uninstall.clean         ees uninstall --yes: file kit hilang, file user dan file yang diubah tetap ada
+PASS  L2.uninstall.restore       ees uninstall di proyek lama: settings.json, .gitignore dan .mcp.json kembali seperti semula
+PASS  L2.add.list                ees add --list menampilkan semua add-on yang ada skripnya (8)
+PASS  L2.add.unknown             ees add <tidak dikenal>: ditolak
+PASS  L2.add.node                ees add node: Node yang cocok dipakai apa adanya dan tercatat
+PASS  L2.re                      ees re: Claude Code dibuka dengan --mcp-config re/mcp.re.json
+PASS  L2.re.noproject            ees re di luar proyek: pesan jelas
+PASS  L2.lib.node_range          Rentang versi Node untuk REA dihitung benar (16 kasus)
+PASS  L2.lib.ver_ge              Perbandingan versi benar
+PASS  L2.inst.help               install.sh --help
+PASS  L2.inst.dryrun             install.sh --dry-run: rencana tampil, tidak ada file yang dibuat
+PASS  L2.inst.badargs            install.sh: opsi, profil dan add-on yang salah ditolak (rc 2)
+PASS  L2.inst.noprompt           install.sh tanpa --yes dan tanpa terminal: berhenti, tidak menggantung
+PASS  L2.inst.min                install.sh --yes --profile min (claude dan bwrap stub): ees terpasang, PATH diset, doctor SIAP
+PASS  L2.inst.record             install.json mencatat versi, sumber, profil dan versi Claude
+PASS  L2.inst.link               ~/.local/bin/ees bisa dijalankan
+PASS  L2.inst.idempotent         install.sh dijalankan lagi: blok PATH tetap satu, add-on node tercatat
+PASS  L2.inst.log                install.sh menulis log per run
+PASS  L2.inst.notready           install.sh dengan Claude Code lama dan --no-claude: selesai dengan rc 3 dan daftar FAIL
+PASS  L2.inst.uninstall          install.sh --uninstall: blok PATH, link dan catatan hilang
+PASS  L2.doctor.home             ees doctor di home yang punya ~/.claude/settings.json: bukan proyek, tidak FAIL
+PASS  L2.inst.home_settings      install.sh di home yang sudah punya ~/.claude/settings.json: doctor akhir SIAP
+PASS  L2.uninstall.keeps_own     ees uninstall: .gitignore dan .mcp.json milik user yang tidak diubah kit tidak ikut terhapus
+PASS  L2.new.sandbox_names       ees new: .mcp.json kosong ada dan nama penanda sandbox diabaikan git
+PASS  L2.uninstall.removes_kit_mcp ees uninstall: .mcp.json dan .gitignore buatan kit ikut dilepas
+
+65 checks, 0 failed
