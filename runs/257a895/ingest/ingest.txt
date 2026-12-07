@@ -1,0 +1,3 @@
+edits applied: 4 in 4 files: lib/eesx/dxf.py, tests/tools/test_office.py, addons/pins.env, bench/results/2026-12-06-dev1/MANIFEST.json
+files in tree: 819
+tested commit: 257a895c731c93ad31cd5cf05d8783a8e10aedfb
