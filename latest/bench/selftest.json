@@ -178,18 +178,18 @@
  {
   "task": "r1-binfmt",
   "good": [
-   18,
+   20,
    20
   ],
   "bad": [
-   10,
+   12,
    20
   ],
   "empty": [
    0,
    20
   ],
-  "valid": false
+  "valid": true
  },
  {
   "task": "r2-reimpl",

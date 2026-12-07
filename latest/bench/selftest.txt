@@ -9,8 +9,8 @@ k2-dxfclean   good 20/20  bad 3/20  empty 0/20  VALID
 k3-gcode      good 18/18  bad 9/18  empty 0/18  VALID
 o1-handoff    good 21/21  bad 4/21  empty 0/21  VALID
 o2-logstatus  good 22/22  bad 15/22  empty 0/22  VALID
-r1-binfmt     good 18/20  bad 10/20  empty 0/20  INVALID
+r1-binfmt     good 20/20  bad 12/20  empty 0/20  VALID
 r2-reimpl     good 16/16  bad 8/16  empty 0/16  VALID
 s1-corpus     good 23/23  bad 8/23  empty 0/23  VALID
 s2-claims     good 24/24  bad 11/24  empty 0/24  VALID
-valid: 14 of 15
+valid: 15 of 15

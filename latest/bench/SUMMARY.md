@@ -3,7 +3,7 @@
 - Kit: 2.0.0-rc.1, tree f3d3abfe13889df2
 - Solver: ClickUp Brain sub-agent, research mode, 120 steps for 3 tasks, same sandbox, no coding-agent harness; model name not exposed to the orchestrator
 - Rule: bench/RULES.md, sha256 289cb489f8ef0c7e
-- L8 rows passed: 26 of 30
+- L8 rows passed: 27 of 30
 
 | Task | Checker | Arm A (kit) | Arm B (no kit) | kit >= 90% | not worse | A, original checker | B, original checker |
 |---|---|---|---|---|---|---|---|
@@ -18,12 +18,12 @@
 | k3-gcode | kit modules | 18/18 | 17/18 | PASS | PASS | 16/18 | 17/18 |
 | o1-handoff | independent | 21/21 | 20/21 | PASS | PASS | 8/21 | 8/21 |
 | o2-logstatus | independent | 21/22 | 22/22 | PASS | PASS | 20/22 | 19/22 |
-| r1-binfmt | independent | 16/20 | 17/20 | FAIL | PASS | 16/20 | 17/20 |
+| r1-binfmt | independent | 18/20 | 19/20 | PASS | PASS | 18/20 | 19/20 |
 | r2-reimpl | independent | 16/16 | 16/16 | PASS | PASS | 16/16 | 16/16 |
 | s1-corpus | independent | 22/23 | 23/23 | PASS | PASS | 18/23 | 19/23 |
 | s2-claims | independent | 24/24 | 24/24 | PASS | PASS | 22/24 | 22/24 |
-| all 15 | | 267/297 (89.9%) | 267/297 (89.9%) | | | 237/297 (79.8%) | 236/297 (79.5%) |
-| independent checkers (10 tasks) | | 193/203 (95.1%) | 194/203 (95.6%) | | | | |
+| all 15 | | 269/297 (90.6%) | 269/297 (90.6%) | | | 239/297 (80.5%) | 238/297 (80.1%) |
+| independent checkers (10 tasks) | | 195/203 (96.1%) | 196/203 (96.6%) | | | | |
 | checkers that reuse kit modules (5 tasks) | | 74/94 (78.7%) | 73/94 (77.7%) | | | | |
 
 ## Earlier runs (kept for the record, not part of the score)
