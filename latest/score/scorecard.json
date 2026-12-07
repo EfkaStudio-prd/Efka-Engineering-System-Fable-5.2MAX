@@ -1,10 +1,10 @@
 {
  "version": "2.0.0-rc.1",
- "sha": "257a895c731c93ad31cd5cf05d8783a8e10aedfb",
- "score": 97.19,
- "ready": false,
- "critical_fails": 2,
- "fails": 6,
+ "sha": "501e760e20c088a5ce6aca9a01a8e7b560f59284",
+ "score": 98.5,
+ "ready": true,
+ "critical_fails": 0,
+ "fails": 3,
  "layers": [
   {
    "id": "L0",
@@ -73,19 +73,16 @@
   {
    "id": "L8",
    "weight": 15,
-   "pass": 26,
-   "fail": 6,
-   "info": 6,
-   "points": 12.19
+   "pass": 27,
+   "fail": 3,
+   "info": 8,
+   "points": 13.5
   }
  ],
  "fail_ids": [
   "L8.kit.b2-bomfix",
   "L8.kit.k1-plate",
-  "L8.notworse.k1-plate",
-  "L8.kit.r1-binfmt",
-  "L8.integrity.checkers",
-  "L8.integrity.recompute"
+  "L8.notworse.k1-plate"
  ],
- "time": "2026-12-07T04:53:19Z"
+ "time": "2026-12-07T05:06:20Z"
 }

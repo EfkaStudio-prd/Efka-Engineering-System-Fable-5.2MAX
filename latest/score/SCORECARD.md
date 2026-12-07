@@ -1,8 +1,8 @@
 # Scorecard EES Fable MAX 2.0.0-rc.1
 
-Commit `257a895c731c`, dihitung 2026-12-07 04:53 UTC dari bukti CI di folder ini.
+Commit `501e760e20c0`, dihitung 2026-12-07 05:06 UTC dari bukti CI di folder ini.
 
-## Skor kit: 97.2 dari 100, BELUM SIAP
+## Skor kit: 98.5 dari 100, SIAP
 
 Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis. L0 sampai L7 mengukur kit (installer, guardrail, skill, alat tim, adapter harness). L8 adalah satu benchmark kecil dengan satu model asli (15 tugas, sekali jalan per lengan): petunjuk, bukan bukti statistik. Skor ini bukan bukti di laptop kamu, bukan bukti untuk model lain, dan bukan bukti sesi nyata di harness selain Claude Code (lihat gate adopsi). Syarat SIAP: skor minimal 98, nol FAIL kritis, semua lapis melapor.
 
@@ -16,17 +16,14 @@ Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis.
 | L5 | Claude Code CLI asli + model tiruan: hook, izin, sandbox, skill, subagent, memori | 20 | 116 | 0 | 32 | 20.0 |
 | L6 | Alat tim (ees check, pack, binview, cad): tes unit tiap pemeriksa di dua versi Ubuntu | 10 | 912 | 0 | 9 | 10.0 |
 | L7 | Adapter harness (Codex, Gemini, Cursor, Copilot, OpenCode): file yang dibuat, perintah hook, fail closed, bolak-balik add/remove | 10 | 38 | 0 | 10 | 10.0 |
-| L8 | Benchmark tim dengan model asli: 15 tugas, lengan kit dan tanpa kit, checker tersembunyi dihitung ulang di CI | 15 | 26 | 6 | 6 | 12.2 |
+| L8 | Benchmark tim dengan model asli: 15 tugas, lengan kit dan tanpa kit, checker tersembunyi dihitung ulang di CI | 15 | 27 | 3 | 8 | 13.5 |
 
-FAIL kritis: 2. FAIL lain: 4.
+FAIL kritis: 0. FAIL lain: 3.
 
 ## FAIL
 - `L8.kit.b2-bomfix` Arm A (kit) passes at least 90 percent of the hidden checks of b2-bomfix (bench/l8.jsonl) :: A 15/18 (83%)
 - `L8.kit.k1-plate` Arm A (kit) passes at least 90 percent of the hidden checks of k1-plate (bench/l8.jsonl) :: A 0/0 (0%)
 - `L8.notworse.k1-plate` Arm A is not worse than arm B (no kit) on k1-plate (bench/l8.jsonl) :: A 0/0, B 2/19
-- `L8.kit.r1-binfmt` Arm A (kit) passes at least 90 percent of the hidden checks of r1-binfmt (bench/l8.jsonl) :: A 16/20 (80%)
-- KRITIS `L8.integrity.checkers` Every checker passes its self test (bench/l8.jsonl) :: 14 of 15 valid; invalid: r1-binfmt
-- KRITIS `L8.integrity.recompute` Checking the stored output again gives the recorded numbers (bench/l8.jsonl) :: A/r1-binfmt now 16/20, recorded [18, 20]; B/r1-binfmt now 17/20, recorded [19, 20]; A/r1-binfmt original checker now [16, 20], recorded [18, 20]; B/r1-binfmt original checker now [17, 20], recorded [19, 20]
 
 ## Gate adopsi (di luar skor, hanya bisa dijalankan di mesin kamu)
 
@@ -98,10 +95,10 @@ FAIL kritis: 2. FAIL lain: 4.
 - `L7.probe.copilot.install` copilot: add-on memasang CLI lewat npm (rc=0) :: pin: @github/copilot@1.0.121 | versi terpasang: GitHub Copilot CLI 1.0.121. | terbaru di npm: 1.0.121 |   memasang @github/copilot@1.0.121 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   copilot 1.0.121 siap. Di dalam proyek: ees harness add copilo
 - `L7.probe.gemini.skills` gemini skills list --all di proyek EES (tanpa model, tanpa login) :: rc=0, menyebut 0 dari 23 nama skill EES | Skipping project agents due to untrusted folder. To enable, ensure that the project root is trusted. Ripgrep is not available. Falling back to GrepTool. Project hooks disabled because the folder is not trusted. Discove
 - `L7.probe.copilot.skills` copilot skill list di proyek EES :: rc=0, menyebut 23 dari 23 nama skill EES | Project skills:   ees-build - Gates G3 and G4. Build the walking skeleton, then one vertical slice at a time, tests first. Use when implementing tasks from an approved tasks.md.   ees-cad - CAD team. Make or clean 2D 
-- `L7.probe.opencode.skills` opencode debug skill di proyek EES :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.rKYIF16kHn/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
-- `L7.probe.opencode.config` opencode debug config di proyek EES (apakah aturan izin terbaca) :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.rKYIF16kHn/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
+- `L7.probe.opencode.skills` opencode debug skill di proyek EES :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.MkWzjatkVA/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
+- `L7.probe.opencode.config` opencode debug config di proyek EES (apakah aturan izin terbaca) :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.MkWzjatkVA/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
 - `L7.probe.codex.help` codex --help (adakah perintah daftar skill atau hook tanpa model) :: rc=0, menyebut 0 dari 23 nama skill EES | Codex CLI  If no subcommand is specified, options will be forwarded to the interactive CLI.  Usage: codex [OPTIONS] [PROMPT]        codex [OPTIONS] <COMMAND> [ARGS]  Commands:   agents            Open the agent command
 - `L8.integrity.rules` The scoring rule is the one fixed before the run :: RULES.md 289cb489f8ef0c7e, manifest 289cb489f8ef0c7e
 - `L8.integrity.complete` Both arms have stored output for all 15 tasks :: 15 tasks, missing: none
-- `L8.integrity.frozen` The checkers are the ones frozen when the run was opened, before any solver started :: changed since then: none
-- `L8.info.kit` Kit files (bin, lib/eesx, kit, teams) that differ from the kit the solvers used :: 4: bin/ees, lib/eesx/cli.py, lib/eesx/dxf.py, lib/eesx/worker.py
+- `L8.integrity.checkers` Every checker passes its self test :: 15 of 15 valid
+- `L8.integrity.recompute` Checking the stored output again gives the recorded numbers :: 30 of 30 equal, with the corrected and with the original checkers
