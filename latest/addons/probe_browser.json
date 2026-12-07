@@ -43,7 +43,7 @@
   "browser_wait_for"
  ],
  "call_is_error": false,
- "call_text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:18766/');\n```\n### Page\n- Page URL: http://127.0.0.1:18766/\n- Page Title: EES Test Page\n- Console: 1 errors, 0 warnings\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-12-02T04-10-14-324Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-02T04-10-14-158Z.log#L1",
+ "call_text": "### Ran Playwright code\n```js\nawait page.goto('http://127.0.0.1:18766/');\n```\n### Page\n- Page URL: http://127.0.0.1:18766/\n- Page Title: EES Test Page\n- Console: 1 errors, 0 warnings\n### Snapshot\n- [Snapshot](.playwright-mcp/page-2026-12-07T04-38-48-722Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-07T04-38-48-573Z.log#L1",
  "seconds": 1.4,
  "stderr_tail": ""
 }

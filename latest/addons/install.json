@@ -19,9 +19,9 @@
   "node",
   "re"
  ],
- "claude": "2.1.331",
+ "claude": "2.1.332",
  "profile": "max",
  "src": "/home/dev/.ees/src",
- "updated_at": "2026-12-02T04:10:10",
- "version": "1.0.0-rc.1"
+ "updated_at": "2026-12-07T04:38:44",
+ "version": "2.0.0-rc.1"
 }

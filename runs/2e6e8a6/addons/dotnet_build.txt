@@ -1,0 +1,19 @@
+The template "Class Library" was created successfully.
+
+Processing post-creation actions...
+Restoring /tmp/tmp.tcKQnRyeyB/p/EesProbe.csproj:
+  Determining projects to restore...
+  Restored /tmp/tmp.tcKQnRyeyB/p/EesProbe.csproj (in 567 ms).
+Restore succeeded.
+
+
+MSBuild version 17.8.64+8859a167a for .NET
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  EesProbe -> /tmp/tmp.tcKQnRyeyB/out/EesProbe.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.58
