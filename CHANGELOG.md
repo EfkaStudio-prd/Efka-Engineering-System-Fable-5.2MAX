@@ -16,6 +16,7 @@
 - Setelah benchmark pertama, `ees check cite` mendapat `--sources` dan `--per-number`. Parser yang diperbaiki wajib diuji pada input tetangga di `ees-diagnose`, `ees-build` dan `verify`.
 
 ### Not yet done or NOT_RUN
+- Adapter OpenCode belum bekerja dengan OpenCode 1.19.6 dari npm: config buatannya ditolak. Lihat docs/HARNESSES.md.
 - Skor CI versi ini hanya yang tertulis di cabang `ci-evidence`. Skor 100.0, READY, yang lama adalah milik 1.0.0-rc.1 saja.
 - Sesi nyata di harness selain Claude Code, model gratis atau open source, dan semua gate adopsi A1 sampai A10 masih NOT_RUN. Belum ada pengujian di mesin nyata, perangkat lunak CAM atau laptop pemilik.
 - Pin npm di `addons/pins.env` belum diverifikasi terhadap registry npm; job CI `harness` akan mencetak pin tersebut.

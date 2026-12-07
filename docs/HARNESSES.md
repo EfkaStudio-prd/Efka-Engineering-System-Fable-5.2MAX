@@ -71,6 +71,15 @@ Sesi real di Codex CLI, Gemini CLI, Cursor, Copilot CLI, dan OpenCode adalah **N
 - L1 fixture menutup Claude, Codex, Gemini, Cursor, dan Copilot. Fixture itu tidak menutup OpenCode rules atau `agents` host.
 - Test fixture bukan bukti bahwa CLI vendor real, model real, sandbox vendor, atau permission UI bekerja sama di laptop.
 
+## Temuan dari CI (7 Des 2026)
+
+Job `harness` di CI memasang empat CLI lain lewat add-on dan menjalankan perintah yang tidak butuh model atau login. Ini pengamatan, bukan sesi nyata; gate A7 tetap NOT_RUN.
+
+- Copilot CLI 1.0.121: `copilot skill list` menyebut 23 dari 23 skill EES di proyek.
+- Gemini CLI 0.71.0: terpasang. `gemini skills list --all` tidak menampilkan skill proyek karena folder belum di-trust, dan hook proyek dimatikan sampai folder di-trust. Jadi skill dan guard baru aktif setelah kamu trust folder itu di Gemini CLI.
+- Codex CLI 0.174.0: terpasang. Tidak ada perintah daftar skill tanpa model, jadi belum ada pengamatan soal skill.
+- OpenCode 1.19.6 (versi terbaru di npm; pin awal 2.4.5 tidak ada di npm): **adapter belum bekerja**. OpenCode menolak `opencode.jsonc` buatan adapter dengan pesan bahwa aturan izin format V2 tidak didukung OpenCode V1. Jangan jalankan `ees harness add opencode` atau `ees harness add all` di proyek yang dipakai dengan OpenCode 1.x; kalau sudah, lepas dengan `ees harness remove opencode`. Perbaikan (menulis aturan format V1) belum dibuat.
+
 ## Melepas lagi
 
 Jalankan `ees harness remove <id>`, atau `ees harness remove all`. Adapter membaca `.ees/harness.json` untuk tahu file yang dibuat, byte lama, dan hash yang dicatat.
