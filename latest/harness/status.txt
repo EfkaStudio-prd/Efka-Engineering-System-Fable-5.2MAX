@@ -1,0 +1,7 @@
+claude    added skills: 23 in .claude/skills  instructions: CLAUDE.md  guard: hook
+cursor    added skills: 23 in .claude/skills  instructions: AGENTS.md  guard: hook (own file and the Claude hooks)
+copilot   added skills: 23 in .claude/skills  instructions: AGENTS.md  guard: hook (own file and the Claude hooks)
+opencode  added skills: 23 in .claude/skills  instructions: AGENTS.md  guard: rules (deny list, no hook)
+codex     added skills: 23 in .agents/skills  instructions: AGENTS.md  guard: hook (trust it once with /hooks)
+gemini    added skills: 23 in .agents/skills  instructions: AGENTS.md  guard: hook
+agents    -     skills: 23 in .agents/skills  instructions: AGENTS.md  guard: none (this target has no guard)
