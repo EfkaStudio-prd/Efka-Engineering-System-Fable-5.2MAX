@@ -5,7 +5,7 @@ PASS  L1.files.allow             Guard file: 20 akses wajar tidak diblok
 PASS  L1.wrapper.exitcodes       Hook: exit code benar untuk 18 kasus (blok=2, lolos=0, input rusak=blok)
 PASS  L1.failclosed.nopython     Hook fail closed: tanpa python3, Bash dan file tool diblok, session tidak
 PASS  L1.failclosed.noguard      Hook fail closed: ees_guard.py hilang, perintah diblok
-PASS  L1.perf                    Hook cepat (rata-rata 41 ms per panggilan, batas 800 ms)
+PASS  L1.perf                    Hook cepat (rata-rata 40 ms per panggilan, batas 800 ms)
 PASS  L1.robust                  Hook tahan perintah 200 KB dan teks unicode
 PASS  L1.session.memory          SessionStart: status guardrail, isi STATE.md (Now), handoff terakhir dan pengingat compaction masuk konteks
 PASS  L1.session.tamper          SessionStart: setting yang dilemahkan memunculkan GUARDRAIL WARNING
@@ -239,18 +239,39 @@ PASS  L6.gcode.units_wrong_and_late test_gcode: test units wrong and late
 PASS  L6.gcode.unsupported_warning test_gcode: test unsupported warning
 PASS  L6.gcode.z_known_warning   test_gcode: test z known warning
 PASS  L6.suite.gcode             L6 test_gcode.py: tes unit ditemukan dan selesai (28 tes)
-FAIL  L6.unittest.office         unittest: test office
-      unner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_office.py", line 172, in OptionalOffice
-    available = all(__import__(x) for x in ("docx", "openpyxl", "pptx"))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_office.py", line 172, in <genexpr>
-    available = all(__import__(x) for x in ("docx", "openpyxl", "pptx"))
-                    ^^^^^^^^^^^^^
-ModuleNotFoundError: No module named 'docx'
-
-
-FAIL  L6.suite.office            L6 test_office.py: tes unit ditemukan dan selesai (1 tes)
-      hanya 1 tes yang jalan, minimum 5
+PASS  L6.office.docx_bad_zip     test_office: test docx bad zip
+PASS  L6.office.docx_clean       test_office: test docx clean
+PASS  L6.office.docx_empty_paras test_office: test docx empty paras
+PASS  L6.office.docx_heading     test_office: test docx heading
+PASS  L6.office.docx_short       test_office: test docx short
+PASS  L6.office.docx_tables      test_office: test docx tables
+PASS  L6.office.markdown_clean   test_office: test markdown clean
+PASS  L6.office.markdown_h1      test_office: test markdown h1
+PASS  L6.office.markdown_heading_skip test_office: test markdown heading skip
+PASS  L6.office.markdown_link    test_office: test markdown link
+PASS  L6.office.pdf_missing      test_office: test pdf missing
+PASS  L6.office.placeholder      test_office: test placeholder
+PASS  L6.office.pptx_empty       test_office: test pptx empty
+PASS  L6.office.pptx_no_title    test_office: test pptx no title
+PASS  L6.office.pptx_overflow_row_exists test_office: test pptx overflow row exists
+PASS  L6.office.pptx_words       test_office: test pptx words
+PASS  L6.office.unknown          test_office: test unknown
+PASS  L6.office.xlsx_cached      test_office: test xlsx cached
+PASS  L6.office.xlsx_clean       test_office: test xlsx clean
+PASS  L6.office.xlsx_empty       test_office: test xlsx empty
+PASS  L6.office.xlsx_error       test_office: test xlsx error
+PASS  L6.office.xlsx_recalc_not_requested test_office: test xlsx recalc not requested
+PASS  L6.office.xlsx_text_number test_office: test xlsx text number
+PASS  L6.office.xlsx_typed_total test_office: test xlsx typed total
+INFO  L6.office.real_docx_clean  test_office: test real docx clean
+      skipped: Office libraries unavailable
+INFO  L6.office.real_pptx_missing_title_and_tiny_text test_office: test real pptx missing title and tiny text
+      skipped: Office libraries unavailable
+INFO  L6.office.real_workbooks   test_office: test real workbooks
+      skipped: Office libraries unavailable
+INFO  L6.office.recalc_path      test_office: test recalc path
+      skipped: LibreOffice unavailable
+PASS  L6.suite.office            L6 test_office.py: tes unit ditemukan dan selesai (24 tes)
 PASS  L6.pack.binary             test_pack: test binary
 PASS  L6.pack.budget_truncates_whole_lines test_pack: test budget truncates whole lines
 PASS  L6.pack.code_nested_defs_imports_markers test_pack: test code nested defs imports markers
@@ -405,4 +426,4 @@ PASS  L7.harness.skill_copy_reduces_frontmatter_and_keeps_the_human_gate test_ha
 PASS  L7.harness.sync_refreshes_copies_after_the_kit_changed test_harness: test sync refreshes copies after the kit changed
 PASS  L7.suite.harness           L7 test_harness.py: tes unit ditemukan dan selesai (18 tes)
 
-396 checks, 2 failed
+423 checks, 0 failed

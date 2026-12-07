@@ -15,7 +15,7 @@ ef7d013605aed4263836431d112b03ea26c805a3 addons/kaitai.sh
 0e0f27ad06f9acc0cfa75265beb22fc6e72cab6d addons/native.sh
 bda8abf9ed6a27c4e0432333294a45d879352d25 addons/node.sh
 fe15f2e6fd1c0a59c2f38d90170cfd91843b6ee9 addons/opencode.sh
-6b07ac4f5e24678d8a274657ce7659e2b547d7a8 addons/pins.env
+c9c94cf7c5fb862b25cfdda48cb030b4ceaa99f9 addons/pins.env
 a7e2a6784693064ca35ef3b36feb06bd656e340c addons/re.sh
 f1a23b999536d0f8a70538504a8d05d6b9b13644 bench/ERRATA.md
 2640949a0564fb7aeab5f1c065553aa161d42bb6 bench/README.md
@@ -100,7 +100,7 @@ a18cf822cb1eb4bbe3785b47211129f03a280050 bench/results/2026-12-06-dev1/B/o2-logs
 f60935a24d3aed580cf0d1a1f113f662676b0466 bench/results/2026-12-06-dev1/B/s1-corpus/report.md
 3f9e4319e4293af843cb3235d239b746571f7872 bench/results/2026-12-06-dev1/B/s2-claims/corrected.md
 8e72955ffa604ec21dabecd13391c1729732ab00 bench/results/2026-12-06-dev1/B/s2-claims/verdicts.json
-bc76b84843f841fc713737e92179ef0e510a587f bench/results/2026-12-06-dev1/MANIFEST.json
+fb3054daada46615d9520e630925ce833bd521e5 bench/results/2026-12-06-dev1/MANIFEST.json
 e7761c2804fdd0166739e0c8fc314fec5a23bdc4 bench/results/2026-12-06-dev1/prompts/README.md
 5f9ed27be7baf9d0fcdff6909857d9ee9ec45f07 bench/results/2026-12-06-dev1/prompts/armA.md
 9ea1970f7aec4667daaac8eaa1f2cf4381f353c0 bench/results/2026-12-06-dev1/prompts/armB.md
@@ -751,7 +751,7 @@ a7f16b2399314ce6fa36655f18d13d1345357954 lib/eesx/cite.py
 7016aeffe21687500eafbdb3e383da4df67b4296 lib/eesx/core.py
 252409a187ee27af7e6749da4bee0c16a4cd5772 lib/eesx/css.py
 051cc4588450876c70af8341cff2b65e643baec0 lib/eesx/diagram.py
-21dd83e087f6af46838b0b252e5a15eff7f196e6 lib/eesx/dxf.py
+0546cf4670f26ed84b7fffffa376524928db24d3 lib/eesx/dxf.py
 ed710c1fec178d57e9844fba77e2a365f9f13f4e lib/eesx/dxfm.py
 ecf99b3daff004a80500a918db5f1343635065a4 lib/eesx/dxfw.py
 5cc08950977c9e15b602edd22c132c3aa5e8c737 lib/eesx/gcode.py
@@ -793,7 +793,7 @@ ebc98a96906a0f177c79cfb98103fce2b4c1f9a2 tests/tools/test_diagram.py
 2b30d7b4c73fcfcca346564552d36087500b040d tests/tools/test_dxfw.py
 2099ab2e24d23f6c8c0ae8213cb10d2535fd6645 tests/tools/test_gcode.py
 ff36f35c7d37e7b3eb9692844e22035279c0f63f tests/tools/test_harness.py
-32937347daf0255340efd16580dfb45174cf6f0b tests/tools/test_office.py
+33cc1b6d1ce940d0094d3900c9fc70263607e846 tests/tools/test_office.py
 e15ea696d88696cc0e408d0e3293efc473d83856 tests/tools/test_pack.py
 904cc35254d6fd5b76101985ec76a2347478eb6b tests/tools/test_prose.py
 2dd28f240bd7c8bd62fbb68706567fce8fa480e0 tests/tools/test_secrets.py
@@ -802,11 +802,11 @@ a7eb9cf78ff9669fe800d91344d4cc80ac194f32 tests/tools/test_web.py
 1cc7cf43075ec257f3dde1810aa059878fee9f20 tests/tools/test_worker.py
 f2a8e9d8468183fcb91b7af239386afeb9b86fc9 tools/ci/addons_smoke.sh
 fd01ddc5bd9a2f706929532bdcbd9cef00173555 tools/ci/bench.sh
-600c5ee49095e48acecec9d714496c1a29cb3b1f tools/ci/bench_in.sh
+c085c408e4ac7dba4d3a0c6ccca71bd5a028f473 tools/ci/bench_in.sh
 c1132a07f3f8f74f427d19a0414bad72d2654a76 tools/ci/container.sh
 a2ad5b70094f43113903b9d08e89628aa2d6c15d tools/ci/harness_probe.sh
 ead33cf8236bb3ff0123c190789593335b08b84c tools/ci/in_container.sh
-af93e2a32baf88c3c1c114ecd48bd45822c81905 tools/ci/ingest.sh
+eaf020ff33c8bebca84a1b9e5df90545ff7c870c tools/ci/ingest.sh
 0c5d12cab15ebb12b39428223f6201c8026a0ed3 tools/ci/lib.sh
 a817e09d86eaabe987fdd70449a231cdf8559dac tools/ci/live.sh
 3444c2f23a84df362c2e4efc698f6ce397fe961d tools/ci/unit.sh

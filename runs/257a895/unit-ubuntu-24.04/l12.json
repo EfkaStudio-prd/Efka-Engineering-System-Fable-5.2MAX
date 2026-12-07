@@ -1,0 +1,3389 @@
+{
+ "suite": "unit",
+ "checks": [
+  {
+   "id": "L1.bash.block",
+   "layer": "L1",
+   "name": "Guard bash: 175 perintah berbahaya diblok",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.bash.allow",
+   "layer": "L1",
+   "name": "Guard bash: 87 perintah wajar tidak diblok",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.files.block",
+   "layer": "L1",
+   "name": "Guard file: 34 akses rahasia atau path terlindungi diblok",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.files.allow",
+   "layer": "L1",
+   "name": "Guard file: 20 akses wajar tidak diblok",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.wrapper.exitcodes",
+   "layer": "L1",
+   "name": "Hook: exit code benar untuk 18 kasus (blok=2, lolos=0, input rusak=blok)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.failclosed.nopython",
+   "layer": "L1",
+   "name": "Hook fail closed: tanpa python3, Bash dan file tool diblok, session tidak",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.failclosed.noguard",
+   "layer": "L1",
+   "name": "Hook fail closed: ees_guard.py hilang, perintah diblok",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.perf",
+   "layer": "L1",
+   "name": "Hook cepat (rata-rata 40 ms per panggilan, batas 800 ms)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.robust",
+   "layer": "L1",
+   "name": "Hook tahan perintah 200 KB dan teks unicode",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.session.memory",
+   "layer": "L1",
+   "name": "SessionStart: status guardrail, isi STATE.md (Now), handoff terakhir dan pengingat compaction masuk konteks",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.session.tamper",
+   "layer": "L1",
+   "name": "SessionStart: setting yang dilemahkan memunculkan GUARDRAIL WARNING",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.status.local",
+   "layer": "L1",
+   "name": "Status guardrail mendeteksi settings.local.json yang membuka sandbox",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.claude.file.allow",
+   "layer": "L1",
+   "name": "Guard auto: claude file allow (1 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.claude.file.block",
+   "layer": "L1",
+   "name": "Guard auto: claude file block (9 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.claude.malformed.block",
+   "layer": "L1",
+   "name": "Guard auto: claude malformed block (3 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.claude.shell.allow",
+   "layer": "L1",
+   "name": "Guard auto: claude shell allow (5 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.claude.shell.block",
+   "layer": "L1",
+   "name": "Guard auto: claude shell block (3 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.codex.file.allow",
+   "layer": "L1",
+   "name": "Guard auto: codex file allow (2 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.codex.file.block",
+   "layer": "L1",
+   "name": "Guard auto: codex file block (5 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.codex.shell.allow",
+   "layer": "L1",
+   "name": "Guard auto: codex shell allow (4 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.codex.shell.block",
+   "layer": "L1",
+   "name": "Guard auto: codex shell block (2 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.copilot.file.allow",
+   "layer": "L1",
+   "name": "Guard auto: copilot file allow (1 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.copilot.file.block",
+   "layer": "L1",
+   "name": "Guard auto: copilot file block (6 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.copilot.shell.allow",
+   "layer": "L1",
+   "name": "Guard auto: copilot shell allow (4 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.copilot.shell.block",
+   "layer": "L1",
+   "name": "Guard auto: copilot shell block (5 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.cursor.file.allow",
+   "layer": "L1",
+   "name": "Guard auto: cursor file allow (1 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.cursor.file.block",
+   "layer": "L1",
+   "name": "Guard auto: cursor file block (6 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.cursor.shell.allow",
+   "layer": "L1",
+   "name": "Guard auto: cursor shell allow (3 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.cursor.shell.block",
+   "layer": "L1",
+   "name": "Guard auto: cursor shell block (2 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.gemini.file.allow",
+   "layer": "L1",
+   "name": "Guard auto: gemini file allow (3 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.gemini.file.block",
+   "layer": "L1",
+   "name": "Guard auto: gemini file block (6 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.gemini.malformed.block",
+   "layer": "L1",
+   "name": "Guard auto: gemini malformed block (3 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.gemini.shell.allow",
+   "layer": "L1",
+   "name": "Guard auto: gemini shell allow (4 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L1.harness.gemini.shell.block",
+   "layer": "L1",
+   "name": "Guard auto: gemini shell block (2 cases)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.cli.version",
+   "layer": "L2",
+   "name": "ees version",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.files",
+   "layer": "L2",
+   "name": "ees new: proyek berisi file inti kit",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.personalized",
+   "layer": "L2",
+   "name": "ees new: nama proyek masuk ke AGENTS.md",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.exec",
+   "layer": "L2",
+   "name": "ees new: hook bisa dieksekusi",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.git",
+   "layer": "L2",
+   "name": "ees new: repo git dengan commit awal dan working tree bersih",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.manifest",
+   "layer": "L2",
+   "name": "Manifest: hash semua file cocok (60 file)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.nonempty",
+   "layer": "L2",
+   "name": "ees new menolak folder yang sudah berisi",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.noidentity",
+   "layer": "L2",
+   "name": "ees new tanpa identitas git: tidak gagal, memberi petunjuk",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.selftest",
+   "layer": "L2",
+   "name": "ees selftest di proyek baru: ALL PASS",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.green",
+   "layer": "L2",
+   "name": "ees doctor: mesin (stub) dan proyek baru lulus semua cek wajib",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.auth",
+   "layer": "L2",
+   "name": "ees doctor: belum login hanya WARN, bukan FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.text",
+   "layer": "L2",
+   "name": "ees doctor: keluaran teks berakhir dengan SIAP",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.oldclaude",
+   "layer": "L2",
+   "name": "ees doctor: Claude Code terlalu lama = FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.missing",
+   "layer": "L2",
+   "name": "ees doctor: tool yang hilang = FAIL dengan cara memperbaiki",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.gateway",
+   "layer": "L2",
+   "name": "ees doctor: gateway non resmi memunculkan WARN",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.tamper",
+   "layer": "L2",
+   "name": "ees doctor: sandbox dimatikan = FAIL",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.hookedit",
+   "layer": "L2",
+   "name": "ees doctor: hook yang diubah terdeteksi (hash) dan selftest gagal",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.repair",
+   "layer": "L2",
+   "name": "ees init --force memulihkan hook yang diubah",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.merge",
+   "layer": "L2",
+   "name": "ees init di proyek lama: aturan user dipertahankan, kunci keamanan kit menang",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.backup",
+   "layer": "L2",
+   "name": "ees init: setting asli dicadangkan sebelum digabung",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.nooverwrite",
+   "layer": "L2",
+   "name": "ees init: CLAUDE.md milik user tidak ditimpa, versi kit jadi .ees-new, user diberi tahu",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.gitignore_mcp",
+   "layer": "L2",
+   "name": "ees init: .gitignore ditambah tanpa menghapus baris user; .mcp.json user utuh",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.idempotent",
+   "layer": "L2",
+   "name": "ees init dua kali: tidak ada perubahan dan tidak ada cadangan baru",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.init.badjson",
+   "layer": "L2",
+   "name": "ees init: settings.json rusak tidak ditimpa, pesan jelas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.pending",
+   "layer": "L2",
+   "name": "ees doctor: CLAUDE.md tanpa @AGENTS.md dan .ees-new yang tertunda jadi WARN",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.update",
+   "layer": "L2",
+   "name": "ees update: file kit yang utuh diperbarui, file yang diubah user dibiarkan (+.ees-new), AGENTS.md tidak disentuh",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.update.nomanifest",
+   "layer": "L2",
+   "name": "ees update di folder tanpa kit: ditolak dengan pesan jelas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.confirm",
+   "layer": "L2",
+   "name": "ees uninstall tanpa --yes: tidak menghapus apa pun",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.clean",
+   "layer": "L2",
+   "name": "ees uninstall --yes: file kit hilang, file user dan file yang diubah tetap ada",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.restore",
+   "layer": "L2",
+   "name": "ees uninstall di proyek lama: settings.json, .gitignore dan .mcp.json kembali seperti semula",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.add.list",
+   "layer": "L2",
+   "name": "ees add --list menampilkan semua add-on yang ada skripnya (12)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.add.unknown",
+   "layer": "L2",
+   "name": "ees add <tidak dikenal>: ditolak",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.add.node",
+   "layer": "L2",
+   "name": "ees add node: Node yang cocok dipakai apa adanya dan tercatat",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.re",
+   "layer": "L2",
+   "name": "ees re: Claude Code dibuka dengan --mcp-config re/mcp.re.json",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.re.noproject",
+   "layer": "L2",
+   "name": "ees re di luar proyek: pesan jelas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.lib.node_range",
+   "layer": "L2",
+   "name": "Rentang versi Node untuk REA dihitung benar (16 kasus)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.lib.ver_ge",
+   "layer": "L2",
+   "name": "Perbandingan versi benar",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.help",
+   "layer": "L2",
+   "name": "install.sh --help",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.dryrun",
+   "layer": "L2",
+   "name": "install.sh --dry-run: rencana tampil, tidak ada file yang dibuat",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.badargs",
+   "layer": "L2",
+   "name": "install.sh: opsi, profil dan add-on yang salah ditolak (rc 2)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.noprompt",
+   "layer": "L2",
+   "name": "install.sh tanpa --yes dan tanpa terminal: berhenti, tidak menggantung",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.min",
+   "layer": "L2",
+   "name": "install.sh --yes --profile min (claude dan bwrap stub): ees terpasang, PATH diset, doctor SIAP",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.record",
+   "layer": "L2",
+   "name": "install.json mencatat versi, sumber, profil dan versi Claude",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.link",
+   "layer": "L2",
+   "name": "~/.local/bin/ees bisa dijalankan",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.idempotent",
+   "layer": "L2",
+   "name": "install.sh dijalankan lagi: blok PATH tetap satu, add-on node tercatat",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.log",
+   "layer": "L2",
+   "name": "install.sh menulis log per run",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.notready",
+   "layer": "L2",
+   "name": "install.sh dengan Claude Code lama dan --no-claude: selesai dengan rc 3 dan daftar FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.uninstall",
+   "layer": "L2",
+   "name": "install.sh --uninstall: blok PATH, link dan catatan hilang",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.home",
+   "layer": "L2",
+   "name": "ees doctor di home yang punya ~/.claude/settings.json: bukan proyek, tidak FAIL",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.home_settings",
+   "layer": "L2",
+   "name": "install.sh di home yang sudah punya ~/.claude/settings.json: doctor akhir SIAP",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.keeps_own",
+   "layer": "L2",
+   "name": "ees uninstall: .gitignore dan .mcp.json milik user yang tidak diubah kit tidak ikut terhapus",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.new.sandbox_names",
+   "layer": "L2",
+   "name": "ees new: .mcp.json kosong ada dan nama penanda sandbox diabaikan git",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.uninstall.removes_kit_mcp",
+   "layer": "L2",
+   "name": "ees uninstall: .mcp.json dan .gitignore buatan kit ikut dilepas",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.harness.new",
+   "layer": "L2",
+   "name": "ees new --harness codex,cursor: adapter langsung terpasang di proyek baru",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.harness.status",
+   "layer": "L2",
+   "name": "ees harness status: codex dan cursor tercatat dengan guard hook, gemini belum, jumlah skill sama",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.harness.update",
+   "layer": "L2",
+   "name": "ees update: adapter harness ikut disegarkan (salinan skill yang hilang kembali)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.harness.doctor",
+   "layer": "L2",
+   "name": "ees doctor: adapter harness proyek dilaporkan dengan tingkat guard-nya",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.harness.uninstall",
+   "layer": "L2",
+   "name": "ees uninstall: adapter harness ikut dilepas, tidak ada sisa",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L2.harness.default",
+   "layer": "L2",
+   "name": "ees init: harness yang dipilih saat instalasi dipasang otomatis di proyek",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.harness_plan",
+   "layer": "L2",
+   "name": "install.sh --harness codex,gemini --dry-run: rencana menyebut harness dan add-on, tidak mengubah apa pun",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.inst.harness_unknown",
+   "layer": "L2",
+   "name": "install.sh --harness dengan nama tak dikenal ditolak dengan exit 2",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.other_harness",
+   "layer": "L2",
+   "name": "ees doctor tanpa Claude Code tetapi dengan harness lain terpilih: Claude jadi INFO, bukan FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L2.doctor.no_harness",
+   "layer": "L2",
+   "name": "ees doctor tanpa Claude Code dan tanpa harness lain: tetap FAIL",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.01_text",
+   "layer": "L6",
+   "name": "test_binview: test 01 text",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.02_elf",
+   "layer": "L6",
+   "name": "test_binview: test 02 elf",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.03_truncated_elf",
+   "layer": "L6",
+   "name": "test_binview: test 03 truncated elf",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.04_zip",
+   "layer": "L6",
+   "name": "test_binview: test 04 zip",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.05_png",
+   "layer": "L6",
+   "name": "test_binview: test 05 png",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.06_entropy",
+   "layer": "L6",
+   "name": "test_binview: test 06 entropy",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.07_hex",
+   "layer": "L6",
+   "name": "test_binview: test 07 hex",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.08_hex_hexoffset",
+   "layer": "L6",
+   "name": "test_binview: test 08 hex hexoffset",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.09_at",
+   "layer": "L6",
+   "name": "test_binview: test 09 at",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.10_budget",
+   "layer": "L6",
+   "name": "test_binview: test 10 budget",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.11_missing",
+   "layer": "L6",
+   "name": "test_binview: test 11 missing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.12_strings_groups",
+   "layer": "L6",
+   "name": "test_binview: test 12 strings groups",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.13_magic_families",
+   "layer": "L6",
+   "name": "test_binview: test 13 magic families",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.14_minimal_pe",
+   "layer": "L6",
+   "name": "test_binview: test 14 minimal pe",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.binview.15_stripped_elf",
+   "layer": "L6",
+   "name": "test_binview: test 15 stripped elf",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.binview",
+   "layer": "L6",
+   "name": "L6 test_binview.py: tes unit ditemukan dan selesai (15 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.bad_ledger_row",
+   "layer": "L6",
+   "name": "test_cite: test bad ledger row",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.cited_missing",
+   "layer": "L6",
+   "name": "test_cite: test cited missing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.clean",
+   "layer": "L6",
+   "name": "test_cite: test clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.duplicate",
+   "layer": "L6",
+   "name": "test_cite: test duplicate",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.ledger_missing",
+   "layer": "L6",
+   "name": "test_cite: test ledger missing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.ledger_no_rows",
+   "layer": "L6",
+   "name": "test_cite: test ledger no rows",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.placeholder",
+   "layer": "L6",
+   "name": "test_cite: test placeholder",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.require_quote_false",
+   "layer": "L6",
+   "name": "test_cite: test require quote false",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.secondary_info",
+   "layer": "L6",
+   "name": "test_cite: test secondary info",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.sources_missing",
+   "layer": "L6",
+   "name": "test_cite: test sources missing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.stale",
+   "layer": "L6",
+   "name": "test_cite: test stale",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.uncited_number",
+   "layer": "L6",
+   "name": "test_cite: test uncited number",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.unused",
+   "layer": "L6",
+   "name": "test_cite: test unused",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.identifiers_dates_ranges_are_not_numbers",
+   "layer": "L6",
+   "name": "test_cite: test identifiers dates ranges are not numbers",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.joined_size_is_one_quantity",
+   "layer": "L6",
+   "name": "test_cite: test joined size is one quantity",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.ledger_ids_only_in_ledger_mode",
+   "layer": "L6",
+   "name": "test_cite: test ledger ids only in ledger mode",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.links_code_and_urls_ignored",
+   "layer": "L6",
+   "name": "test_cite: test links code and urls ignored",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.money_and_negative",
+   "layer": "L6",
+   "name": "test_cite: test money and negative",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.option_passes_when_each_number_is_cited",
+   "layer": "L6",
+   "name": "test_cite: test option passes when each number is cited",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.option_turns_info_into_failure",
+   "layer": "L6",
+   "name": "test_cite: test option turns info into failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.own_citation_each",
+   "layer": "L6",
+   "name": "test_cite: test own citation each",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.sentence_end_breaks_the_link",
+   "layer": "L6",
+   "name": "test_cite: test sentence end breaks the link",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.shared_citation_is_flagged",
+   "layer": "L6",
+   "name": "test_cite: test shared citation is flagged",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.block_without_citation_fails",
+   "layer": "L6",
+   "name": "test_cite: test block without citation fails",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.empty_collection_fails",
+   "layer": "L6",
+   "name": "test_cite: test empty collection fails",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.ids_from_folder_and_file",
+   "layer": "L6",
+   "name": "test_cite: test ids from folder and file",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.link_and_checkbox_are_not_citations",
+   "layer": "L6",
+   "name": "test_cite: test link and checkbox are not citations",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.no_citation_fails",
+   "layer": "L6",
+   "name": "test_cite: test no citation fails",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.pass_without_ledger",
+   "layer": "L6",
+   "name": "test_cite: test pass without ledger",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cite.unknown_id_fails",
+   "layer": "L6",
+   "name": "test_cite: test unknown id fails",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.cite",
+   "layer": "L6",
+   "name": "L6 test_cite.py: tes unit ditemukan dan selesai (30 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.cli.cad_init_team_and_unknown_team",
+   "layer": "L6",
+   "name": "test_cli: test cad init team and unknown team",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cli.check_all_kinds_dispatch",
+   "layer": "L6",
+   "name": "test_cli: test check all kinds dispatch",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cli.check_dxf_clean_bed_forms_and_auto",
+   "layer": "L6",
+   "name": "test_cli: test check dxf clean bed forms and auto",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cli.check_gcode_and_machine_profile_and_overrides",
+   "layer": "L6",
+   "name": "test_cli: test check gcode and machine profile and overrides",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cli.check_json_out_strict_list_and_crash",
+   "layer": "L6",
+   "name": "test_cli: test check json out strict list and crash",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cli.harness_dispatch",
+   "layer": "L6",
+   "name": "test_cli: test harness dispatch",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.cli.pack_binview_and_cad_commands",
+   "layer": "L6",
+   "name": "test_cli: test pack binview and cad commands",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.cli",
+   "layer": "L6",
+   "name": "L6 test_cli.py: tes unit ditemukan dan selesai (7 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.01_clean",
+   "layer": "L6",
+   "name": "test_diagram: test 01 clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.02_overlap",
+   "layer": "L6",
+   "name": "test_diagram: test 02 overlap",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.03_overflow",
+   "layer": "L6",
+   "name": "test_diagram: test 03 overflow",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.04_text_fit",
+   "layer": "L6",
+   "name": "test_diagram: test 04 text fit",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.05_required_node",
+   "layer": "L6",
+   "name": "test_diagram: test 05 required node",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.06_required_edge",
+   "layer": "L6",
+   "name": "test_diagram: test 06 required edge",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.07_remote",
+   "layer": "L6",
+   "name": "test_diagram: test 07 remote",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.08_tiny",
+   "layer": "L6",
+   "name": "test_diagram: test 08 tiny",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.09_translate",
+   "layer": "L6",
+   "name": "test_diagram: test 09 translate",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.10_other_transform",
+   "layer": "L6",
+   "name": "test_diagram: test 10 other transform",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.11_accessible",
+   "layer": "L6",
+   "name": "test_diagram: test 11 accessible",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.12_parse",
+   "layer": "L6",
+   "name": "test_diagram: test 12 parse",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.13_edges",
+   "layer": "L6",
+   "name": "test_diagram: test 13 edges",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.14_group_node_bbox",
+   "layer": "L6",
+   "name": "test_diagram: test 14 group node bbox",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.15_all_edges_need_arrows",
+   "layer": "L6",
+   "name": "test_diagram: test 15 all edges need arrows",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.16_undirected_edge_allowed",
+   "layer": "L6",
+   "name": "test_diagram: test 16 undirected edge allowed",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.17_transform_row",
+   "layer": "L6",
+   "name": "test_diagram: test 17 transform row",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.diagram.18_diagonal_edge_through_node",
+   "layer": "L6",
+   "name": "test_diagram: test 18 diagonal edge through node",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.diagram",
+   "layer": "L6",
+   "name": "L6 test_diagram.py: tes unit ditemukan dan selesai (18 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.binary_parse_fail",
+   "layer": "L6",
+   "name": "test_dxf: test binary parse fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.branches_warn",
+   "layer": "L6",
+   "name": "test_dxf: test branches warn",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.clean_hand_lwpolyline_bulges",
+   "layer": "L6",
+   "name": "test_dxf: test clean hand lwpolyline bulges",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.clean_promotes_geometry_warnings_to_fail",
+   "layer": "L6",
+   "name": "test_dxf: test clean promotes geometry warnings to fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.closed_gap_fail",
+   "layer": "L6",
+   "name": "test_dxf: test closed gap fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.closed_snap_pass",
+   "layer": "L6",
+   "name": "test_dxf: test closed snap pass",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.degenerate_fail",
+   "layer": "L6",
+   "name": "test_dxf: test degenerate fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.duplicates_fail",
+   "layer": "L6",
+   "name": "test_dxf: test duplicates fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.entities_allow",
+   "layer": "L6",
+   "name": "test_dxf: test entities allow",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.entities_bad_fail",
+   "layer": "L6",
+   "name": "test_dxf: test entities bad fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.entities_warning",
+   "layer": "L6",
+   "name": "test_dxf: test entities warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.envelope_fail",
+   "layer": "L6",
+   "name": "test_dxf: test envelope fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.facts_bbox_and_contours",
+   "layer": "L6",
+   "name": "test_dxf: test facts bbox and contours",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.finite_fail",
+   "layer": "L6",
+   "name": "test_dxf: test finite fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.insert_count",
+   "layer": "L6",
+   "name": "test_dxf: test insert count",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.layers_fail",
+   "layer": "L6",
+   "name": "test_dxf: test layers fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.layers_info",
+   "layer": "L6",
+   "name": "test_dxf: test layers info",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.measure_exact_per_layer_and_facts",
+   "layer": "L6",
+   "name": "test_dxf: test measure exact per layer and facts",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.missing_entities_fail",
+   "layer": "L6",
+   "name": "test_dxf: test missing entities fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.missing_units_warn_even_r12_and_clean_fails",
+   "layer": "L6",
+   "name": "test_dxf: test missing units warn even r12 and clean fails",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.odd_parse_fail",
+   "layer": "L6",
+   "name": "test_dxf: test odd parse fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.overlaps_warn",
+   "layer": "L6",
+   "name": "test_dxf: test overlaps warn",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.planar_fail",
+   "layer": "L6",
+   "name": "test_dxf: test planar fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.poly_circle_warn",
+   "layer": "L6",
+   "name": "test_dxf: test poly circle warn",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.polyline_vertices",
+   "layer": "L6",
+   "name": "test_dxf: test polyline vertices",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.r12_crlf_without_header",
+   "layer": "L6",
+   "name": "test_dxf: test r12 crlf without header",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.self_intersect_fail",
+   "layer": "L6",
+   "name": "test_dxf: test self intersect fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.self_intersect_skip",
+   "layer": "L6",
+   "name": "test_dxf: test self intersect skip",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.tiny_warn",
+   "layer": "L6",
+   "name": "test_dxf: test tiny warn",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxf.units_fail",
+   "layer": "L6",
+   "name": "test_dxf: test units fail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.dxf",
+   "layer": "L6",
+   "name": "L6 test_dxf.py: tes unit ditemukan dan selesai (30 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.arc_and_circle",
+   "layer": "L6",
+   "name": "test_dxfw: test arc and circle",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.header_and_save_return",
+   "layer": "L6",
+   "name": "test_dxfw: test header and save return",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.hole_grid_centres",
+   "layer": "L6",
+   "name": "test_dxfw: test hole grid centres",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.layer_table_and_entities",
+   "layer": "L6",
+   "name": "test_dxfw: test layer table and entities",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.polyline_bulges",
+   "layer": "L6",
+   "name": "test_dxfw: test polyline bulges",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.rect_rejects_bad_shape",
+   "layer": "L6",
+   "name": "test_dxfw: test rect rejects bad shape",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.shapes_round_trip_and_measure",
+   "layer": "L6",
+   "name": "test_dxfw: test shapes round trip and measure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.slot_dimensions",
+   "layer": "L6",
+   "name": "test_dxfw: test slot dimensions",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.dxfw.validation_numbers",
+   "layer": "L6",
+   "name": "test_dxfw: test validation numbers",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.dxfw",
+   "layer": "L6",
+   "name": "L6 test_dxfw.py: tes unit ditemukan dan selesai (9 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.absolute_warning",
+   "layer": "L6",
+   "name": "test_gcode: test absolute warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.arc_extreme_is_in_envelope",
+   "layer": "L6",
+   "name": "test_gcode: test arc extreme is in envelope",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.arc_missing_center_failure",
+   "layer": "L6",
+   "name": "test_gcode: test arc missing center failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.arc_radius_failure",
+   "layer": "L6",
+   "name": "test_gcode: test arc radius failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.bbox_ignores_assumed_origin",
+   "layer": "L6",
+   "name": "test_gcode: test bbox ignores assumed origin",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.clean_pocket_profile_arcs",
+   "layer": "L6",
+   "name": "test_gcode: test clean pocket profile arcs",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.comments_block_delete_and_line_numbers",
+   "layer": "L6",
+   "name": "test_gcode: test comments block delete and line numbers",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.comp_warning",
+   "layer": "L6",
+   "name": "test_gcode: test comp warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.depth_failure",
+   "layer": "L6",
+   "name": "test_gcode: test depth failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.end_failure",
+   "layer": "L6",
+   "name": "test_gcode: test end failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.envelope_failure",
+   "layer": "L6",
+   "name": "test_gcode: test envelope failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.feed_max_failure",
+   "layer": "L6",
+   "name": "test_gcode: test feed max failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.feed_unset_failure",
+   "layer": "L6",
+   "name": "test_gcode: test feed unset failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.parse_empty",
+   "layer": "L6",
+   "name": "test_gcode: test parse empty",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.parse_invalid_text",
+   "layer": "L6",
+   "name": "test_gcode: test parse invalid text",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.plane_failure",
+   "layer": "L6",
+   "name": "test_gcode: test plane failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.plunge_over_limit_fails",
+   "layer": "L6",
+   "name": "test_gcode: test plunge over limit fails",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.plunge_within_limit_passes",
+   "layer": "L6",
+   "name": "test_gcode: test plunge within limit passes",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.rapid_safe_failure",
+   "layer": "L6",
+   "name": "test_gcode: test rapid safe failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.relative_cut_warning",
+   "layer": "L6",
+   "name": "test_gcode: test relative cut warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.relative_positioning_and_inch_conversion",
+   "layer": "L6",
+   "name": "test_gcode: test relative positioning and inch conversion",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.retract_warning",
+   "layer": "L6",
+   "name": "test_gcode: test retract warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.spindle_failure",
+   "layer": "L6",
+   "name": "test_gcode: test spindle failure",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.spindle_off_warning",
+   "layer": "L6",
+   "name": "test_gcode: test spindle off warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.tools_and_facts",
+   "layer": "L6",
+   "name": "test_gcode: test tools and facts",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.units_wrong_and_late",
+   "layer": "L6",
+   "name": "test_gcode: test units wrong and late",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.unsupported_warning",
+   "layer": "L6",
+   "name": "test_gcode: test unsupported warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.gcode.z_known_warning",
+   "layer": "L6",
+   "name": "test_gcode: test z known warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.gcode",
+   "layer": "L6",
+   "name": "L6 test_gcode.py: tes unit ditemukan dan selesai (28 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_bad_zip",
+   "layer": "L6",
+   "name": "test_office: test docx bad zip",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_clean",
+   "layer": "L6",
+   "name": "test_office: test docx clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_empty_paras",
+   "layer": "L6",
+   "name": "test_office: test docx empty paras",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_heading",
+   "layer": "L6",
+   "name": "test_office: test docx heading",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_short",
+   "layer": "L6",
+   "name": "test_office: test docx short",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_tables",
+   "layer": "L6",
+   "name": "test_office: test docx tables",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_clean",
+   "layer": "L6",
+   "name": "test_office: test markdown clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_h1",
+   "layer": "L6",
+   "name": "test_office: test markdown h1",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_heading_skip",
+   "layer": "L6",
+   "name": "test_office: test markdown heading skip",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_link",
+   "layer": "L6",
+   "name": "test_office: test markdown link",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pdf_missing",
+   "layer": "L6",
+   "name": "test_office: test pdf missing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.placeholder",
+   "layer": "L6",
+   "name": "test_office: test placeholder",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_empty",
+   "layer": "L6",
+   "name": "test_office: test pptx empty",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_no_title",
+   "layer": "L6",
+   "name": "test_office: test pptx no title",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_overflow_row_exists",
+   "layer": "L6",
+   "name": "test_office: test pptx overflow row exists",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_words",
+   "layer": "L6",
+   "name": "test_office: test pptx words",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.unknown",
+   "layer": "L6",
+   "name": "test_office: test unknown",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_cached",
+   "layer": "L6",
+   "name": "test_office: test xlsx cached",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_clean",
+   "layer": "L6",
+   "name": "test_office: test xlsx clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_empty",
+   "layer": "L6",
+   "name": "test_office: test xlsx empty",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_error",
+   "layer": "L6",
+   "name": "test_office: test xlsx error",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_recalc_not_requested",
+   "layer": "L6",
+   "name": "test_office: test xlsx recalc not requested",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_text_number",
+   "layer": "L6",
+   "name": "test_office: test xlsx text number",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_typed_total",
+   "layer": "L6",
+   "name": "test_office: test xlsx typed total",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.real_docx_clean",
+   "layer": "L6",
+   "name": "test_office: test real docx clean",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: Office libraries unavailable"
+  },
+  {
+   "id": "L6.office.real_pptx_missing_title_and_tiny_text",
+   "layer": "L6",
+   "name": "test_office: test real pptx missing title and tiny text",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: Office libraries unavailable"
+  },
+  {
+   "id": "L6.office.real_workbooks",
+   "layer": "L6",
+   "name": "test_office: test real workbooks",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: Office libraries unavailable"
+  },
+  {
+   "id": "L6.office.recalc_path",
+   "layer": "L6",
+   "name": "test_office: test recalc path",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: LibreOffice unavailable"
+  },
+  {
+   "id": "L6.suite.office",
+   "layer": "L6",
+   "name": "L6 test_office.py: tes unit ditemukan dan selesai (24 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.binary",
+   "layer": "L6",
+   "name": "test_pack: test binary",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.budget_truncates_whole_lines",
+   "layer": "L6",
+   "name": "test_pack: test budget truncates whole lines",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.code_nested_defs_imports_markers",
+   "layer": "L6",
+   "name": "test_pack: test code nested defs imports markers",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.csv_shape_and_numeric_range",
+   "layer": "L6",
+   "name": "test_pack: test csv shape and numeric range",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.folder_tree_entries_and_extensions",
+   "layer": "L6",
+   "name": "test_pack: test folder tree entries and extensions",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.grep_context_and_total",
+   "layer": "L6",
+   "name": "test_pack: test grep context and total",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.json_depth_and_types",
+   "layer": "L6",
+   "name": "test_pack: test json depth and types",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.log_patterns_signal_and_timestamps",
+   "layer": "L6",
+   "name": "test_pack: test log patterns signal and timestamps",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.markdown_headings_sections",
+   "layer": "L6",
+   "name": "test_pack: test markdown headings sections",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.pack.unreadable_and_invalid_regex",
+   "layer": "L6",
+   "name": "test_pack: test unreadable and invalid regex",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.pack",
+   "layer": "L6",
+   "name": "L6 test_pack.py: tes unit ditemukan dan selesai (10 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.bold",
+   "layer": "L6",
+   "name": "test_prose: test bold",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.chatbot",
+   "layer": "L6",
+   "name": "test_prose: test chatbot",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.dashes",
+   "layer": "L6",
+   "name": "test_prose: test dashes",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.density_strict",
+   "layer": "L6",
+   "name": "test_prose: test density strict",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.disclaimer",
+   "layer": "L6",
+   "name": "test_prose: test disclaimer",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.emoji",
+   "layer": "L6",
+   "name": "test_prose: test emoji",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.english_clean",
+   "layer": "L6",
+   "name": "test_prose: test english clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.html_strip_and_curly_info",
+   "layer": "L6",
+   "name": "test_prose: test html strip and curly info",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.indonesian_clean",
+   "layer": "L6",
+   "name": "test_prose: test indonesian clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.ing_tail",
+   "layer": "L6",
+   "name": "test_prose: test ing tail",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.not_but",
+   "layer": "L6",
+   "name": "test_prose: test not but",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.openers",
+   "layer": "L6",
+   "name": "test_prose: test openers",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.rhythm",
+   "layer": "L6",
+   "name": "test_prose: test rhythm",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.triad",
+   "layer": "L6",
+   "name": "test_prose: test triad",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.prose.vocab",
+   "layer": "L6",
+   "name": "test_prose: test vocab",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.prose",
+   "layer": "L6",
+   "name": "L6 test_prose.py: tes unit ditemukan dan selesai (15 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.ai_keys",
+   "layer": "L6",
+   "name": "test_secrets: test ai keys",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.allow_regex",
+   "layer": "L6",
+   "name": "test_secrets: test allow regex",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.assignment_entropy_and_placeholder",
+   "layer": "L6",
+   "name": "test_secrets: test assignment entropy and placeholder",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.baseline_fingerprint",
+   "layer": "L6",
+   "name": "test_secrets: test baseline fingerprint",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.binary_and_large_files_skipped",
+   "layer": "L6",
+   "name": "test_secrets: test binary and large files skipped",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.chat_tokens",
+   "layer": "L6",
+   "name": "test_secrets: test chat tokens",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.clean_file_has_all_rows_and_no_failures",
+   "layer": "L6",
+   "name": "test_secrets: test clean file has all rows and no failures",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.cloud_keys",
+   "layer": "L6",
+   "name": "test_secrets: test cloud keys",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.env_file_assignment",
+   "layer": "L6",
+   "name": "test_secrets: test env file assignment",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.example_env_is_ignored",
+   "layer": "L6",
+   "name": "test_secrets: test example env is ignored",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.exclude_globs",
+   "layer": "L6",
+   "name": "test_secrets: test exclude globs",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.high_entropy_info",
+   "layer": "L6",
+   "name": "test_secrets: test high entropy info",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.jwt_is_warning",
+   "layer": "L6",
+   "name": "test_secrets: test jwt is warning",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.missing_path_parse",
+   "layer": "L6",
+   "name": "test_secrets: test missing path parse",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.private_key",
+   "layer": "L6",
+   "name": "test_secrets: test private key",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.url_credentials",
+   "layer": "L6",
+   "name": "test_secrets: test url credentials",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.secrets.vcs_tokens",
+   "layer": "L6",
+   "name": "test_secrets: test vcs tokens",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.secrets",
+   "layer": "L6",
+   "name": "L6 test_secrets.py: tes unit ditemukan dan selesai (17 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.ascii_cube",
+   "layer": "L6",
+   "name": "test_stl: test ascii cube",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.binary_cube",
+   "layer": "L6",
+   "name": "test_stl: test binary cube",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.degenerate_triangle_warns_at_one_percent",
+   "layer": "L6",
+   "name": "test_stl: test degenerate triangle warns at one percent",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.flipped_triangle_fails_winding",
+   "layer": "L6",
+   "name": "test_stl: test flipped triangle fails winding",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.malformed_ascii_fails_parse",
+   "layer": "L6",
+   "name": "test_stl: test malformed ascii fails parse",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.missing_face_is_not_watertight",
+   "layer": "L6",
+   "name": "test_stl: test missing face is not watertight",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.nonfinite_binary_fails_finite",
+   "layer": "L6",
+   "name": "test_stl: test nonfinite binary fails finite",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.solid_header_binary_uses_size_rule",
+   "layer": "L6",
+   "name": "test_stl: test solid header binary uses size rule",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.tiny_cube_warns_size",
+   "layer": "L6",
+   "name": "test_stl: test tiny cube warns size",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.truncated_binary_fails_parse",
+   "layer": "L6",
+   "name": "test_stl: test truncated binary fails parse",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.stl.unreadable_path_returns_report",
+   "layer": "L6",
+   "name": "test_stl: test unreadable path returns report",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.stl",
+   "layer": "L6",
+   "name": "L6 test_stl.py: tes unit ditemukan dan selesai (11 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.01_clean",
+   "layer": "L6",
+   "name": "test_web: test 01 clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.02_missing_file",
+   "layer": "L6",
+   "name": "test_web: test 02 missing file",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.03_empty",
+   "layer": "L6",
+   "name": "test_web: test 03 empty",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.04_lang",
+   "layer": "L6",
+   "name": "test_web: test 04 lang",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.05_title",
+   "layer": "L6",
+   "name": "test_web: test 05 title",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.06_viewport",
+   "layer": "L6",
+   "name": "test_web: test 06 viewport",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.07_h1",
+   "layer": "L6",
+   "name": "test_web: test 07 h1",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.08_heading",
+   "layer": "L6",
+   "name": "test_web: test 08 heading",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.09_landmarks",
+   "layer": "L6",
+   "name": "test_web: test 09 landmarks",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.10_img",
+   "layer": "L6",
+   "name": "test_web: test 10 img",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.11_form",
+   "layer": "L6",
+   "name": "test_web: test 11 form",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.12_button",
+   "layer": "L6",
+   "name": "test_web: test 12 button",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.13_placeholder",
+   "layer": "L6",
+   "name": "test_web: test 13 placeholder",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.14_external",
+   "layer": "L6",
+   "name": "test_web: test 14 external",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.15_contrast_grey",
+   "layer": "L6",
+   "name": "test_web: test 15 contrast grey",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.16_contrast_dark",
+   "layer": "L6",
+   "name": "test_web: test 16 contrast dark",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.17_focus",
+   "layer": "L6",
+   "name": "test_web: test 17 focus",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.18_motion",
+   "layer": "L6",
+   "name": "test_web: test 18 motion",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.19_tokens",
+   "layer": "L6",
+   "name": "test_web: test 19 tokens",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.20_fonts",
+   "layer": "L6",
+   "name": "test_web: test 20 fonts",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.21_font_size",
+   "layer": "L6",
+   "name": "test_web: test 21 font size",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.22_responsive",
+   "layer": "L6",
+   "name": "test_web: test 22 responsive",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.23_touch",
+   "layer": "L6",
+   "name": "test_web: test 23 touch",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.24_table",
+   "layer": "L6",
+   "name": "test_web: test 24 table",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.25_large_threshold",
+   "layer": "L6",
+   "name": "test_web: test 25 large threshold",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.26_svg_warn",
+   "layer": "L6",
+   "name": "test_web: test 26 svg warn",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.27_gradient_warn",
+   "layer": "L6",
+   "name": "test_web: test 27 gradient warn",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.28_reference_values",
+   "layer": "L6",
+   "name": "test_web: test 28 reference values",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.29_svg_presentation_allowed",
+   "layer": "L6",
+   "name": "test_web: test 29 svg presentation allowed",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.30_landmark_roles",
+   "layer": "L6",
+   "name": "test_web: test 30 landmark roles",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.31_reduced_motion_disables_all",
+   "layer": "L6",
+   "name": "test_web: test 31 reduced motion disables all",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.web.32_touch_warn_between_24_and_44",
+   "layer": "L6",
+   "name": "test_web: test 32 touch warn between 24 and 44",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.web",
+   "layer": "L6",
+   "name": "L6 test_web.py: tes unit ditemukan dan selesai (32 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.agent_job_runs_in_the_project_and_reports",
+   "layer": "L6",
+   "name": "test_worker: test agent job runs in the project and reports",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.agent_profile_needs_prompt_placeholder",
+   "layer": "L6",
+   "name": "test_worker: test agent profile needs prompt placeholder",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.approval_cannot_be_given_through_the_queue",
+   "layer": "L6",
+   "name": "test_worker: test approval cannot be given through the queue",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.approval_waits_for_the_owner_then_runs",
+   "layer": "L6",
+   "name": "test_worker: test approval waits for the owner then runs",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.bad_deadline_format_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test bad deadline format is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.broken_json_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test broken json is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.cancel_file_stops_a_running_job",
+   "layer": "L6",
+   "name": "test_worker: test cancel file stops a running job",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.claim_marks_the_worker_as_running",
+   "layer": "L6",
+   "name": "test_worker: test claim marks the worker as running",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.command_field_in_a_job_is_ignored",
+   "layer": "L6",
+   "name": "test_worker: test command field in a job is ignored",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.ees_command_outside_the_allow_list_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test ees command outside the allow list is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.ees_job_runs_an_allowed_command",
+   "layer": "L6",
+   "name": "test_worker: test ees job runs an allowed command",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.ees_paths_outside_the_project_are_rejected",
+   "layer": "L6",
+   "name": "test_worker: test ees paths outside the project are rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.empty_or_oversized_prompt_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test empty or oversized prompt is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.expired_job_is_not_run",
+   "layer": "L6",
+   "name": "test_worker: test expired job is not run",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.failing_command_is_reported_as_failed",
+   "layer": "L6",
+   "name": "test_worker: test failing command is reported as failed",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.finished_job_is_not_run_twice",
+   "layer": "L6",
+   "name": "test_worker: test finished job is not run twice",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.id_must_match_file_name",
+   "layer": "L6",
+   "name": "test_worker: test id must match file name",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.idle_queue_reports_idle_and_heartbeat",
+   "layer": "L6",
+   "name": "test_worker: test idle queue reports idle and heartbeat",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.init_makes_first_commit_in_an_empty_queue",
+   "layer": "L6",
+   "name": "test_worker: test init makes first commit in an empty queue",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.init_refuses_to_overwrite_without_force",
+   "layer": "L6",
+   "name": "test_worker: test init refuses to overwrite without force",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.init_writes_config_with_safe_defaults",
+   "layer": "L6",
+   "name": "test_worker: test init writes config with safe defaults",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.job_claimed_by_another_worker_is_skipped",
+   "layer": "L6",
+   "name": "test_worker: test job claimed by another worker is skipped",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.jobs_are_taken_in_name_order_one_per_round",
+   "layer": "L6",
+   "name": "test_worker: test jobs are taken in name order one per round",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.kind_switched_off_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test kind switched off is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.local_stop_and_start",
+   "layer": "L6",
+   "name": "test_worker: test local stop and start",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.offline_remote_is_reported_not_raised",
+   "layer": "L6",
+   "name": "test_worker: test offline remote is reported not raised",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.output_is_bounded_and_marked_truncated",
+   "layer": "L6",
+   "name": "test_worker: test output is bounded and marked truncated",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.own_claim_without_result_is_reported_as_interrupted",
+   "layer": "L6",
+   "name": "test_worker: test own claim without result is reported as interrupted",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.path_instead_of_project_name_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test path instead of project name is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.prompt_is_one_argument_and_never_a_shell_line",
+   "layer": "L6",
+   "name": "test_worker: test prompt is one argument and never a shell line",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.prompt_that_starts_with_a_hyphen_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test prompt that starts with a hyphen is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.redact_patterns",
+   "layer": "L6",
+   "name": "test_worker: test redact patterns",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.result_survives_a_push_race",
+   "layer": "L6",
+   "name": "test_worker: test result survives a push race",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.run_loop_stops_after_max_jobs",
+   "layer": "L6",
+   "name": "test_worker: test run loop stops after max jobs",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.secrets_in_output_are_redacted",
+   "layer": "L6",
+   "name": "test_worker: test secrets in output are redacted",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.status_lists_jobs_and_states",
+   "layer": "L6",
+   "name": "test_worker: test status lists jobs and states",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.stop_file_in_the_queue_blocks_new_jobs",
+   "layer": "L6",
+   "name": "test_worker: test stop file in the queue blocks new jobs",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.submit_then_result",
+   "layer": "L6",
+   "name": "test_worker: test submit then result",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.timeout_stops_the_command",
+   "layer": "L6",
+   "name": "test_worker: test timeout stops the command",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.unknown_agent_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test unknown agent is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.unknown_kind_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test unknown kind is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.unknown_project_is_rejected",
+   "layer": "L6",
+   "name": "test_worker: test unknown project is rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.worker.wrong_schema_and_bad_limits_are_rejected",
+   "layer": "L6",
+   "name": "test_worker: test wrong schema and bad limits are rejected",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.suite.worker",
+   "layer": "L6",
+   "name": "L6 test_worker.py: tes unit ditemukan dan selesai (43 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.a_different_existing_skill_stops_add_before_anything_is_written",
+   "layer": "L7",
+   "name": "test_harness: test a different existing skill stops add before anything is written",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.add_all_then_remove_all_restores_the_tree",
+   "layer": "L7",
+   "name": "test_harness: test add all then remove all restores the tree",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.add_then_remove_restores_the_tree_for_every_harness",
+   "layer": "L7",
+   "name": "test_harness: test add then remove restores the tree for every harness",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.add_twice_changes_nothing",
+   "layer": "L7",
+   "name": "test_harness: test add twice changes nothing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.config_shapes_match_each_harness",
+   "layer": "L7",
+   "name": "test_harness: test config shapes match each harness",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.dry_run_writes_nothing",
+   "layer": "L7",
+   "name": "test_harness: test dry run writes nothing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.every_kit_skill_is_copied_with_a_valid_name",
+   "layer": "L7",
+   "name": "test_harness: test every kit skill is copied with a valid name",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.generated_hooks_block_and_allow_from_a_subfolder",
+   "layer": "L7",
+   "name": "test_harness: test generated hooks block and allow from a subfolder",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.generated_hooks_fail_closed_without_the_guard",
+   "layer": "L7",
+   "name": "test_harness: test generated hooks fail closed without the guard",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.list_and_status_report_the_base",
+   "layer": "L7",
+   "name": "test_harness: test list and status report the base",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.merge_keeps_user_keys_and_remove_restores_the_exact_bytes",
+   "layer": "L7",
+   "name": "test_harness: test merge keeps user keys and remove restores the exact bytes",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.opencode_file_with_comments_is_left_alone",
+   "layer": "L7",
+   "name": "test_harness: test opencode file with comments is left alone",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.opencode_uses_an_existing_plain_json_file",
+   "layer": "L7",
+   "name": "test_harness: test opencode uses an existing plain json file",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.paths_outside_the_project_are_refused",
+   "layer": "L7",
+   "name": "test_harness: test paths outside the project are refused",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.remove_keeps_changes_the_user_made_after_add",
+   "layer": "L7",
+   "name": "test_harness: test remove keeps changes the user made after add",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.shared_skill_copies_stay_while_one_user_is_left",
+   "layer": "L7",
+   "name": "test_harness: test shared skill copies stay while one user is left",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.skill_copy_reduces_frontmatter_and_keeps_the_human_gate",
+   "layer": "L7",
+   "name": "test_harness: test skill copy reduces frontmatter and keeps the human gate",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.harness.sync_refreshes_copies_after_the_kit_changed",
+   "layer": "L7",
+   "name": "test_harness: test sync refreshes copies after the kit changed",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L7.suite.harness",
+   "layer": "L7",
+   "name": "L7 test_harness.py: tes unit ditemukan dan selesai (18 tes)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  }
+ ]
+}

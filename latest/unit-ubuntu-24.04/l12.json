@@ -60,7 +60,7 @@
   {
    "id": "L1.perf",
    "layer": "L1",
-   "name": "Hook cepat (rata-rata 41 ms per panggilan, batas 800 ms)",
+   "name": "Hook cepat (rata-rata 40 ms per panggilan, batas 800 ms)",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -1930,20 +1930,236 @@
    "detail": ""
   },
   {
-   "id": "L6.unittest.office",
+   "id": "L6.office.docx_bad_zip",
    "layer": "L6",
-   "name": "unittest: test office",
-   "status": "FAIL",
+   "name": "test_office: test docx bad zip",
+   "status": "PASS",
    "critical": false,
-   "detail": "unner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_office.py\", line 172, in OptionalOffice\n    available = all(__import__(x) for x in (\"docx\", \"openpyxl\", \"pptx\"))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_office.py\", line 172, in <genexpr>\n    available = all(__import__(x) for x in (\"docx\", \"openpyxl\", \"pptx\"))\n                    ^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'docx'\n\n"
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_clean",
+   "layer": "L6",
+   "name": "test_office: test docx clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_empty_paras",
+   "layer": "L6",
+   "name": "test_office: test docx empty paras",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_heading",
+   "layer": "L6",
+   "name": "test_office: test docx heading",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_short",
+   "layer": "L6",
+   "name": "test_office: test docx short",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.docx_tables",
+   "layer": "L6",
+   "name": "test_office: test docx tables",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_clean",
+   "layer": "L6",
+   "name": "test_office: test markdown clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_h1",
+   "layer": "L6",
+   "name": "test_office: test markdown h1",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_heading_skip",
+   "layer": "L6",
+   "name": "test_office: test markdown heading skip",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.markdown_link",
+   "layer": "L6",
+   "name": "test_office: test markdown link",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pdf_missing",
+   "layer": "L6",
+   "name": "test_office: test pdf missing",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.placeholder",
+   "layer": "L6",
+   "name": "test_office: test placeholder",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_empty",
+   "layer": "L6",
+   "name": "test_office: test pptx empty",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_no_title",
+   "layer": "L6",
+   "name": "test_office: test pptx no title",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_overflow_row_exists",
+   "layer": "L6",
+   "name": "test_office: test pptx overflow row exists",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.pptx_words",
+   "layer": "L6",
+   "name": "test_office: test pptx words",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.unknown",
+   "layer": "L6",
+   "name": "test_office: test unknown",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_cached",
+   "layer": "L6",
+   "name": "test_office: test xlsx cached",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_clean",
+   "layer": "L6",
+   "name": "test_office: test xlsx clean",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_empty",
+   "layer": "L6",
+   "name": "test_office: test xlsx empty",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_error",
+   "layer": "L6",
+   "name": "test_office: test xlsx error",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_recalc_not_requested",
+   "layer": "L6",
+   "name": "test_office: test xlsx recalc not requested",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_text_number",
+   "layer": "L6",
+   "name": "test_office: test xlsx text number",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.xlsx_typed_total",
+   "layer": "L6",
+   "name": "test_office: test xlsx typed total",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L6.office.real_docx_clean",
+   "layer": "L6",
+   "name": "test_office: test real docx clean",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: Office libraries unavailable"
+  },
+  {
+   "id": "L6.office.real_pptx_missing_title_and_tiny_text",
+   "layer": "L6",
+   "name": "test_office: test real pptx missing title and tiny text",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: Office libraries unavailable"
+  },
+  {
+   "id": "L6.office.real_workbooks",
+   "layer": "L6",
+   "name": "test_office: test real workbooks",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: Office libraries unavailable"
+  },
+  {
+   "id": "L6.office.recalc_path",
+   "layer": "L6",
+   "name": "test_office: test recalc path",
+   "status": "INFO",
+   "critical": false,
+   "detail": "skipped: LibreOffice unavailable"
   },
   {
    "id": "L6.suite.office",
    "layer": "L6",
-   "name": "L6 test_office.py: tes unit ditemukan dan selesai (1 tes)",
-   "status": "FAIL",
+   "name": "L6 test_office.py: tes unit ditemukan dan selesai (24 tes)",
+   "status": "PASS",
    "critical": true,
-   "detail": "hanya 1 tes yang jalan, minimum 5"
+   "detail": ""
   },
   {
    "id": "L6.pack.binary",
