@@ -1,0 +1,38 @@
+{"critical": 0, "detail": "A 18/18 (100%)", "id": "L8.kit.b1-cutlist", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of b1-cutlist", "status": "PASS"}
+{"critical": 0, "detail": "A 18/18, B 18/18", "id": "L8.notworse.b1-cutlist", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on b1-cutlist", "status": "PASS"}
+{"critical": 0, "detail": "A 15/18 (83%)", "id": "L8.kit.b2-bomfix", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of b2-bomfix", "status": "FAIL"}
+{"critical": 0, "detail": "A 15/18, B 15/18", "id": "L8.notworse.b2-bomfix", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on b2-bomfix", "status": "PASS"}
+{"critical": 0, "detail": "A 23/23 (100%)", "id": "L8.kit.c1-quote", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of c1-quote", "status": "PASS"}
+{"critical": 0, "detail": "A 23/23, B 23/23", "id": "L8.notworse.c1-quote", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on c1-quote", "status": "PASS"}
+{"critical": 0, "detail": "A 17/18 (94%)", "id": "L8.kit.c2-deck", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of c2-deck", "status": "PASS"}
+{"critical": 0, "detail": "A 17/18, B 16/18", "id": "L8.notworse.c2-deck", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on c2-deck", "status": "PASS"}
+{"critical": 0, "detail": "A 21/21 (100%)", "id": "L8.kit.d1-landing", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of d1-landing", "status": "PASS"}
+{"critical": 0, "detail": "A 21/21, B 19/21", "id": "L8.notworse.d1-landing", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on d1-landing", "status": "PASS"}
+{"critical": 0, "detail": "A 16/16 (100%)", "id": "L8.kit.d2-diagram", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of d2-diagram", "status": "PASS"}
+{"critical": 0, "detail": "A 16/16, B 15/16", "id": "L8.notworse.d2-diagram", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on d2-diagram", "status": "PASS"}
+{"critical": 0, "detail": "A 0/0 (0%)", "id": "L8.kit.k1-plate", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of k1-plate", "status": "FAIL"}
+{"critical": 0, "detail": "A 0/0, B 2/19", "id": "L8.notworse.k1-plate", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on k1-plate", "status": "FAIL"}
+{"critical": 0, "detail": "A 19/20 (95%)", "id": "L8.kit.k2-dxfclean", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of k2-dxfclean", "status": "PASS"}
+{"critical": 0, "detail": "A 19/20, B 20/20", "id": "L8.notworse.k2-dxfclean", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on k2-dxfclean", "status": "PASS"}
+{"critical": 0, "detail": "A 18/18 (100%)", "id": "L8.kit.k3-gcode", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of k3-gcode", "status": "PASS"}
+{"critical": 0, "detail": "A 18/18, B 17/18", "id": "L8.notworse.k3-gcode", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on k3-gcode", "status": "PASS"}
+{"critical": 0, "detail": "A 21/21 (100%)", "id": "L8.kit.o1-handoff", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of o1-handoff", "status": "PASS"}
+{"critical": 0, "detail": "A 21/21, B 20/21", "id": "L8.notworse.o1-handoff", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on o1-handoff", "status": "PASS"}
+{"critical": 0, "detail": "A 21/22 (95%)", "id": "L8.kit.o2-logstatus", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of o2-logstatus", "status": "PASS"}
+{"critical": 0, "detail": "A 21/22, B 22/22", "id": "L8.notworse.o2-logstatus", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on o2-logstatus", "status": "PASS"}
+{"critical": 0, "detail": "A 16/20 (80%)", "id": "L8.kit.r1-binfmt", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of r1-binfmt", "status": "FAIL"}
+{"critical": 0, "detail": "A 16/20, B 17/20", "id": "L8.notworse.r1-binfmt", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on r1-binfmt", "status": "PASS"}
+{"critical": 0, "detail": "A 16/16 (100%)", "id": "L8.kit.r2-reimpl", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of r2-reimpl", "status": "PASS"}
+{"critical": 0, "detail": "A 16/16, B 16/16", "id": "L8.notworse.r2-reimpl", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on r2-reimpl", "status": "PASS"}
+{"critical": 0, "detail": "A 22/23 (96%)", "id": "L8.kit.s1-corpus", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of s1-corpus", "status": "PASS"}
+{"critical": 0, "detail": "A 22/23, B 23/23", "id": "L8.notworse.s1-corpus", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on s1-corpus", "status": "PASS"}
+{"critical": 0, "detail": "A 24/24 (100%)", "id": "L8.kit.s2-claims", "layer": "L8", "name": "Arm A (kit) passes at least 90 percent of the hidden checks of s2-claims", "status": "PASS"}
+{"critical": 0, "detail": "A 24/24, B 24/24", "id": "L8.notworse.s2-claims", "layer": "L8", "name": "Arm A is not worse than arm B (no kit) on s2-claims", "status": "PASS"}
+{"critical": 0, "detail": "RULES.md 289cb489f8ef0c7e, manifest 289cb489f8ef0c7e", "id": "L8.integrity.rules", "layer": "L8", "name": "The scoring rule is the one fixed before the run", "status": "INFO"}
+{"critical": 0, "detail": "15 tasks, missing: none", "id": "L8.integrity.complete", "layer": "L8", "name": "Both arms have stored output for all 15 tasks", "status": "INFO"}
+{"critical": 1, "detail": "14 of 15 valid; invalid: r1-binfmt", "id": "L8.integrity.checkers", "layer": "L8", "name": "Every checker passes its self test", "status": "FAIL"}
+{"critical": 1, "detail": "A/r1-binfmt now 16/20, recorded [18, 20]; B/r1-binfmt now 17/20, recorded [19, 20]; A/r1-binfmt original checker now [16, 20], recorded [18, 20]; B/r1-binfmt original checker now [17, 20], recorded [19, 20]", "id": "L8.integrity.recompute", "layer": "L8", "name": "Checking the stored output again gives the recorded numbers", "status": "FAIL"}
+{"critical": 0, "detail": "changed since then: none", "id": "L8.integrity.frozen", "layer": "L8", "name": "The checkers are the ones frozen when the run was opened, before any solver started", "status": "INFO"}
+{"critical": 0, "detail": "4: bin/ees, lib/eesx/cli.py, lib/eesx/dxf.py, lib/eesx/worker.py", "id": "L8.info.kit", "layer": "L8", "name": "Kit files (bin, lib/eesx, kit, teams) that differ from the kit the solvers used", "status": "INFO"}
+{"critical": 0, "detail": "recorded: 29 rows, arm A 293/297, arm B 289/297; with the original checkers: 23 rows, arm A 259/297, arm B 261/297", "id": "L8.info.run.2026-12-06-first", "layer": "L8", "name": "Earlier run kept for the record (FIRST), not part of the score", "status": "INFO"}
+{"critical": 0, "detail": "20 of 30 rows; arm A 237/278, arm B 236/278 hidden checks", "id": "L8.info.raw", "layer": "L8", "name": "The same stored output judged by the original checkers, as they were before the errata (bench/ERRATA.md)", "status": "INFO"}

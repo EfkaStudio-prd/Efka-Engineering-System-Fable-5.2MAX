@@ -1,19 +1,25 @@
 Unable to find image 'debian:13' locally
 13: Pulling from library/debian
 133e21d3e00f: Pulling fs layer
+133e21d3e00f: Verifying Checksum
 133e21d3e00f: Download complete
 133e21d3e00f: Pull complete
 Digest: sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
 Status: Downloaded newer image for debian:13
-apt rc=100
+apt rc=0
+pip rc=0
 Debian GNU/Linux 13 (trixie)
-/src/tools/ci/bench_in.sh: line 12: python3: command not found
-/src/tools/ci/bench_in.sh: line 12: soffice: command not found
-/src/tools/ci/bench_in.sh: line 13: python3: command not found
-/src/tools/ci/bench_in.sh: line 14: fc-list: command not found
-0
-selftest rc=127
-score rc=127
-/src/tools/ci/bench_in.sh: line 16: python3: command not found
-/src/tools/ci/bench_in.sh: line 17: python3: command not found
+Python 3.13.5
+LibreOffice 26.8.3.1 680(Build:1)
+python-docx 1.2.0 python-pptx 1.0.2 openpyxl 3.1.5
+219
+selftest rc=1
+score rc=0
+L6 tests rc=0
+s1-corpus     good 23/23  bad 8/23  empty 0/23  VALID
+s2-claims     good 24/24  bad 11/24  empty 0/24  VALID
+valid: 14 of 15
+L8: 26 of 30 rows passed; integrity failures: 2
+
+307 checks, 0 failed
 docker rc=0

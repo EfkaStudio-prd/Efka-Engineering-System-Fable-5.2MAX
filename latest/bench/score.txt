@@ -1,1 +1,1 @@
-/src/tools/ci/bench_in.sh: line 17: python3: command not found
+L8: 26 of 30 rows passed; integrity failures: 2
