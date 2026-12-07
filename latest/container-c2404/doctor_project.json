@@ -1,5 +1,5 @@
 {
- "kit_version": "1.0.0-rc.1",
+ "kit_version": "2.0.0-rc.1",
  "root": "/home/dev/.ees/src",
  "project": "/home/dev/demo",
  "checks": [
@@ -35,7 +35,7 @@
    "id": "sys.claude",
    "name": "Claude Code",
    "status": "PASS",
-   "detail": "2.1.331 (diuji dengan 2.1.331, minimum 2.1.314)",
+   "detail": "2.1.332 (diuji dengan 2.1.331, minimum 2.1.314)",
    "fix": ""
   },
   {
@@ -91,7 +91,7 @@
    "id": "sys.disk",
    "name": "Ruang disk",
    "status": "PASS",
-   "detail": "11.7 GB bebas",
+   "detail": "11.6 GB bebas",
    "fix": ""
   },
   {
@@ -112,7 +112,7 @@
    "id": "proj.manifest",
    "name": "Manifest kit",
    "status": "PASS",
-   "detail": "versi 1.0.0-rc.1",
+   "detail": "versi 2.0.0-rc.1",
    "fix": ""
   },
   {
@@ -147,7 +147,7 @@
    "id": "proj.agents_md",
    "name": "AGENTS.md di bawah 200 baris",
    "status": "PASS",
-   "detail": "49 baris",
+   "detail": "50 baris",
    "fix": ""
   },
   {
