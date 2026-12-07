@@ -1,0 +1,13 @@
+cursor: changed 1 file(s)
+  merged into .cursor/hooks.json
+copilot: changed 1 file(s)
+  merged into .github/hooks/ees-guard.json
+opencode: changed 1 file(s)
+  merged into opencode.jsonc
+  note: OpenCode gets deny rules, not the guard hook. Keep its approval prompts on.
+codex: changed 27 file(s)
+  merged into .codex/hooks.json
+  wrote 26 file(s), first: .agents/skills/ees-build/SKILL.md
+  note: Open Codex in this project and trust the new hooks once with /hooks.
+gemini: changed 1 file(s)
+  merged into .gemini/settings.json

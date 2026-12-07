@@ -1,24 +1,21 @@
-2026-12-07T04:36:11Z   Node v22.23.5 sudah cocok
-2026-12-07T04:36:11Z   memasang @google/gemini-cli@0.71.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
+2026-12-07T04:50:03Z   Node v22.23.5 sudah cocok
+2026-12-07T04:50:03Z   memasang @google/gemini-cli@0.71.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
 npm warn deprecated @github/keytar@7.10.6: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
-added 7 packages in 10s
-2026-12-07T04:36:25Z   gemini 0.71.0 siap. Di dalam proyek: ees harness add gemini
-2026-12-07T04:36:27Z   Node v22.23.5 sudah cocok
-2026-12-07T04:36:27Z   memasang @openai/codex@0.174.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
+added 7 packages in 11s
+2026-12-07T04:50:16Z   gemini 0.71.0 siap. Di dalam proyek: ees harness add gemini
+2026-12-07T04:50:18Z   Node v22.23.5 sudah cocok
+2026-12-07T04:50:18Z   memasang @openai/codex@0.174.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
 
-added 2 packages in 4s
-2026-12-07T04:36:31Z   codex 0.174.0 siap. Di dalam proyek: ees harness add codex
-2026-12-07T04:36:32Z   Node v22.23.5 sudah cocok
-2026-12-07T04:36:32Z   memasang opencode-ai@2.4.5 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
-npm error code ETARGET
-npm error notarget No matching version found for opencode-ai@2.4.5.
-npm error notarget In most cases you or one of your dependencies are requesting
-npm error notarget a package version that doesn't exist.
-npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-07T04_36_32_353Z-debug-0.log
-2026-12-07T04:36:33Z PERINGATAN: npm install opencode-ai@2.4.5 gagal (lihat /home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/ev/install.log)
-2026-12-07T04:36:33Z   Node v22.23.5 sudah cocok
-2026-12-07T04:36:33Z   memasang @github/copilot@1.0.121 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
+added 2 packages in 6s
+2026-12-07T04:50:25Z   codex 0.174.0 siap. Di dalam proyek: ees harness add codex
+2026-12-07T04:50:25Z   Node v22.23.5 sudah cocok
+2026-12-07T04:50:25Z   memasang opencode-ai@1.19.6 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
 
-added 3 packages in 2s
-2026-12-07T04:36:37Z   copilot 1.0.121 siap. Di dalam proyek: ees harness add copilot
+added 3 packages in 11s
+2026-12-07T04:50:37Z   opencode 1.19.6 siap. Di dalam proyek: ees harness add opencode
+2026-12-07T04:50:38Z   Node v22.23.5 sudah cocok
+2026-12-07T04:50:38Z   memasang @github/copilot@1.0.121 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
+
+added 3 packages in 4s
+2026-12-07T04:50:43Z   copilot 1.0.121 siap. Di dalam proyek: ees harness add copilot

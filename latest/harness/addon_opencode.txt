@@ -1,3 +1,3 @@
   Node v22.23.5 sudah cocok
-  memasang opencode-ai@2.4.5 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
-PERINGATAN: npm install opencode-ai@2.4.5 gagal (lihat /home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/ev/install.log)
+  memasang opencode-ai@1.19.6 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)
+  opencode 1.19.6 siap. Di dalam proyek: ees harness add opencode
