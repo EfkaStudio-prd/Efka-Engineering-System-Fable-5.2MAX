@@ -17,10 +17,12 @@ echo "pip rc=$?" >> "$EV/env.txt"
   python3 -c 'import docx, pptx, openpyxl; print("python-docx", getattr(docx, "__version__", "?"), "python-pptx", pptx.__version__, "openpyxl", openpyxl.__version__)'
   fc-list : family | sort -u | wc -l
 } >> "$EV/env.txt" 2>&1
-python3 /src/bench/bench.py selftest --out "$EV/selftest.json" > "$EV/selftest.txt" 2>&1; echo "selftest rc=$?" >> "$EV/env.txt"
-python3 /src/bench/bench.py score --selftest "$EV/selftest.json" --out "$EV/l8.jsonl" --summary "$EV/SUMMARY.md" > "$EV/score.txt" 2>&1; echo "score rc=$?" >> "$EV/env.txt"
+# some checkers write a temporary file next to their key, and /src is read-only: work on a copy
+rm -rf /tmp/src && cp -a /src /tmp/src
+python3 /tmp/src/bench/bench.py selftest --out "$EV/selftest.json" > "$EV/selftest.txt" 2>&1; echo "selftest rc=$?" >> "$EV/env.txt"
+python3 /tmp/src/bench/bench.py score --selftest "$EV/selftest.json" --out "$EV/l8.jsonl" --summary "$EV/SUMMARY.md" > "$EV/score.txt" 2>&1; echo "score rc=$?" >> "$EV/env.txt"
 # the team tool tests once more, here with the office libraries and LibreOffice present (the unit job has neither)
-( cd /tmp && python3 /src/tests/run.py --only L6 --out "$EV/l12.json" > "$EV/l6.txt" 2>&1 ); echo "L6 tests rc=$?" >> "$EV/env.txt"
+( cd /tmp && python3 /tmp/src/tests/run.py --only L6 --out "$EV/l12.json" > "$EV/l6.txt" 2>&1 ); echo "L6 tests rc=$?" >> "$EV/env.txt"
 cat "$EV/env.txt"; tail -3 "$EV/selftest.txt"; cat "$EV/score.txt"; tail -2 "$EV/l6.txt"
 chmod -R a+rwX "$EV" 2>/dev/null
 exit 0
