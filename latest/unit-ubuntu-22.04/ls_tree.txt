@@ -1,5 +1,5 @@
 8adc392006f3f5125d976a5d5e7fe1fd59e4f30e .github/workflows/ci.yml
-73adfebc9905134182f34cf79add0a77e1eebb9d CHANGELOG.md
+14e20cf9fb8302a05fa3b2ae4d9304c970f26da2 CHANGELOG.md
 3296c1d89a6e68230fbe93fc8d8dc1f725637865 LICENSE
 8ec40da6b46fa4d5832be3244937f243aa0a4eeb README.md
 97041a78cf564cb56f4391fb7150bc66737f8bd0 VERSION
@@ -671,7 +671,7 @@ c2523e478d763d807c0b4a2aa00f7fe32a7ffe04 bench/tasks/s2-claims/public/task.md
 0f8cd2d7c5ad79b300bb05da681d8b1bfa9445c9 docs/ACCEPTANCE.md
 f45a01d516be180bffc4098f54114ed14c94fd8f docs/ARCHITECTURE.md
 112a9dbbd954409355cec9bf5e4b59baee3eabec docs/BENCHMARK.md
-08b8e59e1bed2381c4a9eedea46a7d4c0bc78295 docs/HARNESSES.md
+56b64e84a2a819814c34da09b97c7baa66f2d648 docs/HARNESSES.md
 f89b4baeff9cf3e1c8ee9f5248f4e78c9d0069ec docs/SECURITY.md
 47886dd43a4f9c403328ea3a8eaff09e52c19739 docs/STACK.md
 a0aa420e4787e861417a4a4354afffc3a11a6b67 docs/TEAMS.md
@@ -802,7 +802,7 @@ a7eb9cf78ff9669fe800d91344d4cc80ac194f32 tests/tools/test_web.py
 1cc7cf43075ec257f3dde1810aa059878fee9f20 tests/tools/test_worker.py
 f2a8e9d8468183fcb91b7af239386afeb9b86fc9 tools/ci/addons_smoke.sh
 fd01ddc5bd9a2f706929532bdcbd9cef00173555 tools/ci/bench.sh
-c085c408e4ac7dba4d3a0c6ccca71bd5a028f473 tools/ci/bench_in.sh
+6014ed6d93089910353c6b36d01f80d0af763047 tools/ci/bench_in.sh
 c1132a07f3f8f74f427d19a0414bad72d2654a76 tools/ci/container.sh
 a2ad5b70094f43113903b9d08e89628aa2d6c15d tools/ci/harness_probe.sh
 ead33cf8236bb3ff0123c190789593335b08b84c tools/ci/in_container.sh
