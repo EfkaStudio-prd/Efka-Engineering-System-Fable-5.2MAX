@@ -1,8 +1,8 @@
-EES Fable MAX 2.0.0-rc.1 -> /tmp/tmp.rKYIF16kHn/proj
+EES Fable MAX 2.0.0-rc.1 -> /tmp/tmp.MkWzjatkVA/proj
   baru: 60, diperbarui: 0, digabung: 0, sama: 0
 
 Langkah berikutnya:
-  1. cd /tmp/tmp.rKYIF16kHn/proj
+  1. cd /tmp/tmp.MkWzjatkVA/proj
   2. Buka agent coding kamu di folder ini:
        claude            (Claude Code; terima dialog trust sekali, /login kalau diminta)
        codex, gemini, opencode, copilot atau Cursor juga bisa: ees harness add <nama>   (daftar: ees harness list)
