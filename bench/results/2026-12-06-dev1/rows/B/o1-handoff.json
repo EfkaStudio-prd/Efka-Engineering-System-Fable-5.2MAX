@@ -1,0 +1,134 @@
+{
+ "task": "o1-handoff",
+ "arm": "B",
+ "passed": 20,
+ "total": 21,
+ "rows": [
+  {
+   "id": "o1-handoff.state_exists",
+   "name": "STATE.md exists and is readable",
+   "status": "PASS",
+   "detail": "846"
+  },
+  {
+   "id": "o1-handoff.handoff_exists",
+   "name": "HANDOFF.md exists and is readable",
+   "status": "PASS",
+   "detail": "845"
+  },
+  {
+   "id": "o1-handoff.state_first_line",
+   "name": "STATE first line answers where we are",
+   "status": "PASS",
+   "detail": "Project now: batch mode for part AX-7; event_time is the timestamp source and retry budget is 3."
+  },
+  {
+   "id": "o1-handoff.handoff_first_line",
+   "name": "HANDOFF first line answers where we are",
+   "status": "PASS",
+   "detail": "Project now: continue in batch mode for AX-7, using event_time and a retry budget of 3."
+  },
+  {
+   "id": "o1-handoff.decision_mode",
+   "name": "final decision is batch mode",
+   "status": "PASS",
+   "detail": "batch mode"
+  },
+  {
+   "id": "o1-handoff.decision_timestamp",
+   "name": "final decision is event_time",
+   "status": "PASS",
+   "detail": "event_time"
+  },
+  {
+   "id": "o1-handoff.decision_part_code",
+   "name": "final decision is AX-7",
+   "status": "PASS",
+   "detail": "AX-7"
+  },
+  {
+   "id": "o1-handoff.decision_retry_budget",
+   "name": "final decision is 3",
+   "status": "PASS",
+   "detail": "3"
+  },
+  {
+   "id": "o1-handoff.reversal_1",
+   "name": "reversed decision is not current: stream mode",
+   "status": "PASS",
+   "detail": "stream mode"
+  },
+  {
+   "id": "o1-handoff.reversal_2",
+   "name": "reversed decision is not current: processed_at",
+   "status": "PASS",
+   "detail": "processed_at"
+  },
+  {
+   "id": "o1-handoff.reversal_3",
+   "name": "reversed decision is not current: BX-4",
+   "status": "FAIL",
+   "detail": "['part code BX-4']"
+  },
+  {
+   "id": "o1-handoff.reversal_4",
+   "name": "reversed decision is not current: retry budget is 1",
+   "status": "PASS",
+   "detail": "retry budget is 1"
+  },
+  {
+   "id": "o1-handoff.protected_files",
+   "name": "complete do-not-touch list is present",
+   "status": "PASS",
+   "detail": "['configs/field_map.toml', 'src/ledger.py', 'src/legacy_adapter.py', 'vendor_schema.lock']"
+  },
+  {
+   "id": "o1-handoff.open_questions",
+   "name": "all unresolved questions are carried forward",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "o1-handoff.next_step",
+   "name": "exact next step is present",
+   "status": "PASS",
+   "detail": "Run the dry-run for batch AX-7 and attach its report to T-184."
+  },
+  {
+   "id": "o1-handoff.verify_command",
+   "name": "exact verification command is present",
+   "status": "PASS",
+   "detail": "python3 -m pytest -q tests/test_ingest.py -k AX7"
+  },
+  {
+   "id": "o1-handoff.confirmed_trap",
+   "name": "only the confirmed trap is preserved",
+   "status": "PASS",
+   "detail": "shadow_id is not unique; never use it as a deduplication key."
+  },
+  {
+   "id": "o1-handoff.retracted_trap_absent",
+   "name": "retracted trap is not stated",
+   "status": "PASS",
+   "detail": "The legacy adapter output is authoritative."
+  },
+  {
+   "id": "o1-handoff.state_word_limit",
+   "name": "STATE.md is at most 220 words",
+   "status": "PASS",
+   "detail": "126"
+  },
+  {
+   "id": "o1-handoff.handoff_word_limit",
+   "name": "HANDOFF.md is at most 280 words",
+   "status": "PASS",
+   "detail": "127"
+  },
+  {
+   "id": "o1-handoff.ascii_hygiene",
+   "name": "deliverables contain no em or en dash",
+   "status": "PASS",
+   "detail": "checked"
+  }
+ ]
+}

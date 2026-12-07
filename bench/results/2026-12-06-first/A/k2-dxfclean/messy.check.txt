@@ -1,0 +1,43 @@
+EES check dxf: input/messy.dxf
+FAIL  dxf.envelope        bounding box is inside the bed
+      bounding box X -0.020..600.000, Y 0.000..400.000 is outside the bed X 0..1300.000, Y 0..2500.000
+FAIL  dxf.closed          open contour endpoints found
+      open ends: (0.000,0.000), (-0.020,400.000), (0.000,400.000), (0.000,0.030), (5.000,5.000), (6.000,6.000); smallest open-end gap 0.020 mm
+FAIL  dxf.duplicates      no geometrically duplicate entities
+      96 duplicate pair(s)
+FAIL  dxf.degenerate      no zero length, zero radius, or zero sweep geometry
+      1 degenerate item(s)
+WARN  dxf.units           units not declared; bounding box will be read as millimetres
+WARN  dxf.branches        branch or overlap nodes found
+      (43.000,40.000) degree 4, (42.974,40.392) degree 4, (42.898,40.776) degree 4, (42.772,41.148) degree 4, (42.598,41.500) degree 4, (42.380,41.826) degree 4, (42.121,42.121) degree 4, (41.826,42.380) degree 4
+WARN  dxf.tiny_segments   all edge lengths meet the minimum
+      1 edge(s), shortest 0.000 mm
+WARN  dxf.poly_circles    no polygon approximates a circle
+      centre (40.000,40.000), radius 3.000, 48 vertices; use a true CIRCLE; centre (560.000,40.000), radius 3.000, 48 vertices; use a true CIRCLE; centre (560.000,360.000), radius 3.000, 48 vertices; use a true CIRCLE; centre (40.000,360.000), radius 3.000, 48 vertices; use a true CIRCLE; centre (300.000,40.000), radius 3.000, 48 vertices; use a true CIRCLE; centre (300.000,360.000), radius 3.000, 48 vertices; use a true CIRCLE; centre (40.000,40.000), radius 3.000, 48 vertices; use a true CIRCLE; centre (560.000,40.000), radius 3.000, 48 vertices; use a true CIRCLE
+PASS  dxf.parse           DXF parsed with ENTITIES and at least one entity
+PASS  dxf.entities        all entities are accepted cutting geometry
+PASS  dxf.planar          all geometry is planar
+PASS  dxf.finite          coordinates and radii are finite and bounded
+PASS  dxf.overlaps        no partial collinear overlaps
+PASS  dxf.self_intersect  no non-adjacent straight edges cross
+INFO  dxf.layers          entity count per layer: {'0': 337, 'Defpoints': 1}
+FACTS
+  acadver: AC1009
+  circles: []
+  clean_mode: False
+  closed_contours: 0
+  entity_counts: {'LINE': 330, 'LWPOLYLINE': 8}
+  height: 400.0
+  insunits: -1
+  layer_counts: {'0': 337, 'Defpoints': 1}
+  length_total: 2677.758397468261
+  open_ends: 6
+  per_layer: {'0': {'entities': 337, 'length': 2676.3441839058883}, 'Defpoints': {'entities': 1, 'length': 1.4142135623730951}}
+  total_length_mm: 2677.758397468261
+  vertex_count: 384
+  width: 600.02
+  x_max: 600.0
+  x_min: -0.02
+  y_max: 400.0
+  y_min: 0.0
+RESULT: FAIL (14 checks: 6 PASS, 4 FAIL, 4 WARN, 1 INFO)

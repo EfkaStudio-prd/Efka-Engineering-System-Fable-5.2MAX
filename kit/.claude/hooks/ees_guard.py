@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""EES Fable MAX guard hooks for Claude Code. Python 3.8+, stdlib only.
+"""EES Fable MAX guard hooks for coding agents. Python 3.8+, stdlib only.
+
+One guard for every harness that can run a command before a tool call. It reads the hook input of
+Claude Code, Codex, Gemini CLI, Cursor and Copilot CLI (field names differ, see _norm).
 
 Modes
   bash     PreToolUse for Bash: block irreversible, privileged, secret-reading or guard-tampering commands.
   files    PreToolUse for Read, Edit, Write, NotebookEdit: block secret files and protected paths.
   format   PostToolUse for Edit, Write: format the edited file when a formatter is present. Never blocks.
   session  SessionStart: print a short memory and guardrail status block. Never blocks.
+  auto     Any pre-tool hook without a matcher: decide from the tool name and input whether it is a
+           shell call or a file call, then check it. Other tools pass.
 
 Exit 2 blocks the tool call and sends stderr to the agent. Exit 0 lets the normal permission flow continue.
-bash and files fail closed: unreadable input or an internal error blocks the call.
+bash, files and auto fail closed: unreadable input or an internal error blocks the call.
 Limits: this is pattern matching. It cannot see inside scripts or interpreter one-liners.
 The OS sandbox (bubblewrap) is the backstop, not this file.
 """
@@ -55,7 +60,20 @@ SECRET_BASE = re.compile(r"(?i)^(\.env(\..+)?|id_(rsa|dsa|ecdsa|ed25519)(\.pub)?
 SECRET_OK = re.compile(r"(?i)^(\.env\.(example|sample|template|dist|defaults)(\..+)?|id_[a-z0-9]+\.pub)$")
 SECRET_DIR = re.compile(r"(^|/)((\.ssh|\.aws|\.gnupg|\.azure|\.config/(gh|gcloud|op))(/|$)|\.docker/config\.json$|\.kube/config$)")
 SECRET_ENV = re.compile(r"\$\{?[A-Za-z0-9_]*(API_?KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|PRIVATE_KEY)[A-Za-z0-9_]*")
-GUARDED = re.compile(r"(^|[\s/'\"=:])(\.claude/(hooks|settings)|\.ees/|\.git/hooks)")
+GUARDED = re.compile(r"(^|[\s/'\"=:])(\.claude/(hooks|settings)|\.ees/|\.git/hooks|\.codex/hooks|\.gemini/settings|"
+                     r"\.cursor/hooks|\.github/hooks|opencode\.jsonc?)")
+SHELL_TOOLS = re.compile(r"(?i)^(bash|shell|sh|zsh|powershell|pwsh|terminal|run_shell_command|run_terminal_cmd|run_in_terminal|"
+                         r"runinterminal|execute_command|exec_command|local_shell|shell_command|unified_exec|exec|"
+                         r"beforeshellexecution)$")
+READ_TOOLS = re.compile(r"(?i)^(read|read_file|read_many_files|readfile|view|view_file|open_file|notebookread|cat|grep|glob|"
+                        r"search|search_file_content|list_directory|ls|find|beforereadfile)$")
+FILE_TOOLS = re.compile(r"(?i)^(read|write|edit|multiedit|notebookedit|notebookread|create|create_file|view|view_file|"
+                        r"str_replace|str_replace_editor|str_replace_based_edit_tool|apply_patch|patch|write_file|read_file|"
+                        r"read_many_files|replace|insert|delete_file|rename|move|editfile|writefile|readfile|beforereadfile)$")
+CLAUDE_FILE_TOOLS = ("Read", "Edit", "Write", "NotebookEdit", "MultiEdit")
+FILE_KEYS = ("file_path", "notebook_path", "path", "filePath", "absolute_path", "target_file", "filename", "file", "uri")
+LIST_KEYS = ("paths", "file_paths", "files", "include")
+PATCH_FILE = re.compile(r"^\*\*\* (?:Add|Update|Delete) File: (.+?)\s*$|^\*\*\* Move to: (.+?)\s*$", re.M)
 READERS = {"cat", "less", "more", "head", "tail", "ls", "ll", "stat", "wc", "file", "grep", "rg", "egrep", "fgrep", "diff",
            "cmp", "sha256sum", "md5sum", "tree", "jq", "bash", "sh", "python3", "python", "test", "[", "echo", "printf",
            "git", "find", "du", "realpath", "readlink", "basename", "dirname", "ees"}
@@ -313,7 +331,7 @@ def check_bash(cmd, depth=0):
                 or (c == "find" and any(x.startswith("-exec") or x == "-delete" for x in a)) \
                 or (c in ("python", "python3") and "-c" in a)
             if writes:
-                return "changing the guardrails (.claude/hooks, .claude/settings, .ees, .git/hooks)"
+                return "changing the guardrails (.claude/hooks, .claude/settings, .ees, .git/hooks, harness hook and permission files)"
     return None
 
 
@@ -350,6 +368,9 @@ def check_file(tool, raw, cwd, proj, home):
                 return "git internals"
             if rel.startswith(".claude/hooks") or rel in (".claude/settings.json", ".claude/settings.local.json"):
                 return "guardrail hooks and settings"
+            if rel in (".codex/hooks.json", ".gemini/settings.json", ".cursor/hooks.json", "opencode.json", "opencode.jsonc") \
+                    or rel.startswith(".github/hooks/"):
+                return "guardrail hooks and settings of another harness"
             if rel == ".ees" or rel.startswith(".ees/"):
                 return "kit manifest and backups"
             if re.match(r"^cases/[^/]+/original(/|$)", rel):
@@ -381,27 +402,123 @@ def _block(reason):
     sys.exit(2)
 
 
-def mode_bash():
-    d = _read_input()
-    ti = d.get("tool_input")
+def _norm(d):
+    """Hook input differs per harness. Return (tool name, tool input dict or None, cwd or None).
+
+    Claude Code, Codex, Gemini CLI: tool_name + tool_input. Copilot CLI: toolName + toolArgs (a JSON string).
+    Cursor native hooks: the fields sit at the top level (command, file_path, cwd, workspace_roots).
+    """
+    name = d.get("tool_name") or d.get("toolName") or d.get("tool") or d.get("hook_event_name") or d.get("hookEventName") or ""
+    ti = None
+    for key in ("tool_input", "toolInput", "toolArgs"):
+        if key in d:
+            ti = d[key]
+            break
+    else:
+        if any(k in d for k in ("command", "cmd") + FILE_KEYS):
+            ti = d
+    if isinstance(ti, str):
+        try:
+            ti = json.loads(ti)
+        except ValueError:
+            ti = None
     if not isinstance(ti, dict):
-        _block("hook input has no tool_input")
-    r = check_bash(ti.get("command"))
+        ti = None
+    roots = d.get("workspace_roots")
+    cwd = d.get("cwd") or (roots[0] if isinstance(roots, list) and roots and isinstance(roots[0], str) else None)
+    return str(name), ti, cwd if isinstance(cwd, str) else None
+
+
+def _command(ti):
+    """The shell command of a tool call as one string, or None. Codex sends an argv list."""
+    for k in ("command", "cmd", "script"):
+        v = ti.get(k)
+        if isinstance(v, str):
+            return v
+        if isinstance(v, list) and v and all(isinstance(x, str) for x in v):
+            if len(v) >= 3 and _base(v[0]) in SHELLS and v[1] in ("-c", "-lc", "-ic", "-lic"):
+                return v[2]
+            return " ".join(shlex.quote(x) for x in v)
+    return None
+
+
+def _paths(ti):
+    """Every file path named by a tool call, including the files inside an apply_patch body."""
+    out = []
+    for k in FILE_KEYS:
+        v = ti.get(k)
+        if isinstance(v, str) and v.strip():
+            out.append(v[7:] if v.startswith("file://") else v)
+    for k in LIST_KEYS:
+        v = ti.get(k)
+        if isinstance(v, list):
+            out += [x for x in v if isinstance(x, str) and x.strip()]
+    for v in ti.values():
+        for x in (v if isinstance(v, list) else [v]):
+            if isinstance(x, str) and "*** Begin Patch" in x:
+                out += [a or b for a, b in PATCH_FILE.findall(x)]
+    seen, uniq = set(), []
+    for p in out:
+        if p not in seen:
+            seen.add(p)
+            uniq.append(p)
+    return uniq
+
+
+def _proj(cwd=None):
+    """Project root: the harness variable, else the folder that holds this hook, else the working directory."""
+    for k in ("CLAUDE_PROJECT_DIR", "GEMINI_PROJECT_DIR"):
+        if os.environ.get(k):
+            return os.environ[k]
+    here = os.path.dirname(os.path.abspath(__file__))
+    if os.path.basename(here) == "hooks" and os.path.basename(os.path.dirname(here)) == ".claude":
+        return os.path.dirname(os.path.dirname(here))
+    return cwd or os.getcwd()
+
+
+def _do_bash(ti):
+    r = check_bash(_command(ti))
     if r:
         _block(r)
+
+
+def _do_files(name, ti, cwd):
+    proj = _proj(cwd)
+    tool = name if name in CLAUDE_FILE_TOOLS else ("Read" if READ_TOOLS.match(name) else "Write")
+    for path in (_paths(ti) or [None]):
+        r = check_file(tool, path, cwd or proj, proj, os.path.expanduser("~"))
+        if r:
+            _block(r)
+
+
+def mode_bash():
+    name, ti, _ = _norm(_read_input())
+    if ti is None:
+        _block("hook input has no tool_input")
+    _do_bash(ti)
     sys.exit(0)
 
 
 def mode_files():
-    d = _read_input()
-    ti = d.get("tool_input")
-    if not isinstance(ti, dict):
+    name, ti, cwd = _norm(_read_input())
+    if ti is None:
         _block("hook input has no tool_input")
-    path = ti.get("file_path") or ti.get("notebook_path") or ti.get("path")
-    proj = os.environ.get("CLAUDE_PROJECT_DIR") or d.get("cwd") or os.getcwd()
-    r = check_file(d.get("tool_name") or "Write", path, d.get("cwd") or proj, proj, os.path.expanduser("~"))
-    if r:
-        _block(r)
+    _do_files(name or "Write", ti, cwd)
+    sys.exit(0)
+
+
+def mode_auto():
+    name, ti, cwd = _norm(_read_input())
+    shell, filetool = bool(SHELL_TOOLS.match(name)), bool(FILE_TOOLS.match(name))
+    if ti is None:
+        if shell or filetool or not name:
+            _block("hook input has no tool input")
+        sys.exit(0)
+    has_cmd, paths = _command(ti) is not None, _paths(ti)
+    if shell or (has_cmd and not paths and not filetool):
+        _do_bash(ti)
+    elif filetool or paths:
+        _do_files(name, ti, cwd)
     sys.exit(0)
 
 
@@ -411,7 +528,7 @@ def mode_format():
         f = (d.get("tool_input") or {}).get("file_path") or ""
         if not f or not os.path.isfile(f):
             return
-        proj = os.environ.get("CLAUDE_PROJECT_DIR") or d.get("cwd") or os.getcwd()
+        proj = _proj(d.get("cwd"))
         ext = os.path.splitext(f)[1].lower()
         cmd = None
         prettier = os.path.join(proj, "node_modules", ".bin", "prettier")
@@ -477,7 +594,7 @@ def mode_session():
             d = _read_input()
         except Exception:
             d = {}
-        proj = os.environ.get("CLAUDE_PROJECT_DIR") or d.get("cwd") or os.getcwd()
+        proj = _proj(d.get("cwd"))
         ver = "?"
         try:
             ver = json.load(open(os.path.join(proj, ".ees", "manifest.json"), encoding="utf-8")).get("kit_version", "?")
@@ -509,9 +626,9 @@ def mode_session():
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    if mode in ("bash", "files"):
+    if mode in ("bash", "files", "auto"):
         try:
-            mode_bash() if mode == "bash" else mode_files()
+            {"bash": mode_bash, "files": mode_files, "auto": mode_auto}[mode]()
         except SystemExit:
             raise
         except Exception as e:

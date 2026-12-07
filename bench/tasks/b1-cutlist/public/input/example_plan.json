@@ -1,0 +1,1 @@
+{"sheet":{"length":1000,"width":600},"kerf":3,"sheets":[{"index":1,"placements":[{"name":"rail","x":0,"y":0,"length":700,"width":80,"rotated":false},{"name":"rail","x":703,"y":0,"length":700,"width":80,"rotated":false},{"name":"panel","x":0,"y":83,"length":500,"width":300,"rotated":false}]}],"summary":{"sheets":1,"parts":3,"used_area":262000,"waste_pct":56.33}}

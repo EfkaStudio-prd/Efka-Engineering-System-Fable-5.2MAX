@@ -16,5 +16,6 @@ Rules
 - Keep tasks.md current: each task is NOT_RUN, FAIL or PASS with an evidence path and the commit hash.
 - Stuck twice on the same error: stop and use ees-diagnose.
 - Do not add features, options or abstractions that no AC asks for.
+- Input handling: for every parser or converter you write or fix, list the shapes the documented format allows and test one of each, plus one malformed value. A fix that passes only the reported example is not finished.
 
 Exit evidence per slice: tests green, app run observed, commit hash recorded in tasks.md. When all slices are PASS, run verify, then ees-review.

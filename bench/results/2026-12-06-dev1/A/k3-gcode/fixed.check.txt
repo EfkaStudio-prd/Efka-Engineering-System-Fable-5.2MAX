@@ -1,0 +1,39 @@
+EES check gcode: job_fixed.nc
+PASS  gcode.parse         All lines contain valid words and the program has motion
+PASS  gcode.units         Expected unit mode is selected before the first motion
+PASS  gcode.absolute      Absolute positioning (G90) is explicit before motion
+PASS  gcode.relative      Cutting moves use absolute positioning (G90)
+PASS  gcode.plane         XY plane selection is supported
+PASS  gcode.feed_set      Every cutting move has a positive feed
+PASS  gcode.feed_max      All feeds are within the configured maximum
+PASS  gcode.plunge        Vertical plunge feeds are within the configured limit
+PASS  gcode.spindle       Spindle state is suitable for cutting
+PASS  gcode.z_known       Z is commanded before every XY move
+PASS  gcode.rapid_safe    Rapid XY travel stays at safe Z
+PASS  gcode.depth         Cutting depth is within the configured maximum
+PASS  gcode.envelope      All motion and arc extremes fit the bed envelope
+PASS  gcode.arcs          All arcs are geometrically consistent (32)
+PASS  gcode.end           M2 or M30 is the last executable word
+PASS  gcode.spindle_off   M5 appears after the final cutting move
+PASS  gcode.retract       Final Z is at or above safe Z
+PASS  gcode.comp          No controller-dependent cutter compensation is used
+PASS  gcode.unsupported   All G codes are in the supported set
+INFO  gcode.parse_origin  Unknown X/Y starts are treated as 0 for distance maths
+      An explicit X/Y origin was not available before an early move
+INFO  gcode.tools         Tools: 1; M6 changes: 1
+FACTS
+  cut_length_mm: 10050.909824574366
+  est_minutes: 8.085839425544505
+  feed_max: 1500.0
+  feed_min: 250.0
+  lines: 158
+  moves: 147
+  rapid_length_mm: 1436.097712474619
+  spindle_speeds: [18000.0]
+  x_max: 800.0
+  x_min: 0.0
+  y_max: 500.0
+  y_min: 0.0
+  z_max: 5.0
+  z_min: -18.5
+RESULT: PASS (19 checks: 19 PASS, 0 FAIL, 0 WARN, 2 INFO)

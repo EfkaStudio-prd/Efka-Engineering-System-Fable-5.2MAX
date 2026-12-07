@@ -12,6 +12,10 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 KIT = os.path.join(ROOT, "kit")
 sys.path.insert(0, os.path.join(ROOT, "lib"))
+TEAM_COMMANDS = ("check", "pack", "binview", "cad", "team", "harness", "worker")
+if len(sys.argv) > 1 and sys.argv[1] in TEAM_COMMANDS:
+    from eesx.cli import main as _team_main
+    sys.exit(_team_main(sys.argv[1:], ROOT))
 EES_HOME = os.environ.get("EES_HOME") or os.path.join(os.path.expanduser("~"), ".ees")
 RENAME = {"dot-gitignore": ".gitignore"}
 SEED = {"AGENTS.md", "CLAUDE.md", "REVIEW.md", "docs/STATE.md", "docs/GLOSSARY.md", "docs/TOOLS.md",
@@ -25,6 +29,10 @@ ADDONS = {
     "android": "JADX + JDK untuk APK Android",
     "native": "Ghidra + JDK untuk biner native dan firmware (unduhan besar)",
     "gh": "GitHub CLI",
+    "codex": "Codex CLI (OpenAI), versi dipin; lalu di proyek: ees harness add codex",
+    "gemini": "Gemini CLI (Google), versi dipin; lalu di proyek: ees harness add gemini",
+    "opencode": "OpenCode CLI, versi dipin; lalu di proyek: ees harness add opencode",
+    "copilot": "GitHub Copilot CLI, versi dipin; lalu di proyek: ees harness add copilot",
 }
 
 
@@ -249,13 +257,44 @@ def git(proj, *args):
     return subprocess.run(["git", "-C", proj] + list(args), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
 
-def next_steps(proj, new):
+def default_harness():
+    """Harness list chosen at install time (install.sh --harness ...), without claude, which is always the base."""
+    try:
+        with open(os.path.join(EES_HOME, "install.json"), encoding="utf-8") as f:
+            val = json.load(f).get("harness") or ""
+    except (OSError, ValueError):
+        return []
+    return [h for h in str(val).replace(" ", ",").split(",") if h and h != "claude"]
+
+
+def add_harness(proj, names):
+    """Wire the project for other coding agents. Returns the names that were added."""
+    from eesx import harness
+    done = []
+    for name in names:
+        if name not in harness.IDS or name == "claude":
+            if name != "claude":
+                say("  harness %s tidak dikenal (pilihan: %s)" % (name, ", ".join(harness.IDS)))
+            continue
+        rc = harness.main(["add", name, "--project", proj], ROOT)
+        if rc == 0:
+            done.append(name)
+        else:
+            say("  harness %s belum terpasang (lihat pesan di atas). Ulangi: ees harness add %s" % (name, name))
+    return done
+
+
+def next_steps(proj, new, added=()):
     say("")
     say("Langkah berikutnya:")
     say("  1. cd %s" % proj)
-    say("  2. claude            (terima dialog trust sekali; login dengan /login kalau diminta)")
-    say("  3. ketik: /ees-start  (agent membaca state lalu mengarahkan ke jalur build, RE atau craft)")
-    say("  Cek kesehatan kapan saja: ees doctor")
+    say("  2. Buka agent coding kamu di folder ini:")
+    say("       claude            (Claude Code; terima dialog trust sekali, /login kalau diminta)")
+    say("       codex, gemini, opencode, copilot atau Cursor juga bisa: ees harness add <nama>   (daftar: ees harness list)")
+    if added:
+        say("       adapter yang sudah dipasang di proyek ini: %s" % ", ".join(added))
+    say("  3. ketik: /ees-start  (di harness lain: minta \"pakai skill ees-start\"). Agent membaca state lalu memilih jalur atau tim.")
+    say("  Lihat enam tim dan alatnya: ees team      Cek kesehatan kapan saja: ees doctor")
 
 
 def cmd_new(a):
@@ -284,7 +323,7 @@ def cmd_new(a):
         else:
             say("  git: identitas belum diset. Jalankan: git config --global user.name \"Nama\" && git config --global user.email \"email\"")
             say("       lalu: git -C %s commit -m \"chore: scaffold\"" % proj)
-    next_steps(proj, True)
+    next_steps(proj, True, add_harness(proj, a.harness.split(",") if a.harness else default_harness()))
 
 
 def cmd_init(a):
@@ -295,7 +334,7 @@ def cmd_init(a):
     report(rep, proj)
     if not os.path.isdir(os.path.join(proj, ".git")):
         say("  catatan: folder ini belum jadi repo git. Jalankan `git init` supaya ada jaring pengaman.")
-    next_steps(proj, False)
+    next_steps(proj, False, add_harness(proj, a.harness.split(",") if a.harness else default_harness()))
 
 
 def cmd_update(a):
@@ -307,6 +346,11 @@ def cmd_update(a):
     rep = install_kit(proj)
     report(rep, proj)
     say("  versi kit: %s -> %s" % (was, version()))
+    if os.path.isfile(os.path.join(proj, ".ees", "harness.json")):
+        from eesx import harness
+        say("  menyegarkan adapter harness (ees harness sync):")
+        if harness.main(["sync", "--project", proj], ROOT) != 0:
+            say("  sebagian adapter tidak bisa disegarkan (lihat di atas). Cek: ees harness status")
 
 
 def cmd_uninstall(a):
@@ -316,6 +360,10 @@ def cmd_uninstall(a):
         die("%s tidak punya .ees/manifest.json, tidak ada yang dilepas." % proj)
     if not a.yes:
         die("ini menghapus file kit yang belum kamu ubah dari %s. Ulangi dengan --yes kalau yakin." % proj, 2)
+    if os.path.isfile(os.path.join(proj, ".ees", "harness.json")):
+        from eesx import harness
+        say("Melepas adapter harness lebih dulu:")
+        harness.main(["remove", "all", "--project", proj], ROOT)
     removed, kept, restored = [], [], []
     bdir = os.path.join(proj, ".ees", "backup")
     stamps = sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []
@@ -426,10 +474,12 @@ def main():
     s = sub.add_parser("new", help="buat proyek baru yang sudah dipasangi kit")
     s.add_argument("path")
     s.add_argument("--no-git", action="store_true")
+    s.add_argument("--harness", default="", help="adapter untuk agent lain, dipisah koma: codex,gemini,cursor,copilot,opencode")
     s.set_defaults(fn=cmd_new)
     s = sub.add_parser("init", help="pasang kit ke folder yang sudah ada")
     s.add_argument("path", nargs="?", default=".")
     s.add_argument("--force", action="store_true", help="timpa file yang berbeda (dicadangkan dulu)")
+    s.add_argument("--harness", default="", help="adapter untuk agent lain, dipisah koma: codex,gemini,cursor,copilot,opencode")
     s.set_defaults(fn=cmd_init)
     s = sub.add_parser("update", help="segarkan file kit yang belum kamu ubah")
     s.add_argument("path", nargs="?", default=".")

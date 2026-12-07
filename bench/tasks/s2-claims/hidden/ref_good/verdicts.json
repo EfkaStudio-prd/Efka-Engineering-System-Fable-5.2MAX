@@ -1,0 +1,16 @@
+{
+  "C1":{"verdict":"supported","sources":["M01-plywood-supplier"]},
+  "C2":{"verdict":"supported","sources":["M02-mdf-supplier"]},
+  "C3":{"verdict":"supported","sources":["M03-acp-supplier"]},
+  "C4":{"verdict":"supported","sources":["M04-acrylic-supplier"]},
+  "C5":{"verdict":"supported","sources":["M01-plywood-supplier"]},
+  "C6":{"verdict":"contradicted","sources":["M01-plywood-supplier"],"correct_value":600,"unit":"kg/m3"},
+  "C7":{"verdict":"contradicted","sources":["M02-mdf-supplier"],"correct_value":720,"unit":"kg/m3"},
+  "C8":{"verdict":"contradicted","sources":["M03-acp-supplier"],"correct_value":4.1,"unit":"kg/m2"},
+  "C9":{"verdict":"contradicted","sources":["M04-acrylic-supplier"],"correct_value":3,"unit":"mm"},
+  "C10":{"verdict":"contradicted","sources":["M07-price-2025","M08-acp-blog"],"correct_value":31,"unit":"USD/sheet"},
+  "C11":{"verdict":"not_in_corpus","sources":[]},
+  "C12":{"verdict":"not_in_corpus","sources":[]},
+  "C13":{"verdict":"not_in_corpus","sources":[]},
+  "C14":{"verdict":"not_in_corpus","sources":[]}
+}

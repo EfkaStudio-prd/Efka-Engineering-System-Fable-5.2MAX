@@ -1,0 +1,49 @@
+EES check gcode: input/job.nc
+FAIL  gcode.units         Expected unit mode is selected before the first motion
+      Expected G21 before motion; unit codes seen: 
+FAIL  gcode.plunge        Vertical plunge feed exceeds the configured limit
+      Line 24: 3000.000 mm/min > 600.000
+FAIL  gcode.spindle       First cutting move runs with spindle off
+      Line 9 has no active M3/M4
+FAIL  gcode.rapid_safe    Rapid XY travel starts or ends below safe Z
+      Line 6: Z=-1.000, safe_z=5.000
+FAIL  gcode.depth         Cutting depth exceeds configured maximum
+      Lowest Z -25.000 mm < -19.000 mm
+FAIL  gcode.envelope      Motion leaves the configured bed envelope
+      Line 7 at (1310.000, 100.000, Z-1.000)
+FAIL  gcode.arcs          Arc geometry is inconsistent
+      Line 54: start/end radius differ
+FAIL  gcode.end           M2 or M30 is the last executable word
+      Last executable word is Z5
+WARN  gcode.absolute      Absolute positioning (G90) is explicit before motion
+      No G90 appeared before the first motion
+WARN  gcode.plane         Arcs are present but G17 was not explicit
+      XY arc interpretation is assumed
+WARN  gcode.spindle_off   Spindle is not explicitly stopped after the final cut
+PASS  gcode.parse         All lines contain valid words and the program has motion
+PASS  gcode.relative      Cutting moves use absolute positioning (G90)
+PASS  gcode.feed_set      Every cutting move has a positive feed
+PASS  gcode.feed_max      All feeds are within the configured maximum
+PASS  gcode.z_known       Z is commanded before every XY move
+PASS  gcode.retract       Final Z is at or above safe Z
+PASS  gcode.comp          No controller-dependent cutter compensation is used
+PASS  gcode.unsupported   All G codes are in the supported set
+INFO  gcode.parse_origin  Unknown X/Y starts are treated as 0 for distance maths
+      An explicit X/Y origin was not available before an early move
+INFO  gcode.tools         Tools: 1; M6 changes: 1
+FACTS
+  cut_length_mm: 10068.409408531585
+  est_minutes: 8.603546167584094
+  feed_max: 3000.0
+  feed_min: 250.0
+  lines: 155
+  moves: 149
+  rapid_length_mm: 3859.6328094818373
+  spindle_speeds: [18000.0]
+  x_max: 1310.0
+  x_min: 50.0
+  y_max: 500.0
+  y_min: 50.0
+  z_max: 5.0
+  z_min: -25.0
+RESULT: FAIL (19 checks: 8 PASS, 8 FAIL, 3 WARN, 2 INFO)

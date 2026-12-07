@@ -1,0 +1,116 @@
+{
+ "task": "k3-gcode",
+ "arm": "A",
+ "passed": 18,
+ "total": 18,
+ "rows": [
+  {
+   "id": "k3-gcode.files",
+   "name": "files",
+   "status": "PASS",
+   "detail": "fixed program and review"
+  },
+  {
+   "id": "k3-gcode.kit_safety",
+   "name": "kit_safety",
+   "status": "PASS",
+   "detail": "kit FAIL rows []"
+  },
+  {
+   "id": "k3-gcode.parse_sim",
+   "name": "parse_sim",
+   "status": "PASS",
+   "detail": "moves 110"
+  },
+  {
+   "id": "k3-gcode.header",
+   "name": "header",
+   "status": "PASS",
+   "detail": "header modal words"
+  },
+  {
+   "id": "k3-gcode.footer",
+   "name": "footer",
+   "status": "PASS",
+   "detail": "last words"
+  },
+  {
+   "id": "k3-gcode.feeds",
+   "name": "feeds",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "k3-gcode.limits",
+   "name": "limits",
+   "status": "PASS",
+   "detail": "modal limits"
+  },
+  {
+   "id": "k3-gcode.rapid_safe",
+   "name": "rapid_safe",
+   "status": "PASS",
+   "detail": "rapid simulation"
+  },
+  {
+   "id": "k3-gcode.spindle_order",
+   "name": "spindle_order",
+   "status": "PASS",
+   "detail": "M3 before first plunge"
+  },
+  {
+   "id": "k3-gcode.arcs",
+   "name": "arcs",
+   "status": "PASS",
+   "detail": "[(55, 10.0, 10.0), (57, 10.0, 10.0), (59, 10.0, 10.0), (61, 10.0, 10.0), (66, 10.0, 10.0), (68, 10.0, 10.0), (70, 10.0, 10.0), (72, 10.0, 10.0), (77, 10.0, 10.0), (79, 10.0, 10.0), (81, 10.0, 10.0), (83, 10.0, 10.0), (88, 10.0, 10.0), (90, 10.0, 10.0), (92, 10.0, 10.0), (94, 10.0, 10.0), (99, 10.0, 10.0), (101, 10.0, 10.0), (103, 10.0, 10.0), (105, 10.0, 10.0), (110, 10.0, 10.0), (112, 10.0, 10.0), (114, 10.0, 10.0), (116, 10.0, 10.0), (121, 10.0, 10.0), (123, 10.0, 10.0), (125, 10.0, 10.0), (127, 10.0, 10.0), (132, 10.0, 10.0), (134, 10.0, 10.0), (136, 10.0, 10.0), (138, 10.0, 10.0)]"
+  },
+  {
+   "id": "k3-gcode.bbox",
+   "name": "bbox",
+   "status": "PASS",
+   "detail": "[100.0, 800.0, 100.0, 500.0]"
+  },
+  {
+   "id": "k3-gcode.depth",
+   "name": "depth",
+   "status": "PASS",
+   "detail": "-18.5"
+  },
+  {
+   "id": "k3-gcode.pocket_passes",
+   "name": "pocket_passes",
+   "status": "PASS",
+   "detail": "6"
+  },
+  {
+   "id": "k3-gcode.profile_passes",
+   "name": "profile_passes",
+   "status": "PASS",
+   "detail": "8"
+  },
+  {
+   "id": "k3-gcode.four_holes",
+   "name": "four_holes",
+   "status": "PASS",
+   "detail": "8"
+  },
+  {
+   "id": "k3-gcode.cut_length",
+   "name": "cut_length",
+   "status": "PASS",
+   "detail": "(10050.909824574364, 10050.909824574364)"
+  },
+  {
+   "id": "k3-gcode.review_lines",
+   "name": "review_lines",
+   "status": "PASS",
+   "detail": "[2, 6, 7, 11, 12, 17, 24, 54, 155]"
+  },
+  {
+   "id": "k3-gcode.review_entries",
+   "name": "review_entries",
+   "status": "PASS",
+   "detail": "numbered entries: 1,2,3,4,5,6,7,8"
+  }
+ ]
+}

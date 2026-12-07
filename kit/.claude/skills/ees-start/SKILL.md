@@ -1,6 +1,6 @@
 ---
 name: ees-start
-description: Entry point for any session. Reads the project state, finds out what the user wants (build something new, change a feature, understand a codebase, reverse engineer a target, craft a version of something that exists, fix a bug) and routes to the right gate skill. Use at the start of a session or whenever the next step is unclear.
+description: Entry point for any session. Reads the project state, finds out what the user wants (build something new, change a feature, understand a codebase, reverse engineer a target, craft a version of something that exists, fix a bug, or work for the design, research, content, office or CAD team) and routes to the right skill. Use at the start of a session or whenever the next step is unclear.
 argument-hint: "[what you want, in one line]"
 ---
 # Start here
@@ -15,7 +15,12 @@ argument-hint: "[what you want, in one line]"
    - Make our own version of something that already exists: use ees-craft-study.
    - Something is broken, slow or giving wrong output: use ees-diagnose.
    - Add a tool, plugin, skill or MCP server: the user runs /ees-tool-intake themselves.
-4. State the track and the next gate in one line, then start that skill.
+   - Design or review a page, screen or diagram: use ees-design.
+   - Find out or verify facts, compare tools or sources: use ees-research.
+   - Produce a document, workbook, slide deck or copy: use ees-content.
+   - A status, summary or handoff, or a file too large to read: use ees-office.
+   - A DXF, G-code or STL file, or a part from dimensions: use ees-cad.
+4. State the track or team and the next gate in one line, then start that skill. `ees team` lists the six teams with their tools and gates.
 
 Rules
 - Do not write code in this skill.

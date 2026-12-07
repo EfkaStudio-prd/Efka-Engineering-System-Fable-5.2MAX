@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 440" role="img" aria-labelledby="title desc">
+  <title id="title">Bengkel Rupa CNC job pipeline</title>
+  <desc id="desc">A left-to-right CNC signage job pipeline with an orchestrator below the main production line.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#245b70"/></marker></defs>
+  <g fill="#e8f3f5" stroke="#245b70" stroke-width="2" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">
+    <g data-node="order_intake"><rect data-node="order_intake" x="40" y="100" width="150" height="80" rx="8"/><text x="115" y="140" dominant-baseline="middle">Order intake</text></g>
+    <g data-node="design"><rect data-node="design" x="230" y="100" width="150" height="80" rx="8"/><text x="305" y="140" dominant-baseline="middle">Design</text></g>
+    <g data-node="dxf_clean"><rect data-node="dxf_clean" x="420" y="100" width="150" height="80" rx="8"/><text x="495" y="140" dominant-baseline="middle">DXF clean</text></g>
+    <g data-node="cam"><rect data-node="cam" x="610" y="100" width="150" height="80" rx="8"/><text x="685" y="140" dominant-baseline="middle">CAM</text></g>
+    <g data-node="gcode_check"><rect data-node="gcode_check" x="800" y="100" width="150" height="80" rx="8"/><text x="875" y="140" dominant-baseline="middle">G-code check</text></g>
+    <g data-node="machine"><rect data-node="machine" x="990" y="100" width="150" height="80" rx="8"/><text x="1065" y="140" dominant-baseline="middle">Machine</text></g>
+    <g data-node="quality_control"><rect data-node="quality_control" x="1180" y="100" width="150" height="80" rx="8"/><text x="1255" y="140" dominant-baseline="middle">Quality control</text></g>
+    <g data-node="delivery"><rect data-node="delivery" x="1370" y="100" width="150" height="80" rx="8"/><text x="1445" y="140" dominant-baseline="middle">Delivery</text></g>
+    <g data-node="orchestrator"><rect data-node="orchestrator" x="610" y="300" width="150" height="80" rx="8"/><text x="685" y="340" dominant-baseline="middle">Orchestrator</text></g>
+  </g>
+  <g fill="none" stroke="#245b70" stroke-width="2" marker-end="url(#arrow)" font-family="Arial, sans-serif" font-size="12">
+    <line data-edge="order_intake->design" x1="190" y1="140" x2="230" y2="140" marker-end="url(#arrow)"/>
+    <line data-edge="design->dxf_clean" x1="380" y1="140" x2="420" y2="140" marker-end="url(#arrow)"/>
+    <line data-edge="dxf_clean->cam" x1="570" y1="140" x2="610" y2="140" marker-end="url(#arrow)"/>
+    <line data-edge="cam->gcode_check" x1="760" y1="140" x2="800" y2="140" marker-end="url(#arrow)"/>
+    <line data-edge="gcode_check->machine" x1="950" y1="140" x2="990" y2="140" marker-end="url(#arrow)"/>
+    <line data-edge="machine->quality_control" x1="1140" y1="140" x2="1180" y2="140" marker-end="url(#arrow)"/>
+    <line data-edge="quality_control->delivery" x1="1330" y1="140" x2="1370" y2="140" marker-end="url(#arrow)"/>
+    <line data-edge="order_intake->orchestrator" x1="115" y1="180" x2="610" y2="300" data-edge-label="brief" marker-end="url(#arrow)"/>
+    <text x="340" y="246" fill="#102a43" stroke="none" text-anchor="middle">brief</text>
+    <line data-edge="orchestrator->design" x1="610" y1="300" x2="230" y2="180" data-edge-label="approve" marker-end="url(#arrow)"/>
+    <text x="420" y="252" fill="#102a43" stroke="none" text-anchor="middle">approve</text>
+    <line data-edge="orchestrator->cam" x1="685" y1="300" x2="685" y2="180" data-edge-label="schedule" marker-end="url(#arrow)"/>
+    <text x="718" y="242" fill="#102a43" stroke="none" text-anchor="start">schedule</text>
+    <line data-edge="orchestrator->quality_control" x1="760" y1="300" x2="1180" y2="180" data-edge-label="notify" marker-end="url(#arrow)"/>
+    <text x="1000" y="246" fill="#102a43" stroke="none" text-anchor="middle">notify</text>
+    <line data-edge="orchestrator->machine" x1="760" y1="320" x2="990" y2="180" marker-end="url(#arrow)"/>
+  </g>
+</svg>

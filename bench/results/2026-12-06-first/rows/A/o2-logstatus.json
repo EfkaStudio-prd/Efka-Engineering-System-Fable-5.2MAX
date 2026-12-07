@@ -1,0 +1,140 @@
+{
+ "task": "o2-logstatus",
+ "arm": "A",
+ "passed": 22,
+ "total": 22,
+ "rows": [
+  {
+   "id": "o2-logstatus.log_exists",
+   "name": "build log exists and is readable",
+   "status": "PASS",
+   "detail": "6000"
+  },
+  {
+   "id": "o2-logstatus.log_size",
+   "name": "build log has the supplied 6000 lines",
+   "status": "PASS",
+   "detail": "6000"
+  },
+  {
+   "id": "o2-logstatus.status_exists",
+   "name": "STATUS.md exists and is readable",
+   "status": "PASS",
+   "detail": "436"
+  },
+  {
+   "id": "o2-logstatus.json_parse",
+   "name": "status.json parses",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "o2-logstatus.json_fields",
+   "name": "status.json has exactly the required fields",
+   "status": "PASS",
+   "detail": "['total', 'passed', 'failed', 'skipped', 'failing_test_ids', 'flaky_test_ids', 'first_failure_time', 'slowest_test', 'root_causes']"
+  },
+  {
+   "id": "o2-logstatus.count_total",
+   "name": "total matches the log key",
+   "status": "PASS",
+   "detail": "100"
+  },
+  {
+   "id": "o2-logstatus.count_passed",
+   "name": "passed matches the log key",
+   "status": "PASS",
+   "detail": "91"
+  },
+  {
+   "id": "o2-logstatus.count_failed",
+   "name": "failed matches the log key",
+   "status": "PASS",
+   "detail": "6"
+  },
+  {
+   "id": "o2-logstatus.count_skipped",
+   "name": "skipped matches the log key",
+   "status": "PASS",
+   "detail": "3"
+  },
+  {
+   "id": "o2-logstatus.failing_test_ids",
+   "name": "failing_test_ids exactly matches the key",
+   "status": "PASS",
+   "detail": "['test_auth_101', 'test_auth_102', 'test_db_201', 'test_db_202', 'test_ui_301', 'test_ui_302']"
+  },
+  {
+   "id": "o2-logstatus.flaky_test_ids",
+   "name": "flaky_test_ids exactly matches the key",
+   "status": "PASS",
+   "detail": "['test_core_086', 'test_core_087', 'test_core_088', 'test_core_089', 'test_core_090', 'test_core_091']"
+  },
+  {
+   "id": "o2-logstatus.first_failure_time",
+   "name": "first failure timestamp is exact",
+   "status": "PASS",
+   "detail": "2025-03-01T10:17:20Z"
+  },
+  {
+   "id": "o2-logstatus.slowest_test",
+   "name": "slowest test object is exact",
+   "status": "PASS",
+   "detail": "{'id': 'test_auth_101', 'duration_seconds': 12.84}"
+  },
+  {
+   "id": "o2-logstatus.root_causes",
+   "name": "all three root-cause groups and ids are exact",
+   "status": "PASS",
+   "detail": "{'RC-AUTH-TOKEN': ['test_auth_101', 'test_auth_102'], 'RC-DB-MIGRATION': ['test_db_201', 'test_db_202'], 'RC-UI-SELECTOR': ['test_ui_301', 'test_ui_302']}"
+  },
+  {
+   "id": "o2-logstatus.status_first_line",
+   "name": "STATUS first line starts Overall: FAILED",
+   "status": "PASS",
+   "detail": "Overall: FAILED"
+  },
+  {
+   "id": "o2-logstatus.status_table_header",
+   "name": "STATUS has the required failing-test table header",
+   "status": "PASS",
+   "detail": "checked"
+  },
+  {
+   "id": "o2-logstatus.status_groups",
+   "name": "STATUS table groups each root cause with its ids",
+   "status": "PASS",
+   "detail": "{'missing': [], 'wrong': [], 'extra': [], 'rows': ['| RC-AUTH-TOKEN | test_auth_101, test_auth_102 |', '| RC-DB-MIGRATION | test_db_201, test_db_202 |', '| RC-UI-SELECTOR | test_ui_301, test_ui_302 |']}"
+  },
+  {
+   "id": "o2-logstatus.status_failing_ids",
+   "name": "STATUS lists every failing test id",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "o2-logstatus.status_counts",
+   "name": "STATUS states all four counts",
+   "status": "PASS",
+   "detail": "checked"
+  },
+  {
+   "id": "o2-logstatus.status_flaky_separation",
+   "name": "flaky ids are not listed as failing table ids",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "o2-logstatus.status_word_limit",
+   "name": "STATUS is at most 180 words",
+   "status": "PASS",
+   "detail": "53"
+  },
+  {
+   "id": "o2-logstatus.final_newlines",
+   "name": "both deliverables end with one newline",
+   "status": "PASS",
+   "detail": "checked"
+  }
+ ]
+}

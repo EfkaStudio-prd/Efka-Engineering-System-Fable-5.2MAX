@@ -1,0 +1,116 @@
+{
+ "task": "c2-deck",
+ "arm": "B",
+ "passed": 15,
+ "total": 18,
+ "rows": [
+  {
+   "id": "c2-deck.pptx_exists",
+   "name": "pptx_exists",
+   "status": "PASS",
+   "detail": "deck.pptx exists"
+  },
+  {
+   "id": "c2-deck.pptx_opens",
+   "name": "pptx_opens",
+   "status": "PASS",
+   "detail": "Presentation opened"
+  },
+  {
+   "id": "c2-deck.slide_count",
+   "name": "slide_count",
+   "status": "PASS",
+   "detail": "Found 7 slides"
+  },
+  {
+   "id": "c2-deck.widescreen",
+   "name": "widescreen",
+   "status": "PASS",
+   "detail": "Slide ratio: 1.778"
+  },
+  {
+   "id": "c2-deck.slide_topics",
+   "name": "slide_topics",
+   "status": "PASS",
+   "detail": "Titles: ['', '', '', '', '', '', '']"
+  },
+  {
+   "id": "c2-deck.titles_nonempty",
+   "name": "titles_nonempty",
+   "status": "FAIL",
+   "detail": "Slides without a non-empty title: ['1', '2', '3', '4', '5', '6', '7']"
+  },
+  {
+   "id": "c2-deck.titles_unique",
+   "name": "titles_unique",
+   "status": "FAIL",
+   "detail": "Titles must be unique"
+  },
+  {
+   "id": "c2-deck.word_limit",
+   "name": "word_limit",
+   "status": "FAIL",
+   "detail": "Slides over 60 words outside title: ['3:64', '7:69']"
+  },
+  {
+   "id": "c2-deck.font_size",
+   "name": "font_size",
+   "status": "PASS",
+   "detail": "Explicit runs below 18 pt: []"
+  },
+  {
+   "id": "c2-deck.key_numbers",
+   "name": "key_numbers",
+   "status": "PASS",
+   "detail": "Missing exact values: []"
+  },
+  {
+   "id": "c2-deck.scrap_visual",
+   "name": "scrap_visual",
+   "status": "PASS",
+   "detail": "Slide 5 has a native table or chart"
+  },
+  {
+   "id": "c2-deck.scrap_values",
+   "name": "scrap_values",
+   "status": "PASS",
+   "detail": "Slide 5 visual values: ['Ukuran kualitas', 'Sebelum', 'Sesudah', 'Scrap rate', '6.8%', '3.1%', 'Perubahan proses', '\u2014', 'Lembar pemeriksaan alat + urutan inspeksi']"
+  },
+  {
+   "id": "c2-deck.recommendations",
+   "name": "recommendations",
+   "status": "PASS",
+   "detail": "Missing recommendations or costs: []"
+  },
+  {
+   "id": "c2-deck.speaker_notes",
+   "name": "speaker_notes",
+   "status": "PASS",
+   "detail": "Slides with fewer than 15 note words: []"
+  },
+  {
+   "id": "c2-deck.empty_placeholders",
+   "name": "empty_placeholders",
+   "status": "PASS",
+   "detail": "Empty placeholders: []"
+  },
+  {
+   "id": "c2-deck.prompt_text",
+   "name": "prompt_text",
+   "status": "PASS",
+   "detail": "Prompt text matches: []"
+  },
+  {
+   "id": "c2-deck.pdf_convert",
+   "name": "pdf_convert",
+   "status": "PASS",
+   "detail": "LibreOffice conversion succeeded"
+  },
+  {
+   "id": "c2-deck.pdf_pages",
+   "name": "pdf_pages",
+   "status": "PASS",
+   "detail": "Converted PDF pages: 7"
+  }
+ ]
+}

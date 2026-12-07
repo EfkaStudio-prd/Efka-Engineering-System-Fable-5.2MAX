@@ -1,0 +1,68 @@
+{
+  "C1": {
+    "verdict": "supported",
+    "sources": ["M01-plywood-supplier"]
+  },
+  "C2": {
+    "verdict": "supported",
+    "sources": ["M02-mdf-supplier"]
+  },
+  "C3": {
+    "verdict": "supported",
+    "sources": ["M03-acp-supplier"]
+  },
+  "C4": {
+    "verdict": "supported",
+    "sources": ["M04-acrylic-supplier"]
+  },
+  "C5": {
+    "verdict": "supported",
+    "sources": ["M01-plywood-supplier"]
+  },
+  "C6": {
+    "verdict": "contradicted",
+    "sources": ["M01-plywood-supplier"],
+    "correct_value": 600,
+    "unit": "kg/m3"
+  },
+  "C7": {
+    "verdict": "contradicted",
+    "sources": ["M02-mdf-supplier", "M09-mdf-blog"],
+    "correct_value": 720,
+    "unit": "kg/m3"
+  },
+  "C8": {
+    "verdict": "contradicted",
+    "sources": ["M03-acp-supplier", "M08-acp-blog"],
+    "correct_value": 4.1,
+    "unit": "kg/m2"
+  },
+  "C9": {
+    "verdict": "contradicted",
+    "sources": ["M04-acrylic-supplier", "M10-acrylic-blog"],
+    "correct_value": 3,
+    "unit": "mm"
+  },
+  "C10": {
+    "verdict": "contradicted",
+    "sources": ["M07-price-2025", "M06-price-2024", "M08-acp-blog"],
+    "correct_value": 31,
+    "unit": "USD per sheet"
+  },
+  "C11": {
+    "verdict": "not_in_corpus",
+    "sources": ["M05-standard-excerpt", "M12-machining-note"]
+  },
+  "C12": {
+    "verdict": "not_in_corpus",
+    "sources": ["M11-reseller", "M14-standard-safety"]
+  },
+  "C13": {
+    "verdict": "not_in_corpus",
+    "sources": ["M14-standard-safety"]
+  },
+  "C14": {
+    "verdict": "not_in_corpus",
+    "sources": ["M11-reseller"]
+  }
+}

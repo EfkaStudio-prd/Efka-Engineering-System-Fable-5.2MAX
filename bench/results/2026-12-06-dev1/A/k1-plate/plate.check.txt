@@ -1,0 +1,36 @@
+EES check dxf: plate.dxf
+PASS  dxf.parse           DXF parsed with ENTITIES and at least one entity
+PASS  dxf.units           declared units match mm
+PASS  dxf.entities        all entities are accepted cutting geometry
+PASS  dxf.planar          all geometry is planar
+PASS  dxf.finite          coordinates and radii are finite and bounded
+PASS  dxf.envelope        bounding box is inside the bed
+PASS  dxf.closed          every non-circle edge belongs to a closed loop
+PASS  dxf.branches        no branch or overlap nodes found
+PASS  dxf.duplicates      no geometrically duplicate entities
+PASS  dxf.overlaps        no partial collinear overlaps
+PASS  dxf.degenerate      no zero length, zero radius, or zero sweep geometry
+PASS  dxf.tiny_segments   all edge lengths meet the minimum
+PASS  dxf.poly_circles    no polygon approximates a circle
+PASS  dxf.self_intersect  no non-adjacent straight edges cross
+INFO  dxf.layers          entity count per layer: {'HOLES': 7, 'OUTLINE': 1, 'POCKET': 1}
+FACTS
+  acadver: AC1009
+  circles: [[20.0, 20.0, 4.5], [220.0, 20.0, 4.5], [220.0, 140.0, 4.5], [20.0, 140.0, 4.5], [120.0, 80.0, 21.0]]
+  clean_mode: True
+  closed_contours: 9
+  entity_counts: {'POLYLINE': 4, 'CIRCLE': 5}
+  height: 160.0
+  insunits: 4
+  layer_counts: {'HOLES': 7, 'OUTLINE': 1, 'POCKET': 1}
+  length_total: 1382.1238788983646
+  open_ends: 0
+  per_layer: {'OUTLINE': {'entities': 1, 'length': 779.3982390772519}, 'HOLES': {'entities': 7, 'length': 427.87608005179976}, 'POCKET': {'entities': 1, 'length': 174.84955976931298}}
+  total_length_mm: 1382.1238788983646
+  vertex_count: 24
+  width: 240.0
+  x_max: 240.0
+  x_min: 0.0
+  y_max: 160.0
+  y_min: 0.0
+RESULT: PASS (14 checks: 14 PASS, 0 FAIL, 0 WARN, 1 INFO)

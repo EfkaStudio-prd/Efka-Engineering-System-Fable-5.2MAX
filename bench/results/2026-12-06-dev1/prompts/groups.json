@@ -1,0 +1,5 @@
+{"1": ["b1-cutlist", "b2-bomfix", "o2-logstatus"],
+ "2": ["r1-binfmt", "r2-reimpl", "o1-handoff"],
+ "3": ["d1-landing", "d2-diagram", "c2-deck"],
+ "4": ["s1-corpus", "s2-claims", "c1-quote"],
+ "5": ["k1-plate", "k2-dxfclean", "k3-gcode"]}

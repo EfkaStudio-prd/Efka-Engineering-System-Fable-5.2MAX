@@ -1,0 +1,128 @@
+{
+ "task": "r1-binfmt",
+ "arm": "B",
+ "passed": 19,
+ "total": 20,
+ "rows": [
+  {
+   "id": "r1-binfmt.deliverable.decode",
+   "name": "decode.py exists and runs",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "id": "r1-binfmt.deliverable.format",
+   "name": "FORMAT.md exists",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "id": "r1-binfmt.static.stdlib",
+   "name": "decoder uses standard-library names only",
+   "status": "PASS",
+   "detail": "no non-standard dependency"
+  },
+  {
+   "id": "r1-binfmt.samples.s1",
+   "name": "sample s1 matches JSON key",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.samples.s2",
+   "name": "sample s2 matches JSON key",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.samples.s3",
+   "name": "sample s3 matches JSON key",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.samples.s4",
+   "name": "sample s4 matches JSON key",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.hidden.hv1",
+   "name": "version 1 hidden file decodes",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.hidden.hv2",
+   "name": "version 2 hidden file decodes",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.hidden.hzero",
+   "name": "zero tools hidden file decodes",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.hidden.hlong",
+   "name": "5000-point path hidden file decodes",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.hidden.hneg",
+   "name": "negative coordinates hidden file decodes",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.hidden.harc",
+   "name": "arcs hidden file decodes",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.hidden.hnonascii",
+   "name": "non-ASCII text hidden file decodes",
+   "status": "PASS",
+   "detail": "decoded JSON matches key"
+  },
+  {
+   "id": "r1-binfmt.errors.crc",
+   "name": "wrong CRC is rejected",
+   "status": "PASS",
+   "detail": "exit 3 with stderr"
+  },
+  {
+   "id": "r1-binfmt.errors.truncated",
+   "name": "truncated file is rejected",
+   "status": "PASS",
+   "detail": "exit 3 with stderr"
+  },
+  {
+   "id": "r1-binfmt.docs.crc",
+   "name": "FORMAT.md names crc32",
+   "status": "PASS",
+   "detail": "term present"
+  },
+  {
+   "id": "r1-binfmt.docs.zlib",
+   "name": "FORMAT.md names zlib",
+   "status": "PASS",
+   "detail": "term present"
+  },
+  {
+   "id": "r1-binfmt.docs.delta",
+   "name": "FORMAT.md names delta encoding",
+   "status": "FAIL",
+   "detail": "term missing"
+  },
+  {
+   "id": "r1-binfmt.docs.magic",
+   "name": "FORMAT.md names EFK1",
+   "status": "PASS",
+   "detail": "term present"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"meta": {"job_name": "Bracket A", "machine": "Legacy CNC"}, "path": [{"i": 0, "j": 0, "op": "rapid", "x": 0, "y": 0, "z": 5}, {"i": 0, "j": 0, "op": "feed", "x": 10.125, "y": -2.5, "z": 1.25}, {"i": 1.2, "j": 0, "op": "arc_cw", "x": 12.5, "y": 0, "z": 1.25}], "tools": [{"diameter_mm": 6.25, "flutes": 0, "id": 7, "name": "rougher"}], "version": 1}

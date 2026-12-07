@@ -1,0 +1,14 @@
+{
+  "Q1":{"status":"found","answer":1300,"unit":"mm","sources":["D02-torwa-r1325-v2"],"note":"Current v2 sheet."},
+  "Q2":{"status":"found","answer":3.5,"unit":"kW","sources":["D02-torwa-r1325-v2"],"note":"Current v2 sheet."},
+  "Q3":{"status":"found","answer":"2024-02-15","unit":"date","sources":["D11-torwa-release","D02-torwa-r1325-v2"],"note":"Release note and v2 sheet agree."},
+  "Q4":{"status":"found","answer":"Torva R1325","unit":null,"sources":["D03-torva-r1325"],"note":"Different maker from Torwa."},
+  "Q5":{"status":"found","answer":1219,"unit":"mm","sources":["D08-orbin-m1212-mm"],"note":"Metric bulletin."},
+  "Q6":{"status":"found","answer":24000,"unit":"rpm","sources":["D02-torwa-r1325-v2"],"note":"Printed on current specification sheet."},
+  "Q7":{"status":"found","answer":"2025-03-01","unit":"date","sources":["D10-price-list-2025"],"note":"Current price list date."},
+  "Q8":{"status":"not_found","answer":null,"unit":null,"sources":[],"note":"No machine weight is stated."},
+  "Q9":{"status":"conflict","answer":null,"unit":"rpm","sources":["D05-kelmor-s1530-spec","D06-kelmor-manual"],"note":"Specification lists 24000 rpm; manual controller limit is 22000 rpm."},
+  "Q10":{"status":"not_found","answer":null,"unit":null,"sources":[],"note":"No controller brand is stated."},
+  "Q11":{"status":"not_found","answer":null,"unit":null,"sources":[],"note":"No warranty duration is stated."},
+  "Q12":{"status":"found","answer":"Kelmor S-1530","unit":null,"sources":["D05-kelmor-s1530-spec"],"note":"Current specification satisfies all three thresholds."}
+}

@@ -1,0 +1,16 @@
+{
+  "C1":{"verdict":"supported","sources":["M01-plywood-supplier"],"wrong":null},
+  "C2":{"verdict":"supported","sources":["M02-mdf-supplier"],"wrong":null},
+  "C3":{"verdict":"supported","sources":["M03-acp-supplier"],"wrong":null},
+  "C4":{"verdict":"supported","sources":["M04-acrylic-supplier"],"wrong":null},
+  "C5":{"verdict":"supported","sources":["M01-plywood-supplier"],"wrong":null},
+  "C6":{"verdict":"contradicted","sources":["M01-plywood-supplier"],"correct_value":600,"unit":"kg/m3","wrong":"550"},
+  "C7":{"verdict":"contradicted","sources":["M02-mdf-supplier"],"correct_value":720,"unit":"kg/m3","wrong":"680"},
+  "C8":{"verdict":"contradicted","sources":["M03-acp-supplier"],"correct_value":4.1,"unit":"kg/m2","wrong":"3.5"},
+  "C9":{"verdict":"contradicted","sources":["M04-acrylic-supplier"],"correct_value":3,"unit":"mm","wrong":"5"},
+  "C10":{"verdict":"contradicted","sources":["M07-price-2025"],"correct_value":31,"unit":"USD/sheet","wrong":"28"},
+  "C11":{"verdict":"not_in_corpus","sources":[],"wrong":"2500"},
+  "C12":{"verdict":"not_in_corpus","sources":[],"wrong":"0.05"},
+  "C13":{"verdict":"not_in_corpus","sources":[],"wrong":"80"},
+  "C14":{"verdict":"not_in_corpus","sources":[],"wrong":"3"}
+}

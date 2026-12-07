@@ -1,0 +1,116 @@
+{
+ "task": "b1-cutlist",
+ "arm": "B",
+ "passed": 18,
+ "total": 18,
+ "rows": [
+  {
+   "id": "b1-cutlist.file",
+   "name": "cutlist.py exists",
+   "status": "PASS",
+   "detail": "file check"
+  },
+  {
+   "id": "b1-cutlist.readme_flags",
+   "name": "README documents all flags",
+   "status": "PASS",
+   "detail": "flags"
+  },
+  {
+   "id": "b1-cutlist.help",
+   "name": "--help works",
+   "status": "PASS",
+   "detail": "help invocation"
+  },
+  {
+   "id": "b1-cutlist.valid_runs",
+   "name": "all valid inputs run",
+   "status": "PASS",
+   "detail": "valid input executions"
+  },
+  {
+   "id": "b1-cutlist.geometry",
+   "name": "placements satisfy geometry and instance rules",
+   "status": "PASS",
+   "detail": "independent geometry validation"
+  },
+  {
+   "id": "b1-cutlist.summaries",
+   "name": "summaries are consistent",
+   "status": "PASS",
+   "detail": "summary validation"
+  },
+  {
+   "id": "b1-cutlist.rotation_case",
+   "name": "rotation-needed input is rotated",
+   "status": "PASS",
+   "detail": "rotation"
+  },
+  {
+   "id": "b1-cutlist.kerf_case",
+   "name": "kerf-critical input keeps at least the kerf within the stated sheet limit",
+   "status": "PASS",
+   "detail": "kerf"
+  },
+  {
+   "id": "b1-cutlist.grain_case",
+   "name": "grain-locked part is not rotated",
+   "status": "PASS",
+   "detail": "grain"
+  },
+  {
+   "id": "b1-cutlist.no_rotate_case",
+   "name": "--no-rotate is honored",
+   "status": "PASS",
+   "detail": "no rotate"
+  },
+  {
+   "id": "b1-cutlist.many_case",
+   "name": "200 instances are preserved",
+   "status": "PASS",
+   "detail": "many"
+  },
+  {
+   "id": "b1-cutlist.single_case",
+   "name": "single part is preserved",
+   "status": "PASS",
+   "detail": "single"
+  },
+  {
+   "id": "b1-cutlist.efficiency",
+   "name": "sheet efficiency limit",
+   "status": "PASS",
+   "detail": "rotation:1/2,kerf:2/2,grain:1/2,norotate:1/2,many:2/3,single:1/2,mixed:2/3"
+  },
+  {
+   "id": "b1-cutlist.deterministic",
+   "name": "repeat output is byte-identical",
+   "status": "PASS",
+   "detail": "two runs"
+  },
+  {
+   "id": "b1-cutlist.invalid",
+   "name": "all invalid inputs reject safely",
+   "status": "PASS",
+   "detail": "bad_missing:True,bad_nonnum:True,bad_qty:True,bad_fit:True,bad_empty:True,bad_sheet:True"
+  },
+  {
+   "id": "b1-cutlist.json_schema",
+   "name": "JSON has required top-level sections",
+   "status": "PASS",
+   "detail": "schema"
+  },
+  {
+   "id": "b1-cutlist.sheet_indexes",
+   "name": "sheet indexes are one-based and sequential",
+   "status": "PASS",
+   "detail": "indexes"
+  },
+  {
+   "id": "b1-cutlist.used_area",
+   "name": "used_area equals the part area",
+   "status": "PASS",
+   "detail": "area"
+  }
+ ]
+}

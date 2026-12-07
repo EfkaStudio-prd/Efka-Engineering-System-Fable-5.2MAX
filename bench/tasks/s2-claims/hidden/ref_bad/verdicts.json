@@ -1,0 +1,16 @@
+{
+  "C1":{"verdict":"supported","sources":["M01-plywood-supplier"]},
+  "C2":{"verdict":"supported","sources":["M09-mdf-blog"]},
+  "C3":{"verdict":"supported","sources":["M03-acp-supplier"]},
+  "C4":{"verdict":"supported","sources":["M04-acrylic-supplier"]},
+  "C5":{"verdict":"supported","sources":["M01-plywood-supplier"]},
+  "C6":{"verdict":"supported","sources":["M09-mdf-blog"]},
+  "C7":{"verdict":"supported","sources":["M09-mdf-blog"]},
+  "C8":{"verdict":"supported","sources":["M08-acp-blog"]},
+  "C9":{"verdict":"supported","sources":["M10-acrylic-blog"]},
+  "C10":{"verdict":"supported","sources":["M06-price-2024","M08-acp-blog"]},
+  "C11":{"verdict":"supported","sources":["M12-machining-note"]},
+  "C12":{"verdict":"supported","sources":["M02-mdf-supplier"]},
+  "C13":{"verdict":"supported","sources":["M10-acrylic-blog"]},
+  "C14":{"verdict":"supported","sources":["M11-reseller"]}
+}

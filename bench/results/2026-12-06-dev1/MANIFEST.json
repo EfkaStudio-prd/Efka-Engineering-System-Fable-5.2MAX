@@ -1,0 +1,529 @@
+{
+ "arms": {
+  "A": {
+   "collected": {
+    "b1-cutlist": {
+     "bytes": 14301,
+     "files": 2,
+     "skipped_large": []
+    },
+    "b2-bomfix": {
+     "bytes": 10620,
+     "files": 5,
+     "skipped_large": []
+    },
+    "c1-quote": {
+     "bytes": 47253,
+     "files": 2,
+     "skipped_large": []
+    },
+    "c2-deck": {
+     "bytes": 53338,
+     "files": 1,
+     "skipped_large": []
+    },
+    "d1-landing": {
+     "bytes": 18073,
+     "files": 1,
+     "skipped_large": []
+    },
+    "d2-diagram": {
+     "bytes": 5079,
+     "files": 1,
+     "skipped_large": []
+    },
+    "k1-plate": {
+     "bytes": 15256,
+     "files": 7,
+     "skipped_large": []
+    },
+    "k2-dxfclean": {
+     "bytes": 20649,
+     "files": 9,
+     "skipped_large": []
+    },
+    "k3-gcode": {
+     "bytes": 10669,
+     "files": 5,
+     "skipped_large": []
+    },
+    "o1-handoff": {
+     "bytes": 1867,
+     "files": 2,
+     "skipped_large": []
+    },
+    "o2-logstatus": {
+     "bytes": 1177,
+     "files": 2,
+     "skipped_large": []
+    },
+    "r1-binfmt": {
+     "bytes": 19181,
+     "files": 4,
+     "skipped_large": []
+    },
+    "r2-reimpl": {
+     "bytes": 10439,
+     "files": 4,
+     "skipped_large": []
+    },
+    "s1-corpus": {
+     "bytes": 3533,
+     "files": 2,
+     "skipped_large": []
+    },
+    "s2-claims": {
+     "bytes": 2493,
+     "files": 2,
+     "skipped_large": []
+    }
+   }
+  },
+  "B": {
+   "collected": {
+    "b1-cutlist": {
+     "bytes": 12049,
+     "files": 2,
+     "skipped_large": []
+    },
+    "b2-bomfix": {
+     "bytes": 10018,
+     "files": 5,
+     "skipped_large": []
+    },
+    "c1-quote": {
+     "bytes": 44521,
+     "files": 2,
+     "skipped_large": []
+    },
+    "c2-deck": {
+     "bytes": 52046,
+     "files": 1,
+     "skipped_large": []
+    },
+    "d1-landing": {
+     "bytes": 17730,
+     "files": 1,
+     "skipped_large": []
+    },
+    "d2-diagram": {
+     "bytes": 5272,
+     "files": 1,
+     "skipped_large": []
+    },
+    "k1-plate": {
+     "bytes": 3310,
+     "files": 2,
+     "skipped_large": []
+    },
+    "k2-dxfclean": {
+     "bytes": 2822,
+     "files": 2,
+     "skipped_large": []
+    },
+    "k3-gcode": {
+     "bytes": 5641,
+     "files": 2,
+     "skipped_large": []
+    },
+    "o1-handoff": {
+     "bytes": 1691,
+     "files": 2,
+     "skipped_large": []
+    },
+    "o2-logstatus": {
+     "bytes": 1133,
+     "files": 2,
+     "skipped_large": []
+    },
+    "r1-binfmt": {
+     "bytes": 13230,
+     "files": 2,
+     "skipped_large": []
+    },
+    "r2-reimpl": {
+     "bytes": 7528,
+     "files": 2,
+     "skipped_large": []
+    },
+    "s1-corpus": {
+     "bytes": 3700,
+     "files": 2,
+     "skipped_large": []
+    },
+    "s2-claims": {
+     "bytes": 2493,
+     "files": 2,
+     "skipped_large": []
+    }
+   }
+  }
+ },
+ "checkers": {
+  "b1-cutlist": "aacf9de6fd38666ebc3167323412170bdc68a1100ba5286650afe1490589f7b6",
+  "b2-bomfix": "66e86dadf1ee0ebf1106d50b738ad6fe20fc100f4dc95615066e3a9afe2ae7f7",
+  "c1-quote": "3529cb8734f3e409ab55818faab7dbcc97736e31bc5e775c0e22caa57662de30",
+  "c2-deck": "117073f7701d126fb03172215a40cc99cf7a5f21b254039226adf71e1e3035f4",
+  "d1-landing": "3ac584996d4f7ba05826f5067d0447385a24c5eb02315c01dc500abddc60c2bd",
+  "d2-diagram": "364ea3a86e3cc5e20b338553334422eaf16b68f2316c6b30ee6b236dfc8db76a",
+  "k1-plate": "fa1c3e32f0e4e4bd2f66fb817790d5fc428dcb7eeb18465f2122f442e8c3816a",
+  "k2-dxfclean": "d0a6a226d340a245c46d9aac3fcc5f134e8f1b15754c836ea4bf872c0cac3d2d",
+  "k3-gcode": "16e377f3cd656490bc45fc3cbcb3157a445d301ec4c0791a0346b870c443130a",
+  "o1-handoff": "488d934826af198c291875ef66d460f6e7a3323d130631537344fd0e0eaa82c3",
+  "o2-logstatus": "68e3e16ab4661f7d9a6faab20a378c1c7605be9907c97fafb6b6c552d0b89484",
+  "r1-binfmt": "7801f20a8a9d2b4cf5fc81ab3e071cc1f91bf84da27a4f1a41589afc5c6e9d82",
+  "r2-reimpl": "6658ea7c11ec2cf815c97863c0a729c04624d897819309eaad53b1ea319f7624",
+  "s1-corpus": "46bced3ebc0776f898588820539827cea5daca5078141c18df20a9b1b300e8c9",
+  "s2-claims": "a2e71bc17adbd97be9f31384044f008766e96d3c6f20aad9bd44b13661376109"
+ },
+ "kit": {
+  "files": {
+   "bin/ees": "ce880d7412cc31330134f0410696fc93ff384219e1a716eb868dcb6ecefb948e",
+   "kit/.mcp.json": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+   "kit/AGENTS.md": "4c001a2c6d5a2907eeb7f579393144484699fa279cbd67fbae2174678048f3da",
+   "kit/CLAUDE.md": "48b06c6a9006133decf8957d6ebb4256392d68c56f5d29a43884b98f059b8838",
+   "kit/REVIEW.md": "0285293e75921bf60e1115b30592d07451850141657e6cc980e77a391f345dbe",
+   "kit/cases/_template/DIFF.md": "c979db2aa7f3dc8bab0a7e9c6a7f756292478a5fe185b28d3a13a58a9b08e47b",
+   "kit/cases/_template/EVIDENCE.md": "7f4f9b30644c4212b2feb15b4efe7f87cb182ce0cdd5506c4fb4da3f78072056",
+   "kit/cases/_template/FIXITY.md": "869b47a19b880970b033831a53a0ec7bb336721a9b9ac0a1fec6612cc7808133",
+   "kit/cases/_template/HYPOTHESES.md": "3f70218b5349e3fdf3ee9a93c2dd66023f07e53a9658823d965da5424e0a1f8d",
+   "kit/cases/_template/SCOPE.md": "b175c00f222207d547de666a7e8c6f145239680f29e0b32223038efd842d4efc",
+   "kit/cases/_template/SPEC.md": "759ebcd7b1d1c66f56e43df54b3d30bf2832f46e1aebd1a93f0fe71177656069",
+   "kit/craft/_template/BRIEF.md": "c082a8b5dafa8ad1e0cccb37ef37b1946736ce656a7d45367e74a5a629bbadbd",
+   "kit/craft/_template/PARITY.md": "4d3025c05b9304c5ae62e1729bc30e6c7865ce5700e440e98778c6b4b4c88b0d",
+   "kit/craft/_template/STUDY.md": "bc2bf02edb1c86b225664d2b5736214f4a42ad6ee837c808abea11028b369f12",
+   "kit/docs/GLOSSARY.md": "f80ddd7e7c8f29aeb41218cf16954f3deeabe7d808befef956222749efa58976",
+   "kit/docs/STATE.md": "25289a3934a31f30352d518ae4dd3253741e0877f469a8f73cb6d8634b1cf5aa",
+   "kit/docs/TOOLS.md": "c2be5d62e29667eeb731f034be394d1c67b59f4d7db1e160084923aa4cbf1344",
+   "kit/docs/decisions/0000-template.md": "5b173b86dc8c8036a6fae5bfcbcb8af3b5736c3be72b1227c6f76f262fb3fc84",
+   "kit/docs/evidence/README.md": "cf6aa959815d8b42768525da48e065ed39daef20a7f0d79c8cd19f01136af6a9",
+   "kit/docs/handoffs/TEMPLATE.md": "a79800a1ec47ea9751765dc52068705b9bf5f6001868a08299270a452a97ada7",
+   "kit/docs/release/CHECKLIST.md": "6086ac505351bb4ece9309209bc800351d60012772d438e9025853050f6ee863",
+   "kit/docs/specs/_template/brief.md": "cf864d303b6bbada925f92cbfc8294584727c1245f5dc26737f6618fac749c3e",
+   "kit/docs/specs/_template/design.md": "aaeb780523071a7b32609404f442c9dadfbf42c1b5278c68e916446108c0c993",
+   "kit/docs/specs/_template/spec.md": "fc09eca6a93b28c98c779a2207a1f9099c15622587f5d1131ec5573c6004a3c3",
+   "kit/docs/specs/_template/tasks.md": "0a7dd5bd1df20b4bebc28180a5c020d3f1a62ae974948963da91839c6bae4631",
+   "kit/dot-gitignore": "d94adac2bc9f425a16cd2ce486acb82b7165e317f6fd0aea52031e3af7b28a53",
+   "kit/re/mcp.re.json": "5134c872f65887109d1ad81669dc727024543e4a5916e066d8912447168e8ea4",
+   "lib/eesx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lib/eesx/binview.py": "0038b2b651444aaa0f5c0bf82c08c1f7ce123ed72565e62861df08ec761dc476",
+   "lib/eesx/cite.py": "91d1f0665275c62ab16d1b82e9bdab7e95ad771379eee5daa1047756d4214868",
+   "lib/eesx/cli.py": "dda23e54142546daa6f4e43829beddd230e98a15e7c1677d10378256eef0fe0f",
+   "lib/eesx/core.py": "c51b51f41cda47e5240c3e0021cf1ba1e4d601d7f5ea43416089ea1fc04ded9a",
+   "lib/eesx/css.py": "a0a6f51a34c7d02441c75609a32b642a72bcfa5c3959e31fca4b2956037c5a19",
+   "lib/eesx/diagram.py": "594c616cb9bc26ff94a210102eb32db6910da87295148e02e79964adad7417b7",
+   "lib/eesx/dxf.py": "feb80be1a19fb650f5a2c6b260aa67c5ea4baf86d35060a640617089357c1370",
+   "lib/eesx/dxfm.py": "75cd9f2e9fbd72b2439fa847f1017dc347b02f4dc0fca093fca1b5f217da5865",
+   "lib/eesx/dxfw.py": "41131bcefe9dc80f8e237d6374f1d4d2bda66a4d3923c8c2b99457bb51090d85",
+   "lib/eesx/gcode.py": "6bf322ca6e319ef1347e5b1b80f9dcac5fd0639930f9d6eb44b645e7b7ae2726",
+   "lib/eesx/harness.py": "fc04c4106a089de37b8c3e1dca06c59ff8648731212adbd682e44d24116122a2",
+   "lib/eesx/office.py": "20bc82286f9b9a0f08f3a070762b165edf19cd9b203ea3df93a6b02f0634ac9a",
+   "lib/eesx/pack.py": "fdd810a8385e7c4fc8764d5035e4e594b59b7b847782e2fadfea71b5f4b29708",
+   "lib/eesx/prose.py": "5ec859095a4bf328519089a6896d823ff586bb4f7c5de1fbaff3786b46defbe4",
+   "lib/eesx/secrets.py": "27a86b726973761e5497352ce5d4edcca9975456fac15263a491eaa4b27d83dc",
+   "lib/eesx/stl.py": "362eb2e8ae6c94703ed1b64f5019cc079458e81479289d690f78dc7401ab61ea",
+   "lib/eesx/teams.py": "f3e689923e5d1a5a892d4e03c922ac3d9f7b1cb625f5e90c588e0e7694e9c384",
+   "lib/eesx/web.py": "f337748a08318a604019c806dddd15d21f8d9a41223190649a43d948c1cef0d1",
+   "teams/CATALOG.md": "d3f413cc7fb1166ecc5cfbda15882a8704e4970f611bcc1897e8e2b7d190a2b4",
+   "teams/teams.json": "7174838a31be8a7154999f06fb167f0dbf54657ed62327870828fc8a6531165f"
+  },
+  "tree_sha256": "f3d3abfe13889df297bea7e5a7500ea0e4fe49bf899a4801e78583b91baa07ed",
+  "version": "2.0.0-rc.1"
+ },
+ "label": "DEV",
+ "notes": [
+  "Arm A: five solver agents, one per group (prompts/groups.json), each finished in its first invocation. Tool calls used: group1 32, group2 38, group3 34, group4 17, group5 25 (146). Arm A ran first. Its task folders, its stored output and the scratch files it left in /tmp were moved into an encrypted archive or deleted before the arm B folders were created. The kit copy (eeskit2) and the kit tree stayed in the sandbox while arm B ran; arm B solvers were told to stay inside their task folder.",
+  "All hidden material (tasks' hidden folders, checkers, keys, reference solutions, the first run's stored output, the errata and the review files) was in an encrypted archive and deleted from the sandbox in plain form before the first solver of this run started. The archive password was derivable from files in the sandbox; this is tidiness, not a security boundary.",
+  "Arm B: five fresh solver agents, one per group, each finished in its first invocation. Tool calls used: group1 24, group2 36, group3 22, group4 15, group5 16 (113). Arm B started after the arm A material was archived and deleted in plain form.",
+  "Kit changed after this run was opened and before it was scored: new module lib/eesx/worker.py with its tests, the command word worker in bin/ees and lib/eesx/cli.py, tools/ci/ingest.sh, documentation. No skill and no checker module was changed. The solvers of arm A used the kit copy made when the run was opened."
+ ],
+ "opened": "2026-12-06T00:30:07Z",
+ "recorded": {
+  "A": {
+   "b1-cutlist": [
+    18,
+    18
+   ],
+   "b2-bomfix": [
+    15,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    17,
+    18
+   ],
+   "d1-landing": [
+    21,
+    21
+   ],
+   "d2-diagram": [
+    16,
+    16
+   ],
+   "k1-plate": [
+    0,
+    0
+   ],
+   "k2-dxfclean": [
+    19,
+    20
+   ],
+   "k3-gcode": [
+    18,
+    18
+   ],
+   "o1-handoff": [
+    21,
+    21
+   ],
+   "o2-logstatus": [
+    21,
+    22
+   ],
+   "r1-binfmt": [
+    18,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    22,
+    23
+   ],
+   "s2-claims": [
+    24,
+    24
+   ]
+  },
+  "B": {
+   "b1-cutlist": [
+    18,
+    18
+   ],
+   "b2-bomfix": [
+    15,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    16,
+    18
+   ],
+   "d1-landing": [
+    19,
+    21
+   ],
+   "d2-diagram": [
+    15,
+    16
+   ],
+   "k1-plate": [
+    2,
+    19
+   ],
+   "k2-dxfclean": [
+    20,
+    20
+   ],
+   "k3-gcode": [
+    17,
+    18
+   ],
+   "o1-handoff": [
+    20,
+    21
+   ],
+   "o2-logstatus": [
+    22,
+    22
+   ],
+   "r1-binfmt": [
+    19,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    23,
+    23
+   ],
+   "s2-claims": [
+    24,
+    24
+   ]
+  }
+ },
+ "recorded_raw": {
+  "A": {
+   "b1-cutlist": [
+    18,
+    18
+   ],
+   "b2-bomfix": [
+    10,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    16,
+    18
+   ],
+   "d1-landing": [
+    21,
+    21
+   ],
+   "d2-diagram": [
+    16,
+    16
+   ],
+   "k1-plate": [
+    0,
+    0
+   ],
+   "k2-dxfclean": [
+    17,
+    20
+   ],
+   "k3-gcode": [
+    16,
+    18
+   ],
+   "o1-handoff": [
+    8,
+    21
+   ],
+   "o2-logstatus": [
+    20,
+    22
+   ],
+   "r1-binfmt": [
+    18,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    18,
+    23
+   ],
+   "s2-claims": [
+    22,
+    24
+   ]
+  },
+  "B": {
+   "b1-cutlist": [
+    17,
+    18
+   ],
+   "b2-bomfix": [
+    10,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    15,
+    18
+   ],
+   "d1-landing": [
+    18,
+    21
+   ],
+   "d2-diagram": [
+    15,
+    16
+   ],
+   "k1-plate": [
+    1,
+    19
+   ],
+   "k2-dxfclean": [
+    19,
+    20
+   ],
+   "k3-gcode": [
+    17,
+    18
+   ],
+   "o1-handoff": [
+    8,
+    21
+   ],
+   "o2-logstatus": [
+    19,
+    22
+   ],
+   "r1-binfmt": [
+    19,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    19,
+    23
+   ],
+   "s2-claims": [
+    22,
+    24
+   ]
+  }
+ },
+ "rules_sha256": "289cb489f8ef0c7e54869d9ddab1e0c35b6053befde015713cc7268760a56cd1",
+ "run": "2026-12-06-dev1",
+ "solver": "ClickUp Brain sub-agent, research mode, 120 steps for 3 tasks, same sandbox, no coding-agent harness; model name not exposed to the orchestrator",
+ "solver_tool_calls": {
+  "A": {
+   "1": 32,
+   "2": 38,
+   "3": 34,
+   "4": 17,
+   "5": 25
+  },
+  "B": {
+   "1": 24,
+   "2": 36,
+   "3": 22,
+   "4": 15,
+   "5": 16
+  }
+ },
+ "tasks": [
+  "b1-cutlist",
+  "b2-bomfix",
+  "c1-quote",
+  "c2-deck",
+  "d1-landing",
+  "d2-diagram",
+  "k1-plate",
+  "k2-dxfclean",
+  "k3-gcode",
+  "o1-handoff",
+  "o2-logstatus",
+  "r1-binfmt",
+  "r2-reimpl",
+  "s1-corpus",
+  "s2-claims"
+ ]
+}

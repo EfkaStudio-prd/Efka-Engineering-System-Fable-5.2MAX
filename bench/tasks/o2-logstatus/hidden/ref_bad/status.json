@@ -1,0 +1,14 @@
+{
+  "total": 100,
+  "passed": 85,
+  "failed": 12,
+  "skipped": 3,
+  "failing_test_ids": ["test_auth_101", "test_auth_102", "test_db_201", "test_db_202", "test_ui_301", "test_ui_302"],
+  "flaky_test_ids": ["test_core_086", "test_core_087", "test_core_088", "test_core_089", "test_core_090", "test_core_091"],
+  "first_failure_time": "2025-03-01T10:17:20Z",
+  "slowest_test": {"id": "test_db_202", "duration_seconds": 5.70},
+  "root_causes": {
+    "RC-AUTH-TOKEN": ["test_auth_101", "test_auth_102"],
+    "RC-DB-MIGRATION": ["test_db_201", "test_db_202"]
+  }
+}

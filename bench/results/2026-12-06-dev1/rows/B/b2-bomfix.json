@@ -1,0 +1,116 @@
+{
+ "task": "b2-bomfix",
+ "arm": "B",
+ "passed": 15,
+ "total": 18,
+ "rows": [
+  {
+   "id": "b2-bomfix.package_files",
+   "name": "all four package modules exist",
+   "status": "PASS",
+   "detail": "package files"
+  },
+  {
+   "id": "b2-bomfix.docs",
+   "name": "README and ISSUE are present",
+   "status": "PASS",
+   "detail": "docs"
+  },
+  {
+   "id": "b2-bomfix.imports",
+   "name": "solver package imports",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "b2-bomfix.original_tests",
+   "name": "original tests still pass",
+   "status": "PASS",
+   "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK\n"
+  },
+  {
+   "id": "b2-bomfix.regression_tests",
+   "name": "at least four solver regression tests exist",
+   "status": "PASS",
+   "detail": "test functions: 9"
+  },
+  {
+   "id": "b2-bomfix.solver_tests",
+   "name": "solver tests pass",
+   "status": "PASS",
+   "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK\n"
+  },
+  {
+   "id": "b2-bomfix.hidden_api_tests",
+   "name": "hidden API cases pass",
+   "status": "FAIL",
+   "detail": "..E...\n======================================================================\nERROR: test_locale_neighbours (test_hidden.HiddenBomTests.test_locale_neighbours)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/user/vault/x/bench_src/b2-bomfix/hidden/key/test_hidden.py\", line 13, in test_locale_neighbours\n    self.assertEqual(parse_number(\"1.250.000\"), Decimal(\"1250000\"))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ees-bench-97e8zr_u/work/bomkit/loader.py\", line 19, in parse_number\n    return Decimal(text)\n           ^^^^^^^^^^^^^\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (errors=1)\n"
+  },
+  {
+   "id": "b2-bomfix.rollup_parsing_rounding",
+   "name": "roll-up, parsing, units, rounding and costs",
+   "status": "FAIL",
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"/tmp/ees-bench-97e8zr_u/work/bomkit/loader.py\", line 19, in parse_number\n    return Decimal(text)\n           ^^^^^^^^^^^^^\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n"
+  },
+  {
+   "id": "b2-bomfix.api_signatures",
+   "name": "public API signatures unchanged",
+   "status": "PASS",
+   "detail": "{'BomCycleError': '(path)', 'BomLine': \"(parent: str, child: str, quantity: decimal.Decimal, unit: str = 'mm') -> None\", 'Part': \"(code: str, name: str = '', unit_cost: decimal.Decimal = Decimal('0')) -> None\", 'format_rp': '(value)', 'line_cost': \"(line, parts, waste_factor=Decimal('0'))\", 'load_bom': '(path)', 'money_round': '(value)', 'parse_number': '(value)', 'roll_up': \"(root, lines, quantity=Decimal('1'))\", 'to_mm': '(value, unit)', 'total_cost': \"(root, lines, parts, waste_factor=Decimal('0'))\"}"
+  },
+  {
+   "id": "b2-bomfix.minimal_diff",
+   "name": "at most 80 changed package lines",
+   "status": "PASS",
+   "detail": "26 changed lines (__init__.py:0,cost.py:6,loader.py:8,model.py:0,rollup.py:12)"
+  },
+  {
+   "id": "b2-bomfix.stdlib_imports",
+   "name": "no third-party imports in bomkit",
+   "status": "PASS",
+   "detail": "stdlib only"
+  },
+  {
+   "id": "b2-bomfix.fix_notes",
+   "name": "FIX_NOTES names all four root-cause functions",
+   "status": "PASS",
+   "detail": "notes"
+  },
+  {
+   "id": "b2-bomfix.cycle_error",
+   "name": "cycle is a domain error with path",
+   "status": "PASS",
+   "detail": "ok"
+  },
+  {
+   "id": "b2-bomfix.locale",
+   "name": "decimal comma and thousands separators",
+   "status": "FAIL",
+   "detail": "decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]"
+  },
+  {
+   "id": "b2-bomfix.unit_conversion",
+   "name": "mm, cm and m conversion",
+   "status": "PASS",
+   "detail": "ok"
+  },
+  {
+   "id": "b2-bomfix.half_up",
+   "name": "half-up edge values",
+   "status": "PASS",
+   "detail": "ok"
+  },
+  {
+   "id": "b2-bomfix.documented_total",
+   "name": "correct BOM gives documented total",
+   "status": "PASS",
+   "detail": "ok"
+  },
+  {
+   "id": "b2-bomfix.currency_format",
+   "name": "Indonesian Rupiah formatting",
+   "status": "PASS",
+   "detail": "ok"
+  }
+ ]
+}

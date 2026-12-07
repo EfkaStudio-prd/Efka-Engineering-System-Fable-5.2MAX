@@ -6,6 +6,7 @@
 - Reverse engineering skills: `ees-re-intake`, `ees-re-triage`, `ees-re-spec`, `ees-re-rebuild`.
 - Craft skills: `ees-craft-study`, `ees-craft-parity`. Codebase teardown: `ees-map`.
 - Support skills: `ees-diagnose`, `ees-memory`, `ees-tool-intake`.
+- Team skills: `ees-design`, `ees-research`, `ees-content`, `ees-office`, `ees-cad`. Run `ees team` to list every team with its start skill, tools and gates.
 - `verify` is a project skill on purpose: Claude Code runs a project skill with that name before each commit.
 - Subagents: `ees-verifier`, `ees-reviewer`, `ees-security`, `ees-re-analyst`. Use the built-in Explore agent for broad searches.
 - Use plan mode for reverse-engineering analysis and before any change that touches more than about five files.

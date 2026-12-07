@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bengkel Rupa CNC | Signage presisi Bandung</title>
+  <meta name="description" content="Bengkel Rupa CNC mengerjakan signage CNC, huruf timbul, papan nama kayu, neon flex, aluminium, dan ukir MDF atau PVC di Bandung.">
+  <style>
+    :root {
+      --ink: #17231f;
+      --muted: #53605a;
+      --paper: #f7f4ec;
+      --panel: #fffdf8;
+      --green: #135c4a;
+      --green-deep: #0d4035;
+      --mint: #dcece1;
+      --orange: #c65e2a;
+      --orange-dark: #99411d;
+      --line: #d4d8cc;
+      --shadow: 0 18px 45px rgba(23, 35, 31, .09);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #ef9b49;
+      outline-offset: 3px;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -5rem; padding: .7rem 1rem; background: #fff; color: var(--green-deep); z-index: 10; border-radius: 8px; }
+    .skip:focus { top: 1rem; }
+    header { position: relative; overflow: hidden; background: var(--green); color: #fff; }
+    header::after { content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; right: -130px; top: -190px; box-shadow: 0 0 0 22px rgba(255,255,255,.05), 0 0 0 44px rgba(255,255,255,.03); }
+    nav { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.2rem 0; }
+    .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: .02em; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 1.35rem; font-size: .92rem; }
+    .nav-links a { text-decoration: none; color: #eaf5ed; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { padding: .6rem 1rem; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; }
+    .hero { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 5rem; align-items: center; padding: 4.8rem 0 5.4rem; }
+    .eyebrow { margin: 0 0 1rem; color: #f7bd7c; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 800; }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -.025em; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(2.7rem, 6vw, 5.3rem); }
+    .hero-copy { max-width: 590px; margin: 1.4rem 0 2rem; color: #dbece0; font-size: 1.1rem; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: .7rem 1.2rem; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 750; text-decoration: none; border: 2px solid var(--orange); box-shadow: 0 7px 0 rgba(0,0,0,.12); }
+    .button:hover { background: #e07038; border-color: #e07038; transform: translateY(-1px); }
+    .button.alt { background: transparent; border-color: rgba(255,255,255,.55); margin-left: .6rem; }
+    .button.alt:hover { background: rgba(255,255,255,.1); }
+    .hero-art { min-height: 320px; position: relative; }
+    .shape { position: absolute; border-radius: 20px; transform: rotate(-8deg); }
+    .shape-one { inset: 30px 5px 36px 65px; background: #e5aa69; box-shadow: 18px 18px 0 #ba7040; }
+    .shape-two { inset: 0 85px 120px 0; background: #f4dfae; border: 9px solid #fff8e7; box-shadow: var(--shadow); }
+    .shape-three { right: 0; bottom: 0; width: 205px; height: 110px; background: var(--orange); border: 8px solid #f7cc83; transform: rotate(6deg); }
+    .shape-label { position: absolute; z-index: 2; left: 28px; top: 43px; color: var(--green-deep); font-size: 1.1rem; font-weight: 850; transform: rotate(-8deg); }
+    .shape-label span { display: block; color: var(--orange-dark); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; }
+    main { overflow: hidden; }
+    section { padding: 5.8rem 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.25rem; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--green-deep); }
+    .section-intro { max-width: 440px; margin: 0; color: var(--muted); }
+    .service-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .service { min-height: 250px; padding: 1.3rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 5px 0 #e7e5db; }
+    .service:nth-child(even) { transform: translateY(18px); }
+    .service-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 1.4rem; border-radius: 12px; background: var(--mint); color: var(--green); }
+    .service-icon svg { width: 23px; height: 23px; }
+    .service h3 { margin: 0 0 .7rem; font-size: 1.12rem; }
+    .service p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .prices { background: var(--mint); }
+    .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .price { padding: 1.5rem; background: var(--panel); border-radius: var(--radius); border: 1px solid rgba(19,92,74,.13); }
+    .price-name { margin: 0 0 .7rem; color: var(--muted); font-size: .92rem; }
+    .price-value { margin: 0; color: var(--green-deep); font-size: 1.35rem; font-weight: 850; }
+    .testimonials { background: var(--green-deep); color: #fff; }
+    .testimonials h2 { color: #fff; }
+    .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    blockquote { margin: 0; padding: 1.5rem; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; background: #175a49; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); }
+    blockquote p { margin: 0; font-size: 1.05rem; }
+    blockquote footer { margin-top: 1.5rem; color: #bfe0ca; font-size: .9rem; }
+    .contact { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4.5rem; align-items: start; }
+    .contact-info { padding-top: .5rem; }
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info > p { color: var(--muted); }
+    .details { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
+    .details li { display: grid; grid-template-columns: 28px 1fr; gap: .7rem; align-items: start; }
+    .details svg { color: var(--orange-dark); margin-top: .25rem; }
+    .details strong { display: block; font-size: .76rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    .details a { color: var(--green-deep); font-weight: 750; }
+    form { padding: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .form-title { margin: 0 0 1.5rem; color: var(--green-deep); font-size: 1.5rem; }
+    .field { margin-bottom: 1.1rem; }
+    label { display: block; margin-bottom: .42rem; color: var(--green-deep); font-size: .9rem; font-weight: 750; }
+    input, select, textarea { width: 100%; border: 1px solid #aebbb1; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; padding: .8rem .9rem; }
+    input, select { min-height: 48px; }
+    textarea { min-height: 130px; resize: vertical; }
+    .form-note { margin: 1rem 0 0; color: var(--muted); font-size: .8rem; }
+    form .button { cursor: pointer; font: inherit; width: 100%; margin-top: .2rem; }
+    footer.site-footer { padding: 2rem 0; background: #102d26; color: #d5e7db; font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 3.5rem; }
+      .hero-art { max-width: 560px; width: 100%; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-grid { grid-template-columns: repeat(2, 1fr); }
+      .service:nth-child(even) { transform: none; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      nav { align-items: flex-start; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding-bottom: 3.4rem; }
+      .hero-art { min-height: 250px; }
+      .shape-one { inset: 26px 0 26px 36px; }
+      .shape-two { inset: 0 55px 94px 0; }
+      .shape-three { width: 155px; height: 85px; }
+      section { padding: 4.3rem 0; }
+      .section-head, .contact { display: block; }
+      .section-intro { margin-top: 1rem; }
+      .service-grid, .price-grid, .quote-grid { grid-template-columns: 1fr; }
+      .service, blockquote { min-height: auto; }
+      .contact-info { margin-bottom: 2.5rem; }
+      form { padding: 1.3rem; }
+      .button.alt { margin-left: 0; margin-top: .75rem; }
+      .footer-inner { display: block; }
+      .footer-inner p:last-child { margin-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#utama">Lewati ke konten utama</a>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Navigasi utama">
+        <a class="brand" href="#atas" aria-label="Bengkel Rupa CNC, kembali ke atas">Bengkel Rupa CNC</a>
+        <div class="nav-links">
+          <a href="#layanan">Layanan</a>
+          <a href="#harga">Harga</a>
+          <a href="#kontak" class="nav-cta">Buat pesanan</a>
+        </div>
+      </nav>
+      <div class="hero" id="atas">
+        <div>
+          <p class="eyebrow">Signage CNC · Bandung</p>
+          <h1>Bentuk ide Anda, kami potong presisi.</h1>
+          <p class="hero-copy">Signage yang terasa personal, dibuat dengan ketelitian bengkel dan karakter material yang tepat untuk ruang Anda.</p>
+          <a class="button" href="#kontak">Ceritakan kebutuhan Anda</a>
+          <a class="button alt" href="#layanan">Lihat layanan</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="shape shape-one"></div>
+          <div class="shape shape-two"></div>
+          <div class="shape shape-three"></div>
+          <div class="shape-label">RUPA<span>made with precision</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="utama">
+    <section id="layanan" aria-labelledby="layanan-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="layanan-title">Dibuat untuk terlihat.</h2>
+          <p class="section-intro">Dari fasad yang menyambut hingga detail interior yang menguatkan suasana, kami mengolah bahan dengan rapi dan terukur.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17.5 12 4l8 13.5M7 13h10M5 18h14"/></svg></div>
+            <h3>Huruf timbul akrilik</h3>
+            <p>Huruf akrilik dengan tepi rapi untuk fasad dan interior.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14v14H5zM8 9h8M8 13h5"/></svg></div>
+            <h3>Papan nama kayu</h3>
+            <p>Papan nama kayu berkarakter untuk ruang usaha dan rumah.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <h3>Signage neon flex</h3>
+            <p>Signage neon flex yang menyala hangat untuk suasana malam.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/><path d="m8 4-2 16M18 4l-2 16"/></svg></div>
+            <h3>Cutting aluminium</h3>
+            <p>Cutting aluminium presisi untuk logo dan penunjuk arah.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/><path d="M7 3v4M17 3v4"/></svg></div>
+            <h3>Ukir MDF dan PVC</h3>
+            <p>Ukir MDF dan PVC untuk dekorasi, display, dan kebutuhan produksi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="harga" class="prices" aria-labelledby="harga-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="harga-title">Contoh harga</h2>
+          <p class="section-intro">Harga awal untuk membantu Anda menyusun rencana. Detail akhir mengikuti ukuran dan material pilihan.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price"><p class="price-name">Huruf timbul akrilik</p><p class="price-value">Mulai Rp350.000</p></article>
+          <article class="price"><p class="price-name">Papan nama kayu</p><p class="price-value">Mulai Rp450.000</p></article>
+          <article class="price"><p class="price-name">Signage neon flex</p><p class="price-value">Mulai Rp850.000</p></article>
+          <article class="price"><p class="price-name">Cutting aluminium</p><p class="price-value">Mulai Rp1.200.000</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="testimonials" aria-labelledby="testimoni-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="testimoni-title">Kata pelanggan</h2>
+          <p class="section-intro" style="color:#c9dfd0">Setiap proyek dimulai dari cerita yang berbeda. Inilah yang mereka rasakan setelah melihat hasilnya.</p>
+        </div>
+        <div class="quote-grid">
+          <blockquote><p>"Hasil hurufnya presisi dan pemasangannya rapi."</p><footer>— Rani, pemilik kedai</footer></blockquote>
+          <blockquote><p>"Timnya membantu menerjemahkan sketsa kami menjadi papan nama yang kuat."</p><footer>— Dimas, pemilik studio</footer></blockquote>
+          <blockquote><p>"Pesanan selesai sesuai jadwal dan warna kayunya cantik."</p><footer>— Sari, pemilik butik</footer></blockquote>
+        </div>
+      </div>
+    </section>
+    <section id="kontak" aria-labelledby="kontak-title">
+      <div class="wrap contact">
+        <div class="contact-info">
+          <p class="eyebrow" style="color:var(--orange-dark)">Mari mulai</p>
+          <h2 id="kontak-title">Ada ide untuk ruang Anda?</h2>
+          <p>Kirimkan cerita singkatnya. Kami akan membantu memilih material dan langkah produksi yang paling pas.</p>
+          <ul class="details">
+            <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><strong>Alamat</strong>Jl. Kemuning No. 18, Bandung, Jawa Barat</div></li>
+            <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.7 19.7 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.7 19.7 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg><div><strong>WhatsApp</strong><a href="https://wa.me/081234567890" aria-label="Hubungi Bengkel Rupa CNC melalui WhatsApp di 0812-3456-7890">0812-3456-7890</a></div></li>
+            <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Jam buka</strong>Senin-Sabtu, 08.00-17.00 WIB</div></li>
+          </ul>
+        </div>
+        <form action="#kontak" method="get">
+          <h3 class="form-title">Ceritakan proyek Anda</h3>
+          <div class="field"><label for="name">Nama lengkap</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="whatsapp">Nomor WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="service">Layanan yang diminati</label><select id="service" name="service" required><option>Huruf timbul akrilik</option><option>Papan nama kayu</option><option>Signage neon flex</option><option>Cutting aluminium</option><option>Ukir MDF dan PVC</option></select></div>
+          <div class="field"><label for="message">Detail kebutuhan</label><textarea id="message" name="message" required></textarea></div>
+          <button class="button" type="submit">Kirim detail proyek</button>
+          <p class="form-note">Kami akan membaca detailnya dan menghubungi Anda kembali melalui WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><p>© Bengkel Rupa CNC</p><p>Bentuk ide Anda, kami potong presisi.</p></div>
+  </footer>
+</body>
+</html>

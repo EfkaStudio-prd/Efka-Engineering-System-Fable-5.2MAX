@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {"id":"order_intake","label":"Order intake"},
+    {"id":"design","label":"Design"},
+    {"id":"dxf_clean","label":"DXF clean"},
+    {"id":"cam","label":"CAM"},
+    {"id":"gcode_check","label":"G-code check"},
+    {"id":"machine","label":"Machine"},
+    {"id":"quality_control","label":"Quality control"},
+    {"id":"delivery","label":"Delivery"},
+    {"id":"orchestrator","label":"Orchestrator"}
+  ],
+  "edges": [
+    {"from":"order_intake","to":"design"},
+    {"from":"design","to":"dxf_clean"},
+    {"from":"dxf_clean","to":"cam"},
+    {"from":"cam","to":"gcode_check"},
+    {"from":"gcode_check","to":"machine"},
+    {"from":"machine","to":"quality_control"},
+    {"from":"quality_control","to":"delivery"},
+    {"from":"order_intake","to":"orchestrator","label":"brief"},
+    {"from":"orchestrator","to":"design","label":"approve"},
+    {"from":"orchestrator","to":"cam","label":"schedule"},
+    {"from":"orchestrator","to":"quality_control","label":"notify"},
+    {"from":"orchestrator","to":"machine"}
+  ]
+}

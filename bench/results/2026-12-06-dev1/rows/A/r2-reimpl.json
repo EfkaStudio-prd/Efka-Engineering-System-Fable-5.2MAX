@@ -1,0 +1,104 @@
+{
+ "task": "r2-reimpl",
+ "arm": "A",
+ "passed": 16,
+ "total": 16,
+ "rows": [
+  {
+   "id": "r2-reimpl.deliverable.reimpl",
+   "name": "reimpl.py exists",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "id": "r2-reimpl.deliverable.notes",
+   "name": "NOTES.md exists",
+   "status": "PASS",
+   "detail": "present"
+  },
+  {
+   "id": "r2-reimpl.static.no_binary",
+   "name": "source does not run or load binary",
+   "status": "PASS",
+   "detail": "no forbidden operation"
+  },
+  {
+   "id": "r2-reimpl.static.notes_numbers",
+   "name": "notes state required modulus and table length numbers",
+   "status": "PASS",
+   "detail": "mentions modulus 1296 and table length 16"
+  },
+  {
+   "id": "r2-reimpl.static.notes_rules",
+   "name": "notes list algorithm and error rules",
+   "status": "PASS",
+   "detail": "notes list algorithm and error rules"
+  },
+  {
+   "id": "r2-reimpl.behavior.simple",
+   "name": "simple valid codes",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.normalization",
+   "name": "lowercase and spaces",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.err_len",
+   "name": "length errors",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.err_first",
+   "name": "first-character errors",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.err_char",
+   "name": "alphabet errors",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.empty",
+   "name": "empty lines",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.boundaries",
+   "name": "length boundaries",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.prefix",
+   "name": "all prefix classes and parity",
+   "status": "PASS",
+   "detail": "output matches key"
+  },
+  {
+   "id": "r2-reimpl.behavior.random_valid",
+   "name": "300 seeded valid codes",
+   "status": "PASS",
+   "detail": "all outputs match"
+  },
+  {
+   "id": "r2-reimpl.behavior.random_mixed",
+   "name": "100 seeded mixed lines",
+   "status": "PASS",
+   "detail": "all outputs match"
+  },
+  {
+   "id": "r2-reimpl.behavior.stream_order",
+   "name": "multiple lines preserve order",
+   "status": "PASS",
+   "detail": "order and repeated records match"
+  }
+ ]
+}

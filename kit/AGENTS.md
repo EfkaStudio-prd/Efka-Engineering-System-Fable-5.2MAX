@@ -22,6 +22,7 @@
 - Craft track (build your own version of something that exists): C0 brief and rights, C1 study, C2 spec, C3 build through G2 to G5, C4 parity check, C5 ready.
 - No gate is passed without its artifact and an evidence path. Artifacts live in docs/specs/<slug>/, cases/<id>/ and craft/<slug>/.
 - Status words are PASS, FAIL, NOT_RUN. Never report PASS for something not run in this session.
+- Work is organised in six teams: build, design, research, content, office, cad. Run `ees team` to see the start skill, tools and gates of each team, then begin with that skill (for example `ees-cad` for DXF, G-code and STL work).
 
 ## Definition of done (per task)
 1. Each acceptance criterion in spec.md maps to a passing check.

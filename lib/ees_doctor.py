@@ -67,6 +67,15 @@ def apparmor_restricted():
         return False
 
 
+def _chosen_harness(ees_home):
+    """Harness names chosen with install.sh --harness (never includes claude)."""
+    try:
+        val = json.load(open(os.path.join(ees_home, "install.json"))).get("harness") or ""
+    except Exception:
+        return []
+    return [h for h in str(val).replace(" ", ",").split(",") if h and h != "claude"]
+
+
 def system_checks(root, ees_home):
     out = []
     rel = _osrelease()
@@ -113,7 +122,19 @@ def system_checks(root, ees_home):
                 pass
             out.append(C("sys.auth", "Login Claude", "PASS" if logged else "WARN", detail, "" if logged else "Jalankan `claude`, lalu /login"))
     else:
-        out.append(C("sys.claude", "Claude Code", "FAIL", "tidak ada di PATH", "Jalankan ulang install.sh, lalu buka terminal baru"))
+        other = _chosen_harness(ees_home)
+        if other:
+            out.append(C("sys.claude", "Claude Code", "INFO", "tidak dipasang; harness yang dipilih saat instalasi: %s" % ", ".join(other)))
+        else:
+            out.append(C("sys.claude", "Claude Code", "FAIL", "tidak ada di PATH", "Jalankan ulang install.sh, lalu buka terminal baru"))
+    found = []
+    for name, binname in (("codex", "codex"), ("gemini", "gemini"), ("opencode", "opencode"), ("copilot", "copilot"), ("cursor", "cursor-agent")):
+        if shutil.which(binname):
+            rc, o, e = _run([binname, "--version"], 20)
+            v = _ver(o or e)
+            found.append("%s %s" % (name, ".".join(map(str, v)) if v else "?"))
+    if found:
+        out.append(C("sys.harness", "Agent coding lain di PATH", "INFO", ", ".join(found)))
     for b, pkg in (("bwrap", "bubblewrap"), ("socat", "socat")):
         out.append(C("sys." + b, "Sandbox: " + pkg, "PASS" if shutil.which(b) else "FAIL", shutil.which(b) or "tidak ada",
                      "" if shutil.which(b) else "sudo apt-get install -y bubblewrap socat"))
@@ -278,6 +299,16 @@ def project_checks(root, proj, kit_version):
     out.append(C("proj.claude_md", "CLAUDE.md mengimpor AGENTS.md", "PASS" if imp else "WARN", "ok" if imp else "tidak",
                  "" if imp else "Tambahkan baris `@AGENTS.md` di CLAUDE.md"))
     out.append(C("proj.git", "Repo git", "PASS" if os.path.isdir(os.path.join(proj, ".git")) else "WARN", "", "git init"))
+    try:
+        sys.path.insert(0, os.path.join(root, "lib"))
+        from eesx import harness
+        added = [r for r in harness.status(proj) if r["added"] and r["id"] != "claude"]
+        if added:
+            weak = [r["id"] for r in added if r["guard"].startswith("none")]
+            out.append(C("proj.harness", "Adapter harness lain", "WARN" if weak else "PASS",
+                         "; ".join("%s: %s" % (r["id"], r["guard"]) for r in added), "ees harness sync" if weak else ""))
+    except Exception as e:
+        out.append(C("proj.harness", "Adapter harness lain", "WARN", "tidak terbaca (%s)" % e, "ees harness status"))
     try:
         s = json.load(open(os.path.join(proj, ".claude", "settings.json")))
         broad = [x for x in (s.get("permissions") or {}).get("allow") or [] if x in ("Bash", "Bash(*)", "Edit", "Write", "*")]

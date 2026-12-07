@@ -1,0 +1,1 @@
+{"centers": [[40, 40], [560, 40], [560, 360], [40, 360], [300, 40], [300, 360]], "largest_shift": 0.03, "before": {"LINE": 333, "LWPOLYLINE": 8}, "after": {"LINE": 8, "ARC": 4, "CIRCLE": 6}}

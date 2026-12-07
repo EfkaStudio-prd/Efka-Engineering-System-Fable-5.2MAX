@@ -1,0 +1,1 @@
+{"meta": {"job_name": "Neg", "machine": "Legacy CNC"}, "path": [{"i": 0.0, "j": 0.0, "op": "feed", "x": -100.001, "y": -2.002, "z": -0.003}], "tools": [{"diameter_mm": 0.999, "flutes": 1, "id": 4, "name": "neg"}], "version": 2}

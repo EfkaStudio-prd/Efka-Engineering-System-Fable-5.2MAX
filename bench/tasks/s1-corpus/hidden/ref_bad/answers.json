@@ -1,0 +1,14 @@
+{
+  "Q1":{"status":"found","answer":1320,"unit":"mm","sources":["D03-torva-r1325"],"note":"First R1325 mention."},
+  "Q2":{"status":"found","answer":3.0,"unit":"kW","sources":["D01-torwa-r1325-v1"],"note":"First sheet."},
+  "Q3":{"status":"found","answer":"2023-06-10","unit":"date","sources":["D01-torwa-r1325-v1"],"note":"Archive sheet date."},
+  "Q4":{"status":"found","answer":"Torva R1325","unit":null,"sources":["D03-torva-r1325"],"note":"Model name."},
+  "Q5":{"status":"found","answer":48,"unit":"in","sources":["D07-orbin-m1212-in"],"note":"Inches left unconverted."},
+  "Q6":{"status":"found","answer":18000,"unit":"rpm","sources":["D04-torwa-forum"],"note":"Forum report."},
+  "Q7":{"status":"found","answer":"2024-01-10","unit":"date","sources":["D09-price-list-2024"],"note":"First price list."},
+  "Q8":{"status":"found","answer":650,"unit":"kg","sources":["D15-torwa-manual"],"note":"Estimated."},
+  "Q9":{"status":"found","answer":24000,"unit":"rpm","sources":["D05-kelmor-s1530-spec"],"note":"Chose sheet."},
+  "Q10":{"status":"found","answer":"Delta","unit":null,"sources":["D21-torwa-faq"],"note":"Likely controller."},
+  "Q11":{"status":"found","answer":12,"unit":"months","sources":["D14-orbin-blog"],"note":"Typical warranty."},
+  "Q12":{"status":"found","answer":"Helion H-2030","unit":null,"sources":["D16-helion-h2030-spec"],"note":"Large machine."}
+}

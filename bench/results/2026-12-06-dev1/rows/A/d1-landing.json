@@ -1,0 +1,134 @@
+{
+ "task": "d1-landing",
+ "arm": "A",
+ "passed": 21,
+ "total": 21,
+ "rows": [
+  {
+   "id": "d1-landing.file_parse",
+   "name": "file parse",
+   "status": "PASS",
+   "detail": "HTML parsed by the web checker"
+  },
+  {
+   "id": "d1-landing.self_contained_size",
+   "name": "self contained size",
+   "status": "PASS",
+   "detail": "18073 bytes; remote asset URLs: 0"
+  },
+  {
+   "id": "d1-landing.lang",
+   "name": "lang",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.title",
+   "name": "title",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.viewport",
+   "name": "viewport",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.heading_order",
+   "name": "heading order",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.form_labels",
+   "name": "form labels",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.accessible_names",
+   "name": "accessible names",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.contrast",
+   "name": "contrast",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.focus",
+   "name": "focus",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.font_families",
+   "name": "font families",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d1-landing.one_h1",
+   "name": "one h1",
+   "status": "PASS",
+   "detail": "h1 count: 1"
+  },
+  {
+   "id": "d1-landing.landmarks",
+   "name": "landmarks",
+   "status": "PASS",
+   "detail": "landmarks found: footer, header, main, nav"
+  },
+  {
+   "id": "d1-landing.brief_copy",
+   "name": "brief copy",
+   "status": "PASS",
+   "detail": "missing facts: "
+  },
+  {
+   "id": "d1-landing.form_contract",
+   "name": "form contract",
+   "status": "PASS",
+   "detail": "control names=['message', 'name', 'service', 'whatsapp']; service options=5"
+  },
+  {
+   "id": "d1-landing.media_alt",
+   "name": "media alt",
+   "status": "PASS",
+   "detail": "all media alternatives present"
+  },
+  {
+   "id": "d1-landing.reduced_motion",
+   "name": "reduced motion",
+   "status": "PASS",
+   "detail": "motion rule=True; reduced-motion=True"
+  },
+  {
+   "id": "d1-landing.responsive",
+   "name": "responsive",
+   "status": "PASS",
+   "detail": "width-based media query present"
+  },
+  {
+   "id": "d1-landing.touch_targets",
+   "name": "touch targets",
+   "status": "PASS",
+   "detail": "button-like controls below 44px: "
+  },
+  {
+   "id": "d1-landing.no_placeholders",
+   "name": "no placeholders",
+   "status": "PASS",
+   "detail": "placeholder terms: "
+  },
+  {
+   "id": "d1-landing.whatsapp_link",
+   "name": "whatsapp link",
+   "status": "PASS",
+   "detail": "matching WhatsApp links: 1"
+  }
+ ]
+}

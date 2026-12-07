@@ -20,6 +20,7 @@ Write docs/evidence/<slug>/verify-<YYYYMMDD-HHMM>.md with a table: step, command
 Rules
 - PASS only comes from a command executed in this session, never from reading code.
 - Never skip or weaken a failing step.
+- For a bug fix the reported example is not enough: run at least three neighbouring inputs of the same family and list them in the evidence table.
 - A fixture test is not proof that the real host works. Say which environment each result comes from.
 
 ## Run recipe (project specific)

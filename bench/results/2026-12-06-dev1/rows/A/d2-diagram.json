@@ -1,0 +1,104 @@
+{
+ "task": "d2-diagram",
+ "arm": "A",
+ "passed": 16,
+ "total": 16,
+ "rows": [
+  {
+   "id": "d2-diagram.parse",
+   "name": "parse",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d2-diagram.viewbox",
+   "name": "viewbox",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d2-diagram.accessibility",
+   "name": "accessibility",
+   "status": "PASS",
+   "detail": "title=True; desc=True"
+  },
+  {
+   "id": "d2-diagram.standalone",
+   "name": "standalone",
+   "status": "PASS",
+   "detail": "external/script elements: "
+  },
+  {
+   "id": "d2-diagram.required_nodes",
+   "name": "required nodes",
+   "status": "PASS",
+   "detail": "; g node IDs=order_intake,design,dxf_clean,cam,gcode_check,machine,quality_control,delivery,orchestrator"
+  },
+  {
+   "id": "d2-diagram.required_edges",
+   "name": "required edges",
+   "status": "PASS",
+   "detail": "; edge count=12"
+  },
+  {
+   "id": "d2-diagram.node_contract",
+   "name": "node contract",
+   "status": "PASS",
+   "detail": "bad node groups: "
+  },
+  {
+   "id": "d2-diagram.node_labels",
+   "name": "node labels",
+   "status": "PASS",
+   "detail": "wrong labels: "
+  },
+  {
+   "id": "d2-diagram.edge_contract",
+   "name": "edge contract",
+   "status": "PASS",
+   "detail": "edges=12; malformed=[]"
+  },
+  {
+   "id": "d2-diagram.edge_labels",
+   "name": "edge labels",
+   "status": "PASS",
+   "detail": "missing edge labels: "
+  },
+  {
+   "id": "d2-diagram.font_size",
+   "name": "font size",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d2-diagram.node_overlap",
+   "name": "node overlap",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d2-diagram.text_fit",
+   "name": "text fit",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d2-diagram.in_view",
+   "name": "in view",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "d2-diagram.edge_clearance",
+   "name": "edge clearance",
+   "status": "PASS",
+   "detail": "unrelated node crossings: "
+  },
+  {
+   "id": "d2-diagram.arrows",
+   "name": "arrows",
+   "status": "PASS",
+   "detail": "; edges with marker-end=12/12"
+  }
+ ]
+}

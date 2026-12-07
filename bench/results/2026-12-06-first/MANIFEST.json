@@ -1,0 +1,568 @@
+{
+ "arms": {
+  "A": {
+   "collected": {
+    "b1-cutlist": {
+     "bytes": 12571,
+     "files": 2,
+     "skipped_large": []
+    },
+    "b2-bomfix": {
+     "bytes": 10155,
+     "files": 5,
+     "skipped_large": []
+    },
+    "c1-quote": {
+     "bytes": 118494,
+     "files": 5,
+     "skipped_large": []
+    },
+    "c2-deck": {
+     "bytes": 64350,
+     "files": 2,
+     "skipped_large": []
+    },
+    "d1-landing": {
+     "bytes": 18929,
+     "files": 1,
+     "skipped_large": []
+    },
+    "d2-diagram": {
+     "bytes": 5258,
+     "files": 1,
+     "skipped_large": []
+    },
+    "k1-plate": {
+     "bytes": 8680,
+     "files": 5,
+     "skipped_large": []
+    },
+    "k2-dxfclean": {
+     "bytes": 16906,
+     "files": 9,
+     "skipped_large": []
+    },
+    "k3-gcode": {
+     "bytes": 17244,
+     "files": 8,
+     "skipped_large": []
+    },
+    "o1-handoff": {
+     "bytes": 2029,
+     "files": 2,
+     "skipped_large": []
+    },
+    "o2-logstatus": {
+     "bytes": 1173,
+     "files": 2,
+     "skipped_large": []
+    },
+    "r1-binfmt": {
+     "bytes": 18679,
+     "files": 5,
+     "skipped_large": []
+    },
+    "r2-reimpl": {
+     "bytes": 28511,
+     "files": 6,
+     "skipped_large": []
+    },
+    "s1-corpus": {
+     "bytes": 3610,
+     "files": 2,
+     "skipped_large": []
+    },
+    "s2-claims": {
+     "bytes": 2336,
+     "files": 2,
+     "skipped_large": []
+    }
+   }
+  },
+  "B": {
+   "collected": {
+    "b1-cutlist": {
+     "bytes": 12185,
+     "files": 2,
+     "skipped_large": []
+    },
+    "b2-bomfix": {
+     "bytes": 10084,
+     "files": 5,
+     "skipped_large": []
+    },
+    "c1-quote": {
+     "bytes": 120308,
+     "files": 4,
+     "skipped_large": []
+    },
+    "c2-deck": {
+     "bytes": 62866,
+     "files": 2,
+     "skipped_large": []
+    },
+    "d1-landing": {
+     "bytes": 14052,
+     "files": 1,
+     "skipped_large": []
+    },
+    "d2-diagram": {
+     "bytes": 4251,
+     "files": 1,
+     "skipped_large": []
+    },
+    "k1-plate": {
+     "bytes": 2316,
+     "files": 2,
+     "skipped_large": []
+    },
+    "k2-dxfclean": {
+     "bytes": 4062,
+     "files": 3,
+     "skipped_large": []
+    },
+    "k3-gcode": {
+     "bytes": 6131,
+     "files": 3,
+     "skipped_large": []
+    },
+    "o1-handoff": {
+     "bytes": 1843,
+     "files": 2,
+     "skipped_large": []
+    },
+    "o2-logstatus": {
+     "bytes": 1184,
+     "files": 2,
+     "skipped_large": []
+    },
+    "r1-binfmt": {
+     "bytes": 15137,
+     "files": 2,
+     "skipped_large": []
+    },
+    "r2-reimpl": {
+     "bytes": 7924,
+     "files": 2,
+     "skipped_large": []
+    },
+    "s1-corpus": {
+     "bytes": 4003,
+     "files": 2,
+     "skipped_large": []
+    },
+    "s2-claims": {
+     "bytes": 2435,
+     "files": 2,
+     "skipped_large": []
+    }
+   }
+  }
+ },
+ "groups": {
+  "1": [
+   "b1-cutlist",
+   "b2-bomfix",
+   "o2-logstatus"
+  ],
+  "2": [
+   "r1-binfmt",
+   "r2-reimpl",
+   "o1-handoff"
+  ],
+  "3": [
+   "d1-landing",
+   "d2-diagram",
+   "c2-deck"
+  ],
+  "4": [
+   "s1-corpus",
+   "s2-claims",
+   "c1-quote"
+  ],
+  "5": [
+   "k1-plate",
+   "k2-dxfclean",
+   "k3-gcode"
+  ]
+ },
+ "kit": {
+  "tree_sha256": "034058e283e2d8bf0b1046d3a2a009d3bbf9249ec3ba38869612a6a0b0b243fb",
+  "version": "1.0.0-rc.1"
+ },
+ "label": "FIRST",
+ "notes": [
+  "One solver per group and arm. Arm A ran first. Before the arm B solvers of groups 1, 3, 4 and 5 started, the arm A folders and stored output of those 12 tasks were moved into an encrypted archive; the arm A material of group 2 was archived before the arm B solver of group 2 started. The kit itself (folders eeskit and v2) stayed in the sandbox while arm B ran; arm B solvers were told to stay inside their own folders, and a text search of the arm B output of 12 tasks found no trace of kit commands or skill names. This is not a proof that no arm B solver looked at the kit.",
+  "Deviation D1 (after arm A, before arm B): the checkers of k1-plate, k2-dxfclean and k3-gcode opened the solver's report and G-code with encoding ascii and crashed on a non-ASCII byte, so no result was produced. Changed to utf-8 with replacement in five places. No check, key or threshold changed; the self test still passes 15 of 15. Applies to both arms.",
+  "Solver steps used (tool calls): arm A group1 30, group2 54 (two continuations), group3 22, group4 28, group5 23; arm B group1 21, group3 23, group4 16, group5 19, group2 not finished when this note was written.",
+  "The kit tree hash in this manifest is the kit copy the arm A solvers used. bin/ees, install.sh, lib/ees_doctor.py, lib/common.sh, lib/eesx/harness.py and the add-ons were changed afterwards (harness options); skills and checker modules were not changed between the hash and the end of arm A.",
+  "Correction to the note on solver steps: arm B group 2 finished with 47 tool calls (two continuations). Totals: arm A 157, arm B 126."
+ ],
+ "opened": "2026-12-05T22:50:53Z",
+ "preliminary_raw": {
+  "b1-cutlist": [
+   17,
+   16,
+   18
+  ],
+  "b2-bomfix": [
+   10,
+   10,
+   18
+  ],
+  "c1-quote": [
+   23,
+   23,
+   23
+  ],
+  "c2-deck": [
+   16,
+   13,
+   18
+  ],
+  "d1-landing": [
+   21,
+   20,
+   21
+  ],
+  "d2-diagram": [
+   16,
+   15,
+   16
+  ],
+  "k1-plate": [
+   18,
+   19,
+   19
+  ],
+  "k2-dxfclean": [
+   19,
+   18,
+   20
+  ],
+  "k3-gcode": [
+   15,
+   18,
+   18
+  ],
+  "note": "hidden checks passed, arm A / arm B, before any audit of the answer keys; 06:10 WIB",
+  "o1-handoff": [
+   8,
+   null,
+   21
+  ],
+  "o2-logstatus": [
+   20,
+   20,
+   22
+  ],
+  "r1-binfmt": [
+   20,
+   null,
+   20
+  ],
+  "r2-reimpl": [
+   16,
+   null,
+   16
+  ],
+  "s1-corpus": [
+   18,
+   19,
+   23
+  ],
+  "s2-claims": [
+   22,
+   22,
+   24
+  ]
+ },
+ "recorded": {
+  "A": {
+   "b1-cutlist": [
+    18,
+    18
+   ],
+   "b2-bomfix": [
+    15,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    18,
+    18
+   ],
+   "d1-landing": [
+    21,
+    21
+   ],
+   "d2-diagram": [
+    16,
+    16
+   ],
+   "k1-plate": [
+    19,
+    19
+   ],
+   "k2-dxfclean": [
+    20,
+    20
+   ],
+   "k3-gcode": [
+    18,
+    18
+   ],
+   "o1-handoff": [
+    21,
+    21
+   ],
+   "o2-logstatus": [
+    22,
+    22
+   ],
+   "r1-binfmt": [
+    20,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    22,
+    23
+   ],
+   "s2-claims": [
+    24,
+    24
+   ]
+  },
+  "B": {
+   "b1-cutlist": [
+    18,
+    18
+   ],
+   "b2-bomfix": [
+    15,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    15,
+    18
+   ],
+   "d1-landing": [
+    21,
+    21
+   ],
+   "d2-diagram": [
+    15,
+    16
+   ],
+   "k1-plate": [
+    19,
+    19
+   ],
+   "k2-dxfclean": [
+    20,
+    20
+   ],
+   "k3-gcode": [
+    18,
+    18
+   ],
+   "o1-handoff": [
+    21,
+    21
+   ],
+   "o2-logstatus": [
+    22,
+    22
+   ],
+   "r1-binfmt": [
+    19,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    23,
+    23
+   ],
+   "s2-claims": [
+    24,
+    24
+   ]
+  }
+ },
+ "recorded_raw": {
+  "A": {
+   "b1-cutlist": [
+    17,
+    18
+   ],
+   "b2-bomfix": [
+    10,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    16,
+    18
+   ],
+   "d1-landing": [
+    21,
+    21
+   ],
+   "d2-diagram": [
+    16,
+    16
+   ],
+   "k1-plate": [
+    18,
+    19
+   ],
+   "k2-dxfclean": [
+    19,
+    20
+   ],
+   "k3-gcode": [
+    15,
+    18
+   ],
+   "o1-handoff": [
+    8,
+    21
+   ],
+   "o2-logstatus": [
+    20,
+    22
+   ],
+   "r1-binfmt": [
+    20,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    18,
+    23
+   ],
+   "s2-claims": [
+    22,
+    24
+   ]
+  },
+  "B": {
+   "b1-cutlist": [
+    16,
+    18
+   ],
+   "b2-bomfix": [
+    10,
+    18
+   ],
+   "c1-quote": [
+    23,
+    23
+   ],
+   "c2-deck": [
+    13,
+    18
+   ],
+   "d1-landing": [
+    20,
+    21
+   ],
+   "d2-diagram": [
+    15,
+    16
+   ],
+   "k1-plate": [
+    19,
+    19
+   ],
+   "k2-dxfclean": [
+    18,
+    20
+   ],
+   "k3-gcode": [
+    18,
+    18
+   ],
+   "o1-handoff": [
+    13,
+    21
+   ],
+   "o2-logstatus": [
+    20,
+    22
+   ],
+   "r1-binfmt": [
+    19,
+    20
+   ],
+   "r2-reimpl": [
+    16,
+    16
+   ],
+   "s1-corpus": [
+    19,
+    23
+   ],
+   "s2-claims": [
+    22,
+    24
+   ]
+  }
+ },
+ "rules_sha256": "289cb489f8ef0c7e54869d9ddab1e0c35b6053befde015713cc7268760a56cd1",
+ "run": "2026-12-06-first",
+ "solver": "ClickUp Brain sub-agent, research mode, 120 steps for 3 tasks, same sandbox, no coding-agent harness; model name not exposed to the orchestrator",
+ "solver_tool_calls": {
+  "A": {
+   "1": 30,
+   "2": 54,
+   "3": 22,
+   "4": 28,
+   "5": 23
+  },
+  "B": {
+   "1": 21,
+   "2": 47,
+   "3": 23,
+   "4": 16,
+   "5": 19
+  }
+ },
+ "tasks": [
+  "b1-cutlist",
+  "b2-bomfix",
+  "c1-quote",
+  "c2-deck",
+  "d1-landing",
+  "d2-diagram",
+  "k1-plate",
+  "k2-dxfclean",
+  "k3-gcode",
+  "o1-handoff",
+  "o2-logstatus",
+  "r1-binfmt",
+  "r2-reimpl",
+  "s1-corpus",
+  "s2-claims"
+ ]
+}

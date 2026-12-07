@@ -5,6 +5,8 @@
 #   bash install.sh --yes           tanpa tanya
 #   bash install.sh --profile max   semua add-on yang teruji
 #   bash install.sh --with gh,kaitai
+#   bash install.sh --harness codex,gemini   pasang CLI agent lain dan jadikan adapter bawaan proyek baru
+#                                            (pilihan: claude, codex, gemini, opencode, copilot, cursor)
 #   bash install.sh --dry-run       tampilkan rencana, tidak mengubah apa pun
 #   bash install.sh --fix-sandbox   pasang profil AppArmor resmi untuk bubblewrap (Ubuntu 24.04+)
 #   bash install.sh --uninstall     lepas dari mesin ini (proyekmu tidak disentuh)
@@ -14,12 +16,12 @@ SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SRC/lib/common.sh"
 MIN_CLAUDE="2.1.314"
 VERSION="$(cat "$SRC/VERSION" 2>/dev/null || echo 0.0.0)"
-PROFILE="std"; WITH=""; NO_APT=0; NO_CLAUDE=0; ACTION="install"
+PROFILE="std"; WITH=""; HARNESS=""; HARNESS_IDS=""; NO_APT=0; NO_CLAUDE=0; ACTION="install"
 export EES_YES="${EES_YES:-0}" EES_DRY_RUN="${EES_DRY_RUN:-0}"
 APT_CORE=(git curl ca-certificates python3 bubblewrap socat ripgrep jq unzip xz-utils)
 FAILED=()
 
-usage() { sed -n '2,11p' "$SRC/install.sh" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,13p' "$SRC/install.sh" | sed 's/^# \{0,1\}//'; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -29,6 +31,8 @@ while [ $# -gt 0 ]; do
     --profile=*) PROFILE="${1#*=}" ;;
     --with) WITH="${2:-}"; shift ;;
     --with=*) WITH="${1#*=}" ;;
+    --harness) HARNESS="${2:-}"; shift ;;
+    --harness=*) HARNESS="${1#*=}" ;;
     --no-apt) NO_APT=1 ;;
     --no-claude) NO_CLAUDE=1 ;;
     --fix-sandbox) ACTION="fix-sandbox" ;;
@@ -45,6 +49,16 @@ case "$PROFILE" in
   *) echo "profil tidak dikenal: $PROFILE (pilih min, std atau max)"; exit 2 ;;
 esac
 for a in ${WITH//,/ }; do case " $ADDONS " in *" $a "*) ;; *) ADDONS="$ADDONS $a" ;; esac; done
+for h in ${HARNESS//,/ }; do
+  case "$h" in
+    claude) ;;
+    codex|gemini|opencode|copilot) case " $ADDONS " in *" $h "*) ;; *) ADDONS="$ADDONS $h" ;; esac; HARNESS_IDS="$HARNESS_IDS,$h" ;;
+    cursor) HARNESS_IDS="$HARNESS_IDS,$h" ;;
+    *) echo "harness tidak dikenal: $h (pilih claude, codex, gemini, opencode, copilot, cursor)"; exit 2 ;;
+  esac
+done
+HARNESS_IDS="${HARNESS_IDS#,}"
+if [ -n "$HARNESS" ]; then case ",$HARNESS," in *,claude,*) ;; *) NO_CLAUDE=1 ;; esac; fi
 for a in $ADDONS; do [ -f "$SRC/addons/$a.sh" ] || { echo "add-on tidak dikenal: $a"; exit 2; }; done
 
 sandbox_ok() { bwrap --ro-bind / / --dev /dev --proc /proc --unshare-net true >/dev/null 2>&1; }
@@ -84,6 +98,7 @@ plan() {
   log "Efka Engineering System Fable 5.2 MAX $VERSION"
   log "Sumber kit : $SRC"
   log "Profil     : $PROFILE   add-on: ${ADDONS:-tidak ada}"
+  [ -z "$HARNESS" ] || log "Harness    : $HARNESS   (adapter bawaan proyek baru: ${HARNESS_IDS:-tidak ada}; Cursor dipasang sendiri)"
   log "Yang akan dilakukan:"
   [ "$NO_APT" = 1 ] || log "  1. paket apt yang belum ada (pakai sudo): ${APT_CORE[*]}"
   [ "$NO_CLAUDE" = 1 ] || log "  2. Claude Code dari installer resmi claude.ai (channel stable), kalau belum ada atau terlalu lama"
@@ -208,6 +223,7 @@ main() {
   step_link
   step_path
   ees_record version "$VERSION"; ees_record src "$SRC"; ees_record profile "$PROFILE"
+  [ -z "$HARNESS" ] || ees_record harness "$HARNESS_IDS"
   if dry; then log ""; log "Selesai (dry-run)."; exit 0; fi
   step "Pemeriksaan akhir (ees doctor)"
   local rc=0
@@ -218,6 +234,8 @@ main() {
     log "Selesai. Buka terminal baru, lalu:"
     log "  ees new proyek-pertama && cd proyek-pertama && claude"
     log "  di dalam Claude Code ketik: /ees-start"
+    log "  Agent lain (codex, gemini, opencode, copilot, Cursor): ees harness add <nama> di dalam proyek, lalu minta \"pakai skill ees-start\""
+    log "  Enam tim dan alatnya: ees team"
     exit 0
   fi
   log "Terpasang, tapi masih ada yang harus dibereskan (lihat baris FAIL di atas). Log: $EES_LOG"

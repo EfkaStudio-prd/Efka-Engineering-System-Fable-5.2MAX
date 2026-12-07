@@ -1,0 +1,10 @@
+{
+  "clean_sample_count": 780,
+  "clean_to_source_max": 0.006423575169103879,
+  "clean_to_source_mean": 0.0025379860064817703,
+  "source_entities": 338,
+  "source_sample_count": 3560,
+  "source_segment_count": 712,
+  "source_to_clean_max": 0.01999999999998181,
+  "source_to_clean_mean": 0.002338286120582811
+}

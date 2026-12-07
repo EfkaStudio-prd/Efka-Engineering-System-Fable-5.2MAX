@@ -13,3 +13,9 @@ Last updated: <YYYY-MM-DD> by <who>
 ## Locked versions
 | Tool | Pin | Since | Why |
 |---|---|---|---|
+
+## Do not touch
+- <file or behaviour that must stay as it is, and why>
+
+## Traps
+- <something that already wasted time, so nobody repeats it>

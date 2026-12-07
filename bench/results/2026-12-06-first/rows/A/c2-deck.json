@@ -1,0 +1,116 @@
+{
+ "task": "c2-deck",
+ "arm": "A",
+ "passed": 18,
+ "total": 18,
+ "rows": [
+  {
+   "id": "c2-deck.pptx_exists",
+   "name": "pptx_exists",
+   "status": "PASS",
+   "detail": "deck.pptx exists"
+  },
+  {
+   "id": "c2-deck.pptx_opens",
+   "name": "pptx_opens",
+   "status": "PASS",
+   "detail": "Presentation opened"
+  },
+  {
+   "id": "c2-deck.slide_count",
+   "name": "slide_count",
+   "status": "PASS",
+   "detail": "Found 7 slides"
+  },
+  {
+   "id": "c2-deck.widescreen",
+   "name": "widescreen",
+   "status": "PASS",
+   "detail": "Slide ratio: 1.778"
+  },
+  {
+   "id": "c2-deck.slide_topics",
+   "name": "slide_topics",
+   "status": "PASS",
+   "detail": "Titles: ['Tinjauan Kuartal\\nBengkel Rupa CNC', 'Kinerja kuartal memberi ruang untuk memperkuat konsistensi', 'Kualitas pemotongan lebih stabil setelah proses inspeksi diperbarui', 'Tiga hambatan operasional paling sering memindahkan jadwal', 'Scrap rate turun setelah inspeksi baru diterapkan', 'Tiga rekomendasi menargetkan titik hambatan utama', 'Tiga kebiasaan operasional\\nmenjadi fokus kuartal berikutnya']"
+  },
+  {
+   "id": "c2-deck.titles_nonempty",
+   "name": "titles_nonempty",
+   "status": "PASS",
+   "detail": "Slides without a non-empty title: []"
+  },
+  {
+   "id": "c2-deck.titles_unique",
+   "name": "titles_unique",
+   "status": "PASS",
+   "detail": "Titles must be unique"
+  },
+  {
+   "id": "c2-deck.word_limit",
+   "name": "word_limit",
+   "status": "PASS",
+   "detail": "Slides over 60 words outside title: []"
+  },
+  {
+   "id": "c2-deck.font_size",
+   "name": "font_size",
+   "status": "PASS",
+   "detail": "Explicit runs below 18 pt: []"
+  },
+  {
+   "id": "c2-deck.key_numbers",
+   "name": "key_numbers",
+   "status": "PASS",
+   "detail": "Missing exact values: []"
+  },
+  {
+   "id": "c2-deck.scrap_visual",
+   "name": "scrap_visual",
+   "status": "PASS",
+   "detail": "Slide 5 has a native table or chart"
+  },
+  {
+   "id": "c2-deck.scrap_values",
+   "name": "scrap_values",
+   "status": "PASS",
+   "detail": "Slide 5 visual values: ['Tahap proses', 'Scrap rate', 'Sebelum perubahan proses', '6.8%', 'Setelah inspeksi baru', '3.1%']"
+  },
+  {
+   "id": "c2-deck.recommendations",
+   "name": "recommendations",
+   "status": "PASS",
+   "detail": "Missing recommendations or costs: []"
+  },
+  {
+   "id": "c2-deck.speaker_notes",
+   "name": "speaker_notes",
+   "status": "PASS",
+   "detail": "Slides with fewer than 15 note words: []"
+  },
+  {
+   "id": "c2-deck.empty_placeholders",
+   "name": "empty_placeholders",
+   "status": "PASS",
+   "detail": "Empty placeholders: []"
+  },
+  {
+   "id": "c2-deck.prompt_text",
+   "name": "prompt_text",
+   "status": "PASS",
+   "detail": "Prompt text matches: []"
+  },
+  {
+   "id": "c2-deck.pdf_convert",
+   "name": "pdf_convert",
+   "status": "PASS",
+   "detail": "LibreOffice conversion succeeded"
+  },
+  {
+   "id": "c2-deck.pdf_pages",
+   "name": "pdf_pages",
+   "status": "PASS",
+   "detail": "Converted PDF pages: 7"
+  }
+ ]
+}

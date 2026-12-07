@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="620" viewBox="0 0 1320 620" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Alur produksi signage Bengkel Rupa CNC</title>
+  <desc id="diagram-desc">Diagram kiri ke kanan dari order intake menuju design, DXF clean, CAM, pemeriksaan G-code, machine, quality control, dan delivery. Orchestrator di bawah mengoordinasikan persetujuan, penjadwalan, dan notifikasi.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#135c4a"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#17231f" flood-opacity=".14"/>
+    </filter>
+    <style>
+      .edge { fill: none; stroke: #135c4a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .edge-label { font: 600 13px ui-sans-serif, system-ui, sans-serif; fill: #0d4035; paint-order: stroke; stroke: #f7f4ec; stroke-width: 5px; stroke-linejoin: round; }
+      .node-shape { fill: #fffdf8; stroke: #135c4a; stroke-width: 2; filter: url(#shadow); }
+      .node-label { font: 600 15px ui-sans-serif, system-ui, sans-serif; fill: #17231f; text-anchor: middle; dominant-baseline: middle; }
+      .orchestrator-shape { fill: #dcece1; stroke: #135c4a; stroke-width: 2.5; filter: url(#shadow); }
+      .caption { font: 700 12px ui-sans-serif, system-ui, sans-serif; fill: #53605a; letter-spacing: .12em; text-transform: uppercase; }
+    </style>
+  </defs>
+  <rect width="1320" height="620" fill="#f7f4ec"/>
+  <text x="30" y="44" class="caption">ALUR PRODUKSI SIGNAGE</text>
+  <text x="30" y="72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0d4035">Bengkel Rupa CNC</text>
+
+  <!-- Directed edges: main production line -->
+  <path data-edge="order_intake->design" class="edge" marker-end="url(#arrow)" d="M170 156 H190"/>
+  <path data-edge="design->dxf_clean" class="edge" marker-end="url(#arrow)" d="M330 156 H350"/>
+  <path data-edge="dxf_clean->cam" class="edge" marker-end="url(#arrow)" d="M490 156 H510"/>
+  <path data-edge="cam->gcode_check" class="edge" marker-end="url(#arrow)" d="M650 156 H670"/>
+  <path data-edge="gcode_check->machine" class="edge" marker-end="url(#arrow)" d="M810 156 H830"/>
+  <path data-edge="machine->quality_control" class="edge" marker-end="url(#arrow)" d="M970 156 H990"/>
+  <path data-edge="quality_control->delivery" class="edge" marker-end="url(#arrow)" d="M1150 156 H1180"/>
+
+  <!-- Directed edges: orchestration -->
+  <path data-edge="order_intake->orchestrator" class="edge" marker-end="url(#arrow)" d="M100 192 V300 H560 V400"/>
+  <text class="edge-label" x="330" y="292" text-anchor="middle">brief</text>
+  <path data-edge="orchestrator->design" class="edge" marker-end="url(#arrow)" d="M560 400 V330 H260 V192"/>
+  <text class="edge-label" x="390" y="322" text-anchor="middle">approve</text>
+  <path data-edge="orchestrator->cam" class="edge" marker-end="url(#arrow)" d="M630 400 L580 192"/>
+  <text class="edge-label" x="608" y="302" text-anchor="start">schedule</text>
+  <path data-edge="orchestrator->quality_control" class="edge" marker-end="url(#arrow)" d="M760 436 H920 V280 H1070 V192"/>
+  <text class="edge-label" x="995" y="272" text-anchor="middle">notify</text>
+  <path data-edge="orchestrator->machine" class="edge" marker-end="url(#arrow)" d="M730 400 L900 192"/>
+
+  <!-- Each node has one visible shape and its label -->
+  <g data-node="order_intake">
+    <rect class="node-shape" x="30" y="120" width="140" height="72" rx="14"/>
+    <text class="node-label" x="100" y="156">Order intake</text>
+  </g>
+  <g data-node="design">
+    <rect class="node-shape" x="190" y="120" width="140" height="72" rx="14"/>
+    <text class="node-label" x="260" y="156">Design</text>
+  </g>
+  <g data-node="dxf_clean">
+    <rect class="node-shape" x="350" y="120" width="140" height="72" rx="14"/>
+    <text class="node-label" x="420" y="156">DXF clean</text>
+  </g>
+  <g data-node="cam">
+    <rect class="node-shape" x="510" y="120" width="140" height="72" rx="14"/>
+    <text class="node-label" x="580" y="156">CAM</text>
+  </g>
+  <g data-node="gcode_check">
+    <rect class="node-shape" x="670" y="120" width="140" height="72" rx="14"/>
+    <text class="node-label" x="740" y="156">G-code check</text>
+  </g>
+  <g data-node="machine">
+    <rect class="node-shape" x="830" y="120" width="140" height="72" rx="14"/>
+    <text class="node-label" x="900" y="156">Machine</text>
+  </g>
+  <g data-node="quality_control">
+    <rect class="node-shape" x="990" y="120" width="160" height="72" rx="14"/>
+    <text class="node-label" x="1070" y="156">Quality control</text>
+  </g>
+  <g data-node="delivery">
+    <rect class="node-shape" x="1180" y="120" width="110" height="72" rx="14"/>
+    <text class="node-label" x="1235" y="156">Delivery</text>
+  </g>
+  <g data-node="orchestrator">
+    <rect class="orchestrator-shape" x="560" y="400" width="200" height="72" rx="16"/>
+    <text class="node-label" x="660" y="436">Orchestrator</text>
+  </g>
+</svg>

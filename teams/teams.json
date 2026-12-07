@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "note": "The six teams of the kit. Each team is a set of skills, deterministic tools and gates. External kits per team are listed in teams/CATALOG.md and are never installed by default.",
+  "teams": [
+    {
+      "id": "build",
+      "title": "BUILD team",
+      "scope": "Software from idea to a tested release, changes in existing code, and lawful reverse engineering of binaries, file formats and apps.",
+      "start": "ees-start",
+      "skills": ["ees-start", "ees-intake", "ees-spec", "ees-plan", "ees-build", "verify", "ees-review", "ees-ship", "ees-diagnose", "ees-map",
+                 "ees-re-intake", "ees-re-triage", "ees-re-spec", "ees-re-rebuild", "ees-craft-study", "ees-craft-parity", "ees-tool-intake"],
+      "agents": ["ees-verifier", "ees-reviewer", "ees-security", "ees-re-analyst"],
+      "tools": ["ees check secrets", "ees binview", "ees pack", "ees selftest", "ees doctor"],
+      "gates": ["every acceptance criterion maps to a passing check", "tests run green in this session, with saved evidence",
+                "a non-trivial diff is reviewed in a fresh context", "`ees check secrets .` has no FAIL before a commit or release",
+                "reverse engineering: scope and rights first, originals never modified, every claim tied to evidence"]
+    },
+    {
+      "id": "design",
+      "title": "DESIGN team",
+      "scope": "Web pages, app screens, dashboards and diagrams that look deliberate, read well and pass accessibility checks.",
+      "start": "ees-design",
+      "skills": ["ees-design"],
+      "agents": [],
+      "tools": ["ees check web", "ees check diagram"],
+      "gates": ["`ees check web <file>` has no FAIL", "`ees check diagram <file> --nodes ... --edges ...` has no FAIL",
+                "the visual check is reported as done or NOT_RUN", "no invented content: gaps are marked"]
+    },
+    {
+      "id": "research",
+      "title": "RESEARCH team",
+      "scope": "Answers from the web, documents or a codebase with every claim tied to a dated source, conflicts shown and gaps stated.",
+      "start": "ees-research",
+      "skills": ["ees-research", "ees-map"],
+      "agents": [],
+      "tools": ["ees check cite", "ees pack"],
+      "gates": ["every claim has a ledger row with source, date and quote", "conflicts are shown with both values",
+                "missing answers are written as not found", "`ees check cite <report>` has no FAIL"]
+    },
+    {
+      "id": "content",
+      "title": "CONTENT team",
+      "scope": "Files people can send: Word documents, Excel workbooks, PowerPoint decks, PDFs, and copy that does not read as machine written.",
+      "start": "ees-content",
+      "skills": ["ees-content"],
+      "agents": [],
+      "tools": ["ees check doc", "ees check prose"],
+      "gates": ["every number traces to the facts table", "derived numbers are formulas; `ees check doc <file.xlsx> --recalc` has no FAIL",
+                "`ees check doc` has no FAIL for docx and pptx", "`ees check prose` findings are rewritten, not reworded"]
+    },
+    {
+      "id": "office",
+      "title": "OFFICE team",
+      "scope": "Continuity and economy: project memory that survives a new session, answer-first status, handoffs, digests of large files.",
+      "start": "ees-office",
+      "skills": ["ees-office", "ees-memory", "ees-diagnose"],
+      "agents": [],
+      "tools": ["ees pack"],
+      "gates": ["docs/STATE.md is current at the end of a session", "a handoff exists when work is unfinished",
+                "a status fits in about 100 words and starts with the verdict"]
+    },
+    {
+      "id": "cad",
+      "title": "CAD team",
+      "scope": "Cut-ready DXF, G-code review, STL checks and parts from dimensions for CNC routers, lasers and 3D printers.",
+      "start": "ees-cad",
+      "skills": ["ees-cad"],
+      "agents": [],
+      "tools": ["ees check dxf", "ees check gcode", "ees check stl", "ees cad writer", "ees cad init"],
+      "gates": ["`ees check dxf <file> --clean --bed ...` has no FAIL", "`ees check gcode <file> --bed ... --safe-z ... --max-depth ...` has no FAIL",
+                "the report holds values measured back from the saved file", "nothing is sent to a machine by the agent"]
+    }
+  ]
+}

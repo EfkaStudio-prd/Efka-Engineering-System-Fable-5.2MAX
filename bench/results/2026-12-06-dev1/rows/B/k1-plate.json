@@ -1,0 +1,122 @@
+{
+ "task": "k1-plate",
+ "arm": "B",
+ "passed": 2,
+ "total": 19,
+ "rows": [
+  {
+   "id": "k1-plate.files",
+   "name": "files",
+   "status": "PASS",
+   "detail": "required files"
+  },
+  {
+   "id": "k1-plate.parse",
+   "name": "parse",
+   "status": "FAIL",
+   "detail": "odd number of DXF lines"
+  },
+  {
+   "id": "k1-plate.units",
+   "name": "units",
+   "status": "FAIL",
+   "detail": "None"
+  },
+  {
+   "id": "k1-plate.layers",
+   "name": "layers",
+   "status": "FAIL",
+   "detail": "[]"
+  },
+  {
+   "id": "k1-plate.layer_counts",
+   "name": "layer_counts",
+   "status": "FAIL",
+   "detail": "{'OUTLINE': {}, 'HOLES': {}, 'POCKET': {}}"
+  },
+  {
+   "id": "k1-plate.z_zero",
+   "name": "z_zero",
+   "status": "FAIL",
+   "detail": "all z"
+  },
+  {
+   "id": "k1-plate.no_bad_entities",
+   "name": "no_bad_entities",
+   "status": "FAIL",
+   "detail": "types"
+  },
+  {
+   "id": "k1-plate.no_degenerate",
+   "name": "no_degenerate",
+   "status": "FAIL",
+   "detail": "0"
+  },
+  {
+   "id": "k1-plate.closed_outline",
+   "name": "closed_outline",
+   "status": "FAIL",
+   "detail": "degree-two endpoints"
+  },
+  {
+   "id": "k1-plate.closed_pocket",
+   "name": "closed_pocket",
+   "status": "FAIL",
+   "detail": "degree-two endpoints"
+  },
+  {
+   "id": "k1-plate.bbox",
+   "name": "bbox",
+   "status": "FAIL",
+   "detail": "None"
+  },
+  {
+   "id": "k1-plate.circle_geometry",
+   "name": "circle_geometry",
+   "status": "FAIL",
+   "detail": "[]"
+  },
+  {
+   "id": "k1-plate.arc_radii",
+   "name": "arc_radii",
+   "status": "FAIL",
+   "detail": "[]"
+  },
+  {
+   "id": "k1-plate.outline_perimeter",
+   "name": "outline_perimeter",
+   "status": "FAIL",
+   "detail": "0"
+  },
+  {
+   "id": "k1-plate.slot_geometry",
+   "name": "slot_geometry",
+   "status": "FAIL",
+   "detail": "four R5 arcs"
+  },
+  {
+   "id": "k1-plate.slot_perimeters",
+   "name": "slot_perimeters",
+   "status": "FAIL",
+   "detail": "0"
+  },
+  {
+   "id": "k1-plate.pocket_geometry",
+   "name": "pocket_geometry",
+   "status": "FAIL",
+   "detail": "0"
+  },
+  {
+   "id": "k1-plate.pocket_bbox",
+   "name": "pocket_bbox",
+   "status": "FAIL",
+   "detail": "None"
+  },
+  {
+   "id": "k1-plate.report_agrees",
+   "name": "report_agrees",
+   "status": "PASS",
+   "detail": "[779.4, 427.88, 174.85]"
+  }
+ ]
+}

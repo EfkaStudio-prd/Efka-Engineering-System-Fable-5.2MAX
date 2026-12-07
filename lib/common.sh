@@ -80,6 +80,29 @@ ensure_node() { # user-space Node LTS, checksum verified, no sudo. Puts node, np
   log "  Node $(node --version) terpasang (checksum cocok)"
 }
 
+npm_cli() { # $1 pinned npm package (name@x.y.z), $2 command it provides. User space, no sudo; linked into $EES_BIN.
+  local pkg="$1" bin="$2" prefix="$EES_RUNTIME/npm"
+  ensure_node || return 1
+  if dry; then log "  [dry-run] npm install -g --prefix $prefix $pkg"; return 0; fi
+  mkdir -p "$prefix" "$EES_BIN"
+  log "  memasang $pkg ke $prefix (ruang user, tanpa sudo)"
+  npm install -g --prefix "$prefix" --no-fund --no-audit "$pkg" >> "$EES_LOG" 2>&1 || { warn "npm install $pkg gagal (lihat $EES_LOG)"; return 1; }
+  [ -e "$prefix/bin/$bin" ] || { warn "perintah $bin tidak ada setelah npm install $pkg"; return 1; }
+  ln -sfn "$prefix/bin/$bin" "$EES_BIN/$bin"
+  hash -r 2>/dev/null || true
+}
+
+harness_cli() { # $1 add-on name, $2 pinned npm package, $3 command. Installs the CLI and records the version it reports.
+  local name="$1" pkg="$2" bin="$3" v
+  npm_cli "$pkg" "$bin" || return 1
+  dry && return 0
+  v="$("$bin" --version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
+  [ -n "$v" ] || { warn "$bin terpasang tapi --version tidak memberi nomor versi"; return 1; }
+  [ "$v" = "${pkg##*@}" ] || warn "$bin melaporkan versi $v, pin di addons/pins.env adalah ${pkg##*@}"
+  log "  $bin $v siap. Di dalam proyek: ees harness add $name"
+  ees_record addon "$name=$v"
+}
+
 gh_release_asset() { # $1 owner/repo, $2 tag, $3 asset, $4 destination, $5 expected sha256 (optional)
   fetch "https://github.com/$1/releases/download/$2/$3" "$4" || { warn "gagal mengunduh $3"; return 1; }
   local got; got="$(sha256_of "$4")"

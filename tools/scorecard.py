@@ -15,12 +15,15 @@ import sys
 import time
 
 LAYERS = [
-    ("L0", "Lint statis: JSON, shell, Python, frontmatter skill, rujukan silang, pin versi", 10, 20),
-    ("L1", "Guard hook: fixture perintah dan file, fail closed, memori sesi", 15, 10),
-    ("L2", "CLI ees dan installer, offline dengan tool tiruan", 15, 45),
-    ("L3", "Instalasi nyata di mesin bersih (runner Ubuntu dan container)", 20, 20),
-    ("L4", "Add-on dan MCP: REA, browser, .NET, Kaitai, Android, Ghidra, gh", 10, 8),
-    ("L5", "Claude Code CLI asli + model tiruan: hook, izin, sandbox, skill, subagent, memori", 30, 90),
+    ("L0", "Lint statis: JSON, shell, Python, frontmatter skill, rujukan silang, pin versi, tim, aturan benchmark", 5, 40),
+    ("L1", "Guard hook: fixture perintah dan file, payload lima harness, fail closed, memori sesi", 10, 40),
+    ("L2", "CLI ees dan installer, offline dengan tool tiruan", 10, 45),
+    ("L3", "Instalasi nyata di mesin bersih (runner Ubuntu dan container)", 15, 20),
+    ("L4", "Add-on dan MCP: REA, browser, .NET, Kaitai, Android, Ghidra, gh", 5, 8),
+    ("L5", "Claude Code CLI asli + model tiruan: hook, izin, sandbox, skill, subagent, memori", 20, 90),
+    ("L6", "Alat tim (ees check, pack, binview, cad): tes unit tiap pemeriksa di dua versi Ubuntu", 10, 300),
+    ("L7", "Adapter harness (Codex, Gemini, Cursor, Copilot, OpenCode): file yang dibuat, perintah hook, fail closed, bolak-balik add/remove", 10, 30),
+    ("L8", "Benchmark tim dengan model asli: 15 tugas, lengan kit dan tanpa kit, checker tersembunyi dihitung ulang di CI", 15, 30),
 ]
 ADOPTION = [
     ("A1", "install.sh dijalankan di WSL2 laptop kamu, lalu `ees doctor` SIAP"),
@@ -29,6 +32,10 @@ ADOPTION = [
     ("A4", "Pilot reverse engineering: satu kasus lewat R0 sampai R5"),
     ("A5", "Pilot craft: satu kasus lewat C0 sampai C5"),
     ("A6", "Review model kedua dijalankan sekali dan direkonsiliasi"),
+    ("A7", "Satu sesi nyata per harness lain (Codex, Gemini CLI, Cursor, Copilot CLI, OpenCode): skill terbaca dan guard memblokir `sudo true`"),
+    ("A8", "Benchmark tim diulang dengan model gratis atau open source (butuh endpoint dan kunci dari kamu)"),
+    ("A9", "Satu DXF dan satu G-code yang lolos `ees check` dibuka di Aspire dan dijalankan kering di TPM 1325 oleh kamu"),
+    ("A10", "Jalur Brain ke agent di laptop (antrean GitHub privat + worker WSL) dijalankan sekali ujung ke ujung"),
 ]
 
 
@@ -83,9 +90,11 @@ def main():
     md = ["# Scorecard EES Fable MAX %s" % version, "",
           "Commit `%s`, dihitung %s UTC dari bukti CI di folder ini." % (arg.get("--sha", "?")[:12], time.strftime("%Y-%m-%d %H:%M", time.gmtime())), "",
           "## Skor kit: %.1f dari 100, %s" % (score, "SIAP" if ready else "BELUM SIAP"), "",
-          "Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis. Ini mengukur kit (installer, guardrail, "
-          "skill, add-on), bukan mutu kode yang nanti ditulis model, dan bukan bukti di laptop kamu. Syarat SIAP: skor minimal 98, "
-          "nol FAIL kritis, semua lapis melapor.", "",
+          "Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis. L0 sampai L7 mengukur kit (installer, "
+          "guardrail, skill, alat tim, adapter harness). L8 adalah satu benchmark kecil dengan satu model asli (15 tugas, sekali jalan "
+          "per lengan): petunjuk, bukan bukti statistik. Skor ini bukan bukti di laptop kamu, bukan bukti untuk model lain, dan bukan "
+          "bukti sesi nyata di harness selain Claude Code (lihat gate adopsi). Syarat SIAP: skor minimal 98, nol FAIL kritis, semua "
+          "lapis melapor.", "",
           "| Lapis | Yang diuji | Bobot | PASS | FAIL | INFO | Nilai |", "|---|---|---|---|---|---|---|"]
     for lid, title, weight, p, f, i, rate in table:
         md.append("| %s | %s | %d | %d | %d | %d | %.1f |" % (lid, title, weight, p, f, i, weight * rate))

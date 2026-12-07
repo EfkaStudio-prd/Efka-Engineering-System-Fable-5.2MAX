@@ -1,0 +1,1 @@
+{"meta": {"job_name": "Two", "machine": "Legacy CNC"}, "path": [{"i": 0.0, "j": 0.0, "op": "rapid", "x": -1.0, "y": -2.0, "z": -3.0}], "tools": [{"diameter_mm": 4.321, "flutes": 7, "id": 2, "name": "T2"}], "version": 2}

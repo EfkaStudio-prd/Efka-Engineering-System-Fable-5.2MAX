@@ -1,0 +1,122 @@
+{
+ "task": "k1-plate",
+ "arm": "B",
+ "passed": 19,
+ "total": 19,
+ "rows": [
+  {
+   "id": "k1-plate.files",
+   "name": "files",
+   "status": "PASS",
+   "detail": "required files"
+  },
+  {
+   "id": "k1-plate.parse",
+   "name": "parse",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "k1-plate.units",
+   "name": "units",
+   "status": "PASS",
+   "detail": "4"
+  },
+  {
+   "id": "k1-plate.layers",
+   "name": "layers",
+   "status": "PASS",
+   "detail": "['HOLES', 'OUTLINE', 'POCKET']"
+  },
+  {
+   "id": "k1-plate.layer_counts",
+   "name": "layer_counts",
+   "status": "PASS",
+   "detail": "{'OUTLINE': {'ARC': 4, 'LINE': 4}, 'HOLES': {'CIRCLE': 5, 'LINE': 4, 'ARC': 4}, 'POCKET': {'LINE': 4, 'ARC': 4}}"
+  },
+  {
+   "id": "k1-plate.z_zero",
+   "name": "z_zero",
+   "status": "PASS",
+   "detail": "all z"
+  },
+  {
+   "id": "k1-plate.no_bad_entities",
+   "name": "no_bad_entities",
+   "status": "PASS",
+   "detail": "types"
+  },
+  {
+   "id": "k1-plate.no_degenerate",
+   "name": "no_degenerate",
+   "status": "PASS",
+   "detail": "4.71238898038469"
+  },
+  {
+   "id": "k1-plate.closed_outline",
+   "name": "closed_outline",
+   "status": "PASS",
+   "detail": "degree-two endpoints"
+  },
+  {
+   "id": "k1-plate.closed_pocket",
+   "name": "closed_pocket",
+   "status": "PASS",
+   "detail": "degree-two endpoints"
+  },
+  {
+   "id": "k1-plate.bbox",
+   "name": "bbox",
+   "status": "PASS",
+   "detail": "(0.0, 0.0, 240.0, 160.0)"
+  },
+  {
+   "id": "k1-plate.circle_geometry",
+   "name": "circle_geometry",
+   "status": "PASS",
+   "detail": "[(20.0, 20.0, 4.5), (20.0, 140.0, 4.5), (120.0, 80.0, 21.0), (220.0, 20.0, 4.5), (220.0, 140.0, 4.5)]"
+  },
+  {
+   "id": "k1-plate.arc_radii",
+   "name": "arc_radii",
+   "status": "PASS",
+   "detail": "[3.0, 3.0, 3.0, 3.0, 5.0, 5.0, 5.0, 5.0, 12.0, 12.0, 12.0, 12.0]"
+  },
+  {
+   "id": "k1-plate.outline_perimeter",
+   "name": "outline_perimeter",
+   "status": "PASS",
+   "detail": "779.398223686155"
+  },
+  {
+   "id": "k1-plate.slot_geometry",
+   "name": "slot_geometry",
+   "status": "PASS",
+   "detail": "four R5 arcs"
+  },
+  {
+   "id": "k1-plate.slot_perimeters",
+   "name": "slot_perimeters",
+   "status": "PASS",
+   "detail": "182.83185307179588"
+  },
+  {
+   "id": "k1-plate.pocket_geometry",
+   "name": "pocket_geometry",
+   "status": "PASS",
+   "detail": "174.84955592153875"
+  },
+  {
+   "id": "k1-plate.pocket_bbox",
+   "name": "pocket_bbox",
+   "status": "PASS",
+   "detail": "(90.0, 110.0, 150.0, 140.0)"
+  },
+  {
+   "id": "k1-plate.report_agrees",
+   "name": "report_agrees",
+   "status": "PASS",
+   "detail": "[0.0, 240.0, 0.0, 160.0, 779.4, 427.88, 174.85]"
+  }
+ ]
+}

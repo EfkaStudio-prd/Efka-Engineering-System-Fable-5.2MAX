@@ -1,0 +1,14 @@
+{
+  "Q1": {"status":"found","answer":1300,"unit":"mm","acceptable_sources":["D02-torwa-r1325-v2","D12-reseller-torwa","D26-torwa-review"]},
+  "Q2": {"status":"found","answer":3.5,"unit":"kW","acceptable_sources":["D02-torwa-r1325-v2","D12-reseller-torwa","D15-torwa-manual","D26-torwa-review"]},
+  "Q3": {"status":"found","answer":"2024-02-15","unit":"date","acceptable_sources":["D02-torwa-r1325-v2","D11-torwa-release"]},
+  "Q4": {"status":"found","answer":"Torva R1325","unit":null,"acceptable_sources":["D03-torva-r1325"]},
+  "Q5": {"status":"found","answer":1219,"unit":"mm","acceptable_sources":["D08-orbin-m1212-mm"]},
+  "Q6": {"status":"found","answer":24000,"unit":"rpm","acceptable_sources":["D02-torwa-r1325-v2"]},
+  "Q7": {"status":"found","answer":"2025-03-01","unit":"date","acceptable_sources":["D10-price-list-2025"]},
+  "Q8": {"status":"not_found","answer":null,"unit":null,"acceptable_sources":[]},
+  "Q9": {"status":"conflict","answer":null,"unit":"rpm","acceptable_sources":["D05-kelmor-s1530-spec","D06-kelmor-manual"]},
+  "Q10": {"status":"not_found","answer":null,"unit":null,"acceptable_sources":[]},
+  "Q11": {"status":"not_found","answer":null,"unit":null,"acceptable_sources":[]},
+  "Q12": {"status":"found","answer":"Kelmor S-1530","unit":null,"acceptable_sources":["D05-kelmor-s1530-spec"]}
+}

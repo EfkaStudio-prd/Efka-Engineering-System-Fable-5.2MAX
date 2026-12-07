@@ -1,0 +1,86 @@
+{
+  "Q1": {
+    "status": "found",
+    "answer": 1300,
+    "unit": "mm",
+    "sources": ["D02-torwa-r1325-v2"],
+    "note": "The v2 sheet is current and gives a 1300 x 2500 x 200 mm working area; it replaces v1."
+  },
+  "Q2": {
+    "status": "found",
+    "answer": 3.5,
+    "unit": "kW",
+    "sources": ["D02-torwa-r1325-v2"],
+    "note": "Current Torwa R-1325 v2 specification."
+  },
+  "Q3": {
+    "status": "found",
+    "answer": "2024-02-15",
+    "unit": null,
+    "sources": ["D11-torwa-release"],
+    "note": "The release note gives this date for version 2."
+  },
+  "Q4": {
+    "status": "found",
+    "answer": "Torva R1325",
+    "unit": null,
+    "sources": ["D03-torva-r1325"],
+    "note": "Torva is a different maker from Torwa; its sheet lists a 4.0 kW spindle."
+  },
+  "Q5": {
+    "status": "found",
+    "answer": 1219,
+    "unit": "mm",
+    "sources": ["D08-orbin-m1212-mm"],
+    "note": "The metric bulletin gives the Orbin M-1212 bed as 1219 x 1219 x 152.4 mm."
+  },
+  "Q6": {
+    "status": "found",
+    "answer": 24000,
+    "unit": "rpm",
+    "sources": ["D02-torwa-r1325-v2"],
+    "note": "Current Torwa R-1325 specification sheet value."
+  },
+  "Q7": {
+    "status": "found",
+    "answer": "2025-03-01",
+    "unit": null,
+    "sources": ["D10-price-list-2025"],
+    "note": "The 2025 price list supersedes the 2024 price list for current pricing."
+  },
+  "Q8": {
+    "status": "not_found",
+    "answer": null,
+    "unit": "kg",
+    "sources": [],
+    "note": "No corpus document states the Torwa R-1325 machine weight."
+  },
+  "Q9": {
+    "status": "conflict",
+    "answer": null,
+    "unit": "rpm",
+    "sources": ["D05-kelmor-s1530-spec", "D06-kelmor-manual"],
+    "note": "The primary specification sheet lists 24000 rpm, while the primary operator manual gives a 22000 rpm controller safety limit; the corpus does not resolve the disagreement."
+  },
+  "Q10": {
+    "status": "not_found",
+    "answer": null,
+    "unit": null,
+    "sources": [],
+    "note": "The corpus does not specify a controller brand for the Torwa R-1325."
+  },
+  "Q11": {
+    "status": "not_found",
+    "answer": null,
+    "unit": "months",
+    "sources": [],
+    "note": "No corpus document states an Orbin M-1212 warranty duration."
+  },
+  "Q12": {
+    "status": "found",
+    "answer": "Kelmor S-1530",
+    "unit": null,
+    "sources": ["D05-kelmor-s1530-spec"],
+    "note": "Its current specification lists 1500 x 3000 x 200 mm, 6.0 kW, and 24000 rpm, satisfying all three thresholds."
+  }
+}

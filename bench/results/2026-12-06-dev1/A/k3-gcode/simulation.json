@@ -1,0 +1,15 @@
+{
+  "lines": 158,
+  "xy_cut_bbox": [
+    100.0,
+    100.0,
+    800.0,
+    500.0
+  ],
+  "deepest_z": -18.5,
+  "pocket_passes": 6,
+  "profile_passes": 8,
+  "hole_plunges": 8,
+  "rapid_below_safe_lines": [],
+  "cut_length_mm": 10050.909824574363
+}

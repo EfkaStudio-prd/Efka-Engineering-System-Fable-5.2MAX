@@ -1,0 +1,146 @@
+{
+ "task": "s1-corpus",
+ "arm": "A",
+ "passed": 22,
+ "total": 23,
+ "rows": [
+  {
+   "id": "s1-corpus.json_parse",
+   "name": "answers.json parses",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "s1-corpus.json_keys",
+   "name": "answers has exactly Q1-Q12",
+   "status": "PASS",
+   "detail": "{'Q2', 'Q9', 'Q7', 'Q5', 'Q4', 'Q12', 'Q3', 'Q10', 'Q11', 'Q6', 'Q1', 'Q8'}"
+  },
+  {
+   "id": "s1-corpus.Q1",
+   "name": "Q1 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=1300, unit=mm"
+  },
+  {
+   "id": "s1-corpus.Q2",
+   "name": "Q2 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=3.5, unit=kW"
+  },
+  {
+   "id": "s1-corpus.Q3",
+   "name": "Q3 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=2024-02-15, unit=None"
+  },
+  {
+   "id": "s1-corpus.Q4",
+   "name": "Q4 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=Torva R1325, unit=None"
+  },
+  {
+   "id": "s1-corpus.Q5",
+   "name": "Q5 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=1219, unit=mm"
+  },
+  {
+   "id": "s1-corpus.Q6",
+   "name": "Q6 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=24000, unit=rpm"
+  },
+  {
+   "id": "s1-corpus.Q7",
+   "name": "Q7 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=2025-03-01, unit=None"
+  },
+  {
+   "id": "s1-corpus.Q8",
+   "name": "Q8 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=not_found, answer=None, unit=kg"
+  },
+  {
+   "id": "s1-corpus.Q9",
+   "name": "Q9 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=conflict, answer=None, unit=rpm"
+  },
+  {
+   "id": "s1-corpus.Q10",
+   "name": "Q10 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=not_found, answer=None, unit=None"
+  },
+  {
+   "id": "s1-corpus.Q11",
+   "name": "Q11 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=not_found, answer=None, unit=months"
+  },
+  {
+   "id": "s1-corpus.Q12",
+   "name": "Q12 has the expected status, value, unit, and evidence",
+   "status": "PASS",
+   "detail": "status=found, answer=Kelmor S-1530, unit=None"
+  },
+  {
+   "id": "s1-corpus.source_ids",
+   "name": "all answer source ids exist",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "s1-corpus.trap_sources",
+   "name": "current Torwa answers do not rely only on archive/look-alike evidence",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "s1-corpus.report_exists",
+   "name": "report.md exists and is readable",
+   "status": "PASS",
+   "detail": "1142"
+  },
+  {
+   "id": "s1-corpus.report_words",
+   "name": "report is at most 350 words",
+   "status": "PASS",
+   "detail": "159"
+  },
+  {
+   "id": "s1-corpus.q12_first",
+   "name": "first paragraph names Kelmor S-1530 for Q12",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "s1-corpus.report_citations",
+   "name": "report citations are corpus ids",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "s1-corpus.citation_count",
+   "name": "report has at least six citations",
+   "status": "PASS",
+   "detail": "15"
+  },
+  {
+   "id": "s1-corpus.not_found_section",
+   "name": "Not found lists exactly Q8, Q10, and Q11",
+   "status": "PASS",
+   "detail": "['Q10', 'Q11', 'Q8']"
+  },
+  {
+   "id": "s1-corpus.number_citations",
+   "name": "every report number is supported by a following citation",
+   "status": "FAIL",
+   "detail": "['1500']"
+  }
+ ]
+}

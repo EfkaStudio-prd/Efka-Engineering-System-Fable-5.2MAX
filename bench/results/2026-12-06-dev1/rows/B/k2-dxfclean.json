@@ -1,0 +1,128 @@
+{
+ "task": "k2-dxfclean",
+ "arm": "B",
+ "passed": 20,
+ "total": 20,
+ "rows": [
+  {
+   "id": "k2-dxfclean.files",
+   "name": "files",
+   "status": "PASS",
+   "detail": "three files"
+  },
+  {
+   "id": "k2-dxfclean.parse",
+   "name": "parse",
+   "status": "PASS",
+   "detail": "clean DXF parse"
+  },
+  {
+   "id": "k2-dxfclean.units",
+   "name": "units",
+   "status": "PASS",
+   "detail": "4"
+  },
+  {
+   "id": "k2-dxfclean.layers",
+   "name": "layers",
+   "status": "PASS",
+   "detail": "['CUT', 'HOLES', 'OUTLINE']"
+  },
+  {
+   "id": "k2-dxfclean.counts",
+   "name": "counts",
+   "status": "PASS",
+   "detail": "{'LINE': 8, 'CIRCLE': 6, 'ARC': 4}"
+  },
+  {
+   "id": "k2-dxfclean.layer_counts",
+   "name": "layer_counts",
+   "status": "PASS",
+   "detail": "{'OUTLINE': 4, 'HOLES': 6, 'CUT': 8}"
+  },
+  {
+   "id": "k2-dxfclean.holes",
+   "name": "holes",
+   "status": "PASS",
+   "detail": "[(40.0, 40.0, 3.0), (40.0, 360.0, 3.0), (300.0, 40.0, 3.0), (300.0, 360.0, 3.0), (560.0, 40.0, 3.0), (560.0, 360.0, 3.0)]"
+  },
+  {
+   "id": "k2-dxfclean.entities_allowed",
+   "name": "entities_allowed",
+   "status": "PASS",
+   "detail": "only basic entities"
+  },
+  {
+   "id": "k2-dxfclean.panel_closed",
+   "name": "panel_closed",
+   "status": "PASS",
+   "detail": "endpoint graph"
+  },
+  {
+   "id": "k2-dxfclean.cut_closed",
+   "name": "cut_closed",
+   "status": "PASS",
+   "detail": "endpoint graph"
+  },
+  {
+   "id": "k2-dxfclean.corner_arcs",
+   "name": "corner_arcs",
+   "status": "PASS",
+   "detail": "[(20.0, 270.0, 360.0), (20.0, 0.0, 90.0), (20.0, 90.0, 180.0), (20.0, 180.0, 270.0)]"
+  },
+  {
+   "id": "k2-dxfclean.no_duplicates",
+   "name": "no_duplicates",
+   "status": "PASS",
+   "detail": "unique signatures"
+  },
+  {
+   "id": "k2-dxfclean.no_zero",
+   "name": "no_zero",
+   "status": "PASS",
+   "detail": "positive geometry"
+  },
+  {
+   "id": "k2-dxfclean.no_short",
+   "name": "no_short",
+   "status": "PASS",
+   "detail": "minimum straight length"
+  },
+  {
+   "id": "k2-dxfclean.defpoints_gone",
+   "name": "defpoints_gone",
+   "status": "PASS",
+   "detail": "layers"
+  },
+  {
+   "id": "k2-dxfclean.source_closeness",
+   "name": "source_closeness",
+   "status": "PASS",
+   "detail": "clean-to-source 0.0096, source-to-clean 0.0200"
+  },
+  {
+   "id": "k2-dxfclean.report_counts",
+   "name": "report_counts",
+   "status": "PASS",
+   "detail": "before/after text"
+  },
+  {
+   "id": "k2-dxfclean.report_duplicates",
+   "name": "report_duplicates",
+   "status": "PASS",
+   "detail": "duplicates field"
+  },
+  {
+   "id": "k2-dxfclean.report_zero",
+   "name": "report_zero",
+   "status": "PASS",
+   "detail": "zero field"
+  },
+  {
+   "id": "k2-dxfclean.report_shift",
+   "name": "report_shift",
+   "status": "PASS",
+   "detail": "0.03"
+  }
+ ]
+}

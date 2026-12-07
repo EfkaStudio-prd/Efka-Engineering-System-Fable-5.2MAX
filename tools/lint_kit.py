@@ -28,11 +28,16 @@ REQUIRED_KIT = [
     "craft/_template/BRIEF.md", "craft/_template/STUDY.md", "craft/_template/PARITY.md",
 ]
 REQUIRED_SKILLS = ["ees-start", "ees-intake", "ees-spec", "ees-plan", "ees-build", "verify", "ees-review", "ees-ship", "ees-diagnose", "ees-memory",
-                   "ees-tool-intake", "ees-map", "ees-re-intake", "ees-re-triage", "ees-re-spec", "ees-re-rebuild", "ees-craft-study", "ees-craft-parity"]
+                   "ees-tool-intake", "ees-map", "ees-re-intake", "ees-re-triage", "ees-re-spec", "ees-re-rebuild", "ees-craft-study", "ees-craft-parity",
+                   "ees-design", "ees-research", "ees-content", "ees-office", "ees-cad"]
 REQUIRED_AGENTS = ["ees-verifier", "ees-reviewer", "ees-security", "ees-re-analyst"]
 REQUIRED_REPO = ["README.md", "LICENSE", "VERSION", "CHANGELOG.md", "install.sh", "bin/ees", "lib/common.sh", "lib/ees_doctor.py",
                  "docs/ARCHITECTURE.md", "docs/SECURITY.md", "docs/TESTING.md", "docs/STACK.md", "docs/TROUBLESHOOTING.md", "docs/ACCEPTANCE.md",
-                 "docs/WINDOWS-WSL2.md", "prompts/FIRST_RUN.md"]
+                 "docs/WINDOWS-WSL2.md", "prompts/FIRST_RUN.md", "docs/TEAMS.md", "docs/HARNESSES.md", "docs/BENCHMARK.md", "docs/WORKER-LINK.md",
+                 "teams/teams.json", "teams/CATALOG.md", "bench/bench.py", "bench/RULES.md", "bench/README.md",
+                 "lib/eesx/cli.py", "lib/eesx/core.py", "lib/eesx/harness.py", "lib/eesx/teams.py"]
+# Benchmark tasks and stored solver output are data: they may hold broken files on purpose. Only the secret scan reads them.
+DATA_DIRS = ("bench/tasks", "bench/results")
 TEXT_EXT = (".md", ".json", ".sh", ".py", ".yml", ".yaml", ".env", ".jsonl", ".txt")
 
 
@@ -42,10 +47,11 @@ def check(cid, name, ok, detail="", critical=False):
     return ok
 
 
-def files(top, exts=None):
+def files(top, exts=None, data=False):
     out = []
     for base, dirs, fs in os.walk(top):
-        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "node_modules")]
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "node_modules")
+                   and (data or os.path.relpath(os.path.join(base, d), ROOT).replace(os.sep, "/") not in DATA_DIRS)]
         for f in fs:
             if exts is None or f.endswith(exts) or (exts == ("",) and "." not in f):
                 out.append(os.path.join(base, f))
@@ -79,6 +85,81 @@ def frontmatter(path):
     return fm, txt[end + 5:]
 
 
+def team_checks(names, anames):
+    """v2: teams, checker tools, harness adapters and the benchmark rule."""
+    import ast
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    probs = []
+    try:
+        from eesx import teams as tm
+        data = tm.load(ROOT)
+        probs = tm.problems(data, names, anames)
+        ids = [t.get("id") for t in data.get("teams", [])]
+        if ids != ["build", "design", "research", "content", "office", "cad"]:
+            probs.append("teams are %s" % ids)
+    except Exception as e:
+        probs.append("teams.json unreadable: %s" % e)
+    check("L0.teams", "teams.json: enam tim, tiap skill dan subagent yang disebut ada, tiap skill kit punya tim", not probs, probs[:8], True)
+
+    std = set(getattr(sys, "stdlib_module_names", ())) | {"eesx", "__future__"}
+    bad, mods = [], files(os.path.join(ROOT, "lib", "eesx"), (".py",))
+    for p in mods if getattr(sys, "stdlib_module_names", None) else []:
+        try:
+            tree = ast.parse(open(p, encoding="utf-8").read())
+        except SyntaxError:
+            continue
+        guarded = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Try):
+                for sub in ast.walk(node):
+                    if isinstance(sub, (ast.Import, ast.ImportFrom)):
+                        guarded.add(id(sub))
+        for node in ast.walk(tree):
+            if id(node) in guarded:
+                continue
+            tops = []
+            if isinstance(node, ast.Import):
+                tops = [a.name.split(".")[0] for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                tops = [node.module.split(".")[0]]
+            bad += ["%s imports %s" % (rel(p), t) for t in tops if t not in std]
+    check("L0.tools.stdlib", "Alat tim (lib/eesx, %d modul) hanya memakai pustaka standar Python" % len(mods), len(mods) >= 18 and not bad, bad[:8], True)
+
+    try:
+        from eesx import cli, harness
+        kinds = {k[0] if isinstance(k, (tuple, list)) else k for k in getattr(cli, "KINDS", [])}
+        hdoc = open(os.path.join(ROOT, "docs", "HARNESSES.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(ROOT, "docs", "HARNESSES.md")) else ""
+        miss = [h for h in harness.IDS if "`%s`" % h not in hdoc]
+        check("L0.harness.docs", "docs/HARNESSES.md menjelaskan ketujuh target `ees harness` berikut tingkat guard-nya", not miss and "NOT_RUN" in hdoc, miss)
+        tdoc = open(os.path.join(ROOT, "docs", "TEAMS.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(ROOT, "docs", "TEAMS.md")) else ""
+        miss = [k for k in sorted(kinds) if "ees check %s" % k not in tdoc]
+        check("L0.tools.docs", "docs/TEAMS.md menyebut setiap jenis `ees check` (%d jenis)" % len(kinds), len(kinds) >= 9 and not miss, miss)
+    except Exception as e:
+        check("L0.harness.docs", "docs/HARNESSES.md menjelaskan ketujuh target `ees harness`", False, e)
+        check("L0.tools.docs", "docs/TEAMS.md menyebut setiap jenis `ees check`", False, e)
+
+    import hashlib
+    rules = os.path.join(ROOT, "bench", "RULES.md")
+    latest = os.path.join(ROOT, "bench", "results", "LATEST")
+    detail, ok = "", os.path.isfile(rules)
+    if ok and os.path.isfile(latest):
+        run = open(latest).read().strip()
+        try:
+            man = json.load(open(os.path.join(ROOT, "bench", "results", run, "MANIFEST.json")))
+            now = hashlib.sha256(open(rules, "rb").read()).hexdigest()
+            ok, detail = man.get("rules_sha256") == now, "run %s: manifest %s, RULES.md %s" % (run, str(man.get("rules_sha256"))[:12], now[:12])
+        except Exception as e:
+            ok, detail = False, "run %s: %s" % (run, e)
+    check("L0.bench.rules", "Aturan skor benchmark (bench/RULES.md) sama dengan yang dicatat sebelum run terakhir", ok, detail, True)
+    tasks = os.path.join(ROOT, "bench", "tasks")
+    names = sorted(d for d in os.listdir(tasks) if os.path.isfile(os.path.join(tasks, d, "hidden", "check.py"))) if os.path.isdir(tasks) else []
+    errata = open(os.path.join(ROOT, "bench", "ERRATA.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(ROOT, "bench", "ERRATA.md")) else ""
+    changed = [n for n in names if os.path.isfile(os.path.join(tasks, n, "hidden", "check_orig.py"))]
+    miss = [n for n in changed if n not in errata]
+    check("L0.bench.errata", "Setiap checker benchmark yang dikoreksi (%d dari %d) punya versi asli dan dijelaskan di bench/ERRATA.md" % (len(changed), len(names)),
+          len(names) == 15 and not miss, miss or "tugas: %d" % len(names))
+
+
 def main():
     bad = []
     for p in files(ROOT, (".json",)):
@@ -103,7 +184,7 @@ def main():
     cmds = [h.get("command", "") for ev in (s.get("hooks") or {}).values() for g in ev for h in g.get("hooks", [])]
     need = ["guard.sh bash", "guard.sh files", "guard.sh format", "guard.sh session"]
     check("L0.settings.hooks", "settings.json: empat hook terpasang lewat `bash ... guard.sh <mode>` (tidak bergantung bit eksekusi)",
-          all(any(n in c and c.startswith("bash ") and "$CLAUDE_PROJECT_DIR" in c for c in cmds) for n in need), cmds, True)
+          all(any(n in c and c.startswith("bash ") and ("$CLAUDE_PROJECT_DIR" in c or "${CLAUDE_PROJECT_DIR" in c) for c in cmds) for n in need), cmds, True)
     cred = sb.get("credentials") or {}
     check("L0.settings.credentials", "settings.json: file dan variabel kredensial disembunyikan dari sandbox",
           len(cred.get("files") or []) >= 8 and len(cred.get("envVars") or []) >= 6 and all(x.get("mode") == "deny" for x in (cred.get("files") or []) + (cred.get("envVars") or [])), cred)
@@ -142,7 +223,7 @@ def main():
             bad.append("%s: agent '%s' tidak ada" % (n, fm["agent"]))
     check("L0.skills.frontmatter", "Skill: %d skill dengan frontmatter valid" % len(names), names and not bad, bad, True)
     miss = [n for n in REQUIRED_SKILLS if n not in names]
-    check("L0.skills.set", "Skill: 18 skill wajib ada (build, RE, craft, bedah, pendukung)", not miss, miss, True)
+    check("L0.skills.set", "Skill: %d skill wajib ada (build, RE, craft, bedah, pendukung, lima tim)" % len(REQUIRED_SKILLS), not miss, miss, True)
     check("L0.skills.human", "Skill gate manusia (ship, tool-intake, re-rebuild) tidak bisa dipanggil model", {"ees-ship", "ees-tool-intake", "ees-re-rebuild"} <= set(human), human, True)
 
     adir = os.path.join(KIT, ".claude", "agents")
@@ -246,21 +327,25 @@ def main():
 
     bad, secret = [], []
     pat = re.compile(r"sk-ant-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
-    for p in files(ROOT):
+    for p in files(ROOT, data=True):
         if not p.endswith(TEXT_EXT) and os.path.basename(p) not in ("ees", "LICENSE", "VERSION", "dot-gitignore"):
             continue
         raw = open(p, "rb").read()
-        if b"\r\n" in raw or (raw and not raw.endswith(b"\n")):
-            bad.append("%s (CRLF atau tanpa newline akhir)" % rel(p))
         txt = raw.decode("utf-8", "replace")
-        if "\u2014" in txt or "\u2013" in txt:
-            bad.append("%s (em atau en dash)" % rel(p))
         if pat.search(txt):
             secret.append(rel(p))
+        if rel(p).replace(os.sep, "/").startswith(DATA_DIRS):
+            continue
+        if b"\r\n" in raw or (raw and not raw.endswith(b"\n")):
+            bad.append("%s (CRLF atau tanpa newline akhir)" % rel(p))
+        if "\u2014" in txt or "\u2013" in txt:
+            bad.append("%s (em atau en dash)" % rel(p))
     check("L0.text.hygiene", "Teks bersih: LF, newline akhir, tanpa em atau en dash", not bad, bad[:12])
     check("L0.text.nosecrets", "Tidak ada pola token atau kunci rahasia di repo", not secret, secret, True)
     old = [rel(p) for p in files(ROOT, (".md", ".json", ".sh", ".py")) if "/tools/lint_kit.py" not in p and re.search(r"\bues-[a-z]|UES-MAX", open(p, encoding="utf-8", errors="replace").read())]
     check("L0.text.noleftover", "Tidak ada sisa nama lama (ues-, UES-MAX)", not old, old)
+
+    team_checks(names, anames)
 
     fails = [r for r in RES if r["status"] != "PASS"]
     for r in RES:

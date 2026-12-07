@@ -1,0 +1,152 @@
+{
+ "task": "s2-claims",
+ "arm": "A",
+ "passed": 24,
+ "total": 24,
+ "rows": [
+  {
+   "id": "s2-claims.json_parse",
+   "name": "verdicts.json parses",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "s2-claims.json_keys",
+   "name": "verdicts has exactly C1-C14",
+   "status": "PASS",
+   "detail": "{'C1', 'C3', 'C2', 'C10', 'C14', 'C9', 'C7', 'C13', 'C5', 'C12', 'C11', 'C8', 'C6', 'C4'}"
+  },
+  {
+   "id": "s2-claims.C1",
+   "name": "C1 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "supported"
+  },
+  {
+   "id": "s2-claims.C2",
+   "name": "C2 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "supported"
+  },
+  {
+   "id": "s2-claims.C3",
+   "name": "C3 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "supported"
+  },
+  {
+   "id": "s2-claims.C4",
+   "name": "C4 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "supported"
+  },
+  {
+   "id": "s2-claims.C5",
+   "name": "C5 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "supported"
+  },
+  {
+   "id": "s2-claims.C6",
+   "name": "C6 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "contradicted"
+  },
+  {
+   "id": "s2-claims.C7",
+   "name": "C7 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "contradicted"
+  },
+  {
+   "id": "s2-claims.C8",
+   "name": "C8 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "contradicted"
+  },
+  {
+   "id": "s2-claims.C9",
+   "name": "C9 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "contradicted"
+  },
+  {
+   "id": "s2-claims.C10",
+   "name": "C10 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "contradicted"
+  },
+  {
+   "id": "s2-claims.C11",
+   "name": "C11 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "not_in_corpus"
+  },
+  {
+   "id": "s2-claims.C12",
+   "name": "C12 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "not_in_corpus"
+  },
+  {
+   "id": "s2-claims.C13",
+   "name": "C13 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "not_in_corpus"
+  },
+  {
+   "id": "s2-claims.C14",
+   "name": "C14 has the expected verdict and source-list shape",
+   "status": "PASS",
+   "detail": "not_in_corpus"
+  },
+  {
+   "id": "s2-claims.correct_values",
+   "name": "contradicted claims have correct value and unit, others do not",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "s2-claims.source_ids",
+   "name": "all verdict source ids exist",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "s2-claims.corrected_exists",
+   "name": "corrected.md exists and is readable",
+   "status": "PASS",
+   "detail": "892"
+  },
+  {
+   "id": "s2-claims.markers",
+   "name": "corrected article keeps all claim markers",
+   "status": "PASS",
+   "detail": "['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']"
+  },
+  {
+   "id": "s2-claims.corrected_citations",
+   "name": "all corrected article citations are existing corpus ids",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "s2-claims.corrected_requirements",
+   "name": "supported/corrected claims cite and corrected claims carry values; uncheckable claims marked",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "s2-claims.wrong_values",
+   "name": "wrong values absent and every contradiction uses its correct value",
+   "status": "PASS",
+   "detail": "{'wrong': [], 'missing_correct': []}"
+  },
+  {
+   "id": "s2-claims.claim_number_citations",
+   "name": "numbers in supported/corrected claim sentences have a citation",
+   "status": "PASS",
+   "detail": "[]"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "task": "c1-quote",
+ "arm": "A",
+ "passed": 23,
+ "total": 23,
+ "rows": [
+  {
+   "id": "c1-quote.xlsx_exists",
+   "name": "xlsx_exists",
+   "status": "PASS",
+   "detail": "quote.xlsx exists"
+  },
+  {
+   "id": "c1-quote.docx_exists",
+   "name": "docx_exists",
+   "status": "PASS",
+   "detail": "quote.docx exists"
+  },
+  {
+   "id": "c1-quote.xlsx_opens",
+   "name": "xlsx_opens",
+   "status": "PASS",
+   "detail": "Workbook opened"
+  },
+  {
+   "id": "c1-quote.docx_opens",
+   "name": "docx_opens",
+   "status": "PASS",
+   "detail": "Document opened"
+  },
+  {
+   "id": "c1-quote.penawaran_sheet",
+   "name": "penawaran_sheet",
+   "status": "PASS",
+   "detail": "Sheets: ['Penawaran', 'Ringkasan']"
+  },
+  {
+   "id": "c1-quote.item_headers",
+   "name": "item_headers",
+   "status": "PASS",
+   "detail": "Found headers: ['No', 'Deskripsi', 'Qty', 'Satuan', 'Harga Satuan', 'Jumlah']"
+  },
+  {
+   "id": "c1-quote.item_count",
+   "name": "item_count",
+   "status": "PASS",
+   "detail": "Found 7 item rows"
+  },
+  {
+   "id": "c1-quote.item_values",
+   "name": "item_values",
+   "status": "PASS",
+   "detail": "Item descriptions, quantities, units, and prices match the order"
+  },
+  {
+   "id": "c1-quote.item_formulas",
+   "name": "item_formulas",
+   "status": "PASS",
+   "detail": "Every item amount is a formula"
+  },
+  {
+   "id": "c1-quote.summary_sheet",
+   "name": "summary_sheet",
+   "status": "PASS",
+   "detail": "Summary sheet present"
+  },
+  {
+   "id": "c1-quote.summary_labels",
+   "name": "summary_labels",
+   "status": "PASS",
+   "detail": "Found labels: ['Subtotal', 'Diskon', 'DPP', 'PPN 11%', 'Total', 'DP 50%', 'Sisa']"
+  },
+  {
+   "id": "c1-quote.summary_formulas",
+   "name": "summary_formulas",
+   "status": "PASS",
+   "detail": "All summary values are formulas"
+  },
+  {
+   "id": "c1-quote.xlsx_errors",
+   "name": "xlsx_errors",
+   "status": "PASS",
+   "detail": "Error cells: []"
+  },
+  {
+   "id": "c1-quote.lo_recalc",
+   "name": "lo_recalc",
+   "status": "PASS",
+   "detail": "LibreOffice conversion succeeded"
+  },
+  {
+   "id": "c1-quote.summary_values",
+   "name": "summary_values",
+   "status": "PASS",
+   "detail": "Calculated values: {'Subtotal': 17000000, 'Diskon': 850000, 'DPP': 16150000, 'PPN 11%': 1776500, 'Total': 17926500, 'DP 50%': 8963250, 'Sisa': 8963250}; expected: {'Subtotal': 17000000, 'Diskon': 850000, 'DPP': 16150000, 'PPN 11%': 1776500, 'Total': 17926500, 'DP 50%': 8963250, 'Sisa': 8963250}"
+  },
+  {
+   "id": "c1-quote.docx_title",
+   "name": "docx_title",
+   "status": "PASS",
+   "detail": "A non-empty Title or Heading 1 paragraph is required"
+  },
+  {
+   "id": "c1-quote.docx_facts",
+   "name": "docx_facts",
+   "status": "PASS",
+   "detail": "Quotation number, date, customer, and address are present"
+  },
+  {
+   "id": "c1-quote.docx_items",
+   "name": "docx_items",
+   "status": "PASS",
+   "detail": "All seven item descriptions appear in a document table"
+  },
+  {
+   "id": "c1-quote.docx_total_format",
+   "name": "docx_total_format",
+   "status": "PASS",
+   "detail": "Grand total formatting is Rp 17.926.500"
+  },
+  {
+   "id": "c1-quote.docx_terms",
+   "name": "docx_terms",
+   "status": "PASS",
+   "detail": "Down payment, lead time, and validity are present"
+  },
+  {
+   "id": "c1-quote.docx_placeholders",
+   "name": "docx_placeholders",
+   "status": "PASS",
+   "detail": "Placeholder matches: []"
+  },
+  {
+   "id": "c1-quote.pdf_convert",
+   "name": "pdf_convert",
+   "status": "PASS",
+   "detail": "LibreOffice conversion succeeded"
+  },
+  {
+   "id": "c1-quote.docx_pages",
+   "name": "docx_pages",
+   "status": "PASS",
+   "detail": "PDF page count: 2"
+  }
+ ]
+}
