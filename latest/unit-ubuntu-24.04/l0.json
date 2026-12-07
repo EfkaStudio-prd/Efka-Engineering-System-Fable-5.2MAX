@@ -20,7 +20,7 @@
   {
    "id": "L0.settings.rules",
    "layer": "L0",
-   "name": "settings.json: 61 aturan izin berbentuk benar, tidak ada allow yang terlalu lebar",
+   "name": "settings.json: 66 aturan izin berbentuk benar, tidak ada allow yang terlalu lebar",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -60,7 +60,7 @@
   {
    "id": "L0.repo.files",
    "layer": "L0",
-   "name": "Repo berisi 16 file wajib (installer, CLI, docs)",
+   "name": "Repo berisi 29 file wajib (installer, CLI, docs)",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -68,7 +68,7 @@
   {
    "id": "L0.skills.frontmatter",
    "layer": "L0",
-   "name": "Skill: 18 skill dengan frontmatter valid",
+   "name": "Skill: 23 skill dengan frontmatter valid",
    "status": "PASS",
    "critical": true,
    "detail": ""
@@ -76,7 +76,7 @@
   {
    "id": "L0.skills.set",
    "layer": "L0",
-   "name": "Skill: 18 skill wajib ada (build, RE, craft, bedah, pendukung)",
+   "name": "Skill: 23 skill wajib ada (build, RE, craft, bedah, pendukung, lima tim)",
    "status": "PASS",
    "critical": true,
    "detail": ""
@@ -213,6 +213,54 @@
    "id": "L0.text.noleftover",
    "layer": "L0",
    "name": "Tidak ada sisa nama lama (ues-, UES-MAX)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.teams",
+   "layer": "L0",
+   "name": "teams.json: enam tim, tiap skill dan subagent yang disebut ada, tiap skill kit punya tim",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.tools.stdlib",
+   "layer": "L0",
+   "name": "Alat tim (lib/eesx, 20 modul) hanya memakai pustaka standar Python",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.harness.docs",
+   "layer": "L0",
+   "name": "docs/HARNESSES.md menjelaskan ketujuh target `ees harness` berikut tingkat guard-nya",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.tools.docs",
+   "layer": "L0",
+   "name": "docs/TEAMS.md menyebut setiap jenis `ees check` (9 jenis)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.bench.rules",
+   "layer": "L0",
+   "name": "Aturan skor benchmark (bench/RULES.md) sama dengan yang dicatat sebelum run terakhir",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.bench.errata",
+   "layer": "L0",
+   "name": "Setiap checker benchmark yang dikoreksi (11 dari 15) punya versi asli dan dijelaskan di bench/ERRATA.md",
    "status": "PASS",
    "critical": false,
    "detail": ""
