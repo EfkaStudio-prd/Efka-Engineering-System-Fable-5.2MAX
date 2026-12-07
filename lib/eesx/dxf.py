@@ -383,7 +383,7 @@ def check_dxf(path, opts=None):
     rep.fact("clean_mode", clean)
     rep.ok("parse", "DXF parsed with ENTITIES and at least one entity", valid, d.error or "")
     ac = d.headers.get("$ACADVER", ""); iu = d.headers.get("$INSUNITS", "")
-    iu_num = _num(iu, -1) if iu else -1
+    iu_num = float(_num(iu, -1)) if iu else -1.0  # float: int.is_integer() exists only from Python 3.12
     iu_fact = int(iu_num) if math.isfinite(iu_num) and iu_num.is_integer() else iu
     rep.fact("acadver", ac); rep.fact("insunits", iu_fact)
     if iu and math.isfinite(iu_num) and iu_num in (1, 4):

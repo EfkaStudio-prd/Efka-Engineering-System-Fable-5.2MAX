@@ -169,7 +169,7 @@ class OfficeAlwaysOn(unittest.TestCase):
 
 
 class OptionalOffice(unittest.TestCase):
-    available = all(__import__(x) for x in ("docx", "openpyxl", "pptx"))
+    available = all(importlib.util.find_spec(x) is not None for x in ("docx", "openpyxl", "pptx"))
 
     @unittest.skipUnless(available, "Office libraries unavailable")
     def test_real_docx_clean(self):
