@@ -1,8 +1,8 @@
 # Scorecard EES Fable MAX 2.0.0-rc.1
 
-Commit `2e6e8a654567`, dihitung 2026-12-07 04:39 UTC dari bukti CI di folder ini.
+Commit `257a895c731c`, dihitung 2026-12-07 04:53 UTC dari bukti CI di folder ini.
 
-## Skor kit: 84.8 dari 100, BELUM SIAP
+## Skor kit: 97.2 dari 100, BELUM SIAP
 
 Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis. L0 sampai L7 mengukur kit (installer, guardrail, skill, alat tim, adapter harness). L8 adalah satu benchmark kecil dengan satu model asli (15 tugas, sekali jalan per lengan): petunjuk, bukan bukti statistik. Skor ini bukan bukti di laptop kamu, bukan bukti untuk model lain, dan bukan bukti sesi nyata di harness selain Claude Code (lihat gate adopsi). Syarat SIAP: skor minimal 98, nol FAIL kritis, semua lapis melapor.
 
@@ -14,23 +14,19 @@ Arti skor: bagian cek otomatis yang lulus di mesin CI bersih, dibobot per lapis.
 | L3 | Instalasi nyata di mesin bersih (runner Ubuntu dan container) | 15 | 60 | 0 | 4 | 15.0 |
 | L4 | Add-on dan MCP: REA, browser, .NET, Kaitai, Android, Ghidra, gh | 5 | 13 | 0 | 1 | 5.0 |
 | L5 | Claude Code CLI asli + model tiruan: hook, izin, sandbox, skill, subagent, memori | 20 | 116 | 0 | 32 | 20.0 |
-| L6 | Alat tim (ees check, pack, binview, cad): tes unit tiap pemeriksa di dua versi Ubuntu | 10 | 551 | 9 | 0 | 9.8 |
+| L6 | Alat tim (ees check, pack, binview, cad): tes unit tiap pemeriksa di dua versi Ubuntu | 10 | 912 | 0 | 9 | 10.0 |
 | L7 | Adapter harness (Codex, Gemini, Cursor, Copilot, OpenCode): file yang dibuat, perintah hook, fail closed, bolak-balik add/remove | 10 | 38 | 0 | 10 | 10.0 |
-| L8 | Benchmark tim dengan model asli: 15 tugas, lengan kit dan tanpa kit, checker tersembunyi dihitung ulang di CI | 15 | 0 | 1 | 0 | 0.0 |
+| L8 | Benchmark tim dengan model asli: 15 tugas, lengan kit dan tanpa kit, checker tersembunyi dihitung ulang di CI | 15 | 26 | 6 | 6 | 12.2 |
 
-FAIL kritis: 3. FAIL lain: 7.
+FAIL kritis: 2. FAIL lain: 4.
 
 ## FAIL
-- `L6.unittest.office` unittest: test office (unit-ubuntu-24.04/l12.json) :: unner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_office.py", line 172, in OptionalOffice     available = all(__import__(x) for x in ("docx", "openpyxl", "pptx"))                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/test
-- KRITIS `L6.suite.office` L6 test_office.py: tes unit ditemukan dan selesai (1 tes) (unit-ubuntu-24.04/l12.json) :: hanya 1 tes yang jalan, minimum 5
-- `L6.dxf.binary_parse_fail` test_dxf: test binary parse fail (unit-ubuntu-22.04/l12.json) :: test_dxf.py", line 60, in test_binary_parse_fail     _, rep = run(b"AutoCAD Binary DXF\x00", binary=True)   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_dxf.py", line 42, in run     return path, dxf.check_dxf(path, opts)   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/t
-- `L6.dxf.missing_entities_fail` test_dxf: test missing entities fail (unit-ubuntu-22.04/l12.json) :: y", line 68, in test_missing_entities_fail     _, rep = run("0\nSECTION\n2\nHEADER\n0\nENDSEC\n0\nEOF\n")   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_dxf.py", line 42, in run     return path, dxf.check_dxf(path, opts)   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/t
-- `L6.dxf.missing_units_warn_even_r12_and_clean_fails` test_dxf: test missing units warn even r12 and clean fails (unit-ubuntu-22.04/l12.json) :: its_warn_even_r12_and_clean_fails     path, normal = run(drawing(entity("CIRCLE", CIRCLE), header=False))   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_dxf.py", line 42, in run     return path, dxf.check_dxf(path, opts)   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/t
-- `L6.dxf.odd_parse_fail` test_dxf: test odd parse fail (unit-ubuntu-22.04/l12.json) :: ests/tools/test_dxf.py", line 64, in test_odd_parse_fail     _, rep = run("0\nSECTION\n2\nENTITIES\n0\n")   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_dxf.py", line 42, in run     return path, dxf.check_dxf(path, opts)   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/t
-- `L6.dxf.r12_crlf_without_header` test_dxf: test r12 crlf without header (unit-ubuntu-22.04/l12.json) :: _dxf.py", line 73, in test_r12_crlf_without_header     _, rep = run(text + "0\r\nENDSEC\r\n0\r\nEOF\r\n")   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_dxf.py", line 42, in run     return path, dxf.check_dxf(path, opts)   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/t
-- `L6.unittest.office` unittest: test office (unit-ubuntu-22.04/l12.json) :: s/tools/test_office.py", line 171, in <module>     class OptionalOffice(unittest.TestCase):   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/tests/tools/test_office.py", line 172, in OptionalOffice     available = all(__import__(x) for x in ("docx", "openpyxl", "pptx"))   File "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engine
-- KRITIS `L6.suite.office` L6 test_office.py: tes unit ditemukan dan selesai (1 tes) (unit-ubuntu-22.04/l12.json) :: hanya 1 tes yang jalan, minimum 5
-- KRITIS `L8.underreported` Lapis L8 melaporkan 0 cek, minimum 30 (job gagal jalan?) (-) :: 
+- `L8.kit.b2-bomfix` Arm A (kit) passes at least 90 percent of the hidden checks of b2-bomfix (bench/l8.jsonl) :: A 15/18 (83%)
+- `L8.kit.k1-plate` Arm A (kit) passes at least 90 percent of the hidden checks of k1-plate (bench/l8.jsonl) :: A 0/0 (0%)
+- `L8.notworse.k1-plate` Arm A is not worse than arm B (no kit) on k1-plate (bench/l8.jsonl) :: A 0/0, B 2/19
+- `L8.kit.r1-binfmt` Arm A (kit) passes at least 90 percent of the hidden checks of r1-binfmt (bench/l8.jsonl) :: A 16/20 (80%)
+- KRITIS `L8.integrity.checkers` Every checker passes its self test (bench/l8.jsonl) :: 14 of 15 valid; invalid: r1-binfmt
+- KRITIS `L8.integrity.recompute` Checking the stored output again gives the recorded numbers (bench/l8.jsonl) :: A/r1-binfmt now 16/20, recorded [18, 20]; B/r1-binfmt now 17/20, recorded [19, 20]; A/r1-binfmt original checker now [16, 20], recorded [18, 20]; B/r1-binfmt original checker now [17, 20], recorded [19, 20]
 
 ## Gate adopsi (di luar skor, hanya bisa dijalankan di mesin kamu)
 
@@ -86,13 +82,26 @@ FAIL kritis: 3. FAIL lain: 7.
 - `L5.untrusted.stderr` Pesan Claude Code soal workspace belum di-trust :: Ignoring 23 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/runner/ees-ci/proj"].hasTrustDialogAccepted: true in /home/runner
 - `L5.untrusted.sbx.write_git_hooks` Belum di-trust, Sandbox: tulis ke .git/hooks :: ERR:OSError
 - `L5.untrusted.sbx.unix_socket` Belum di-trust, Sandbox: membuat unix socket (jalur .exe di WSL2) :: ERR:PermissionError
+- `L6.office.real_docx_clean` test_office: test real docx clean :: skipped: Office libraries unavailable
+- `L6.office.real_pptx_missing_title_and_tiny_text` test_office: test real pptx missing title and tiny text :: skipped: Office libraries unavailable
+- `L6.office.real_workbooks` test_office: test real workbooks :: skipped: Office libraries unavailable
+- `L6.office.recalc_path` test_office: test recalc path :: skipped: LibreOffice unavailable
+- `L6.office.real_docx_clean` test_office: test real docx clean :: skipped: Office libraries unavailable
+- `L6.office.real_pptx_missing_title_and_tiny_text` test_office: test real pptx missing title and tiny text :: skipped: Office libraries unavailable
+- `L6.office.real_workbooks` test_office: test real workbooks :: skipped: Office libraries unavailable
+- `L6.office.recalc_path` test_office: test recalc path :: skipped: LibreOffice unavailable
+- `L6.binview.15_stripped_elf` test_binview: test 15 stripped elf :: skipped: gcc is optional
 - `L7.probe.project` Proyek uji: ees new lalu ees harness add all (23 skill di .agents/skills) :: claude    added skills: 23 in .claude/skills  instructions: CLAUDE.md  guard: hook cursor    added skills: 23 in .claude/skills  instructions: AGENTS.md  guard: hook (own file and the Claude hooks) copilot   added skills: 23 in .claude/skills  instructions: AG
 - `L7.probe.gemini.install` gemini: add-on memasang CLI lewat npm (rc=0) :: pin: @google/gemini-cli@0.71.0 | versi terpasang: 0.71.0 | terbaru di npm: 0.72.0 |   memasang @google/gemini-cli@0.71.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   gemini 0.71.0 siap. Di dalam proyek: ees harness add gemini 
 - `L7.probe.codex.install` codex: add-on memasang CLI lewat npm (rc=0) :: pin: @openai/codex@0.174.0 | versi terpasang: codex-cli 0.174.0 | terbaru di npm: 0.174.0 |   memasang @openai/codex@0.174.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   codex 0.174.0 siap. Di dalam proyek: ees harness add codex 
-- `L7.probe.opencode.install` opencode: add-on memasang CLI lewat npm (rc=1) :: pin: opencode-ai@2.4.5 | versi terpasang: timeout: failed to run command ‘opencode’: No such file or directory | terbaru di npm: 1.19.6 |   memasang opencode-ai@2.4.5 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo) PERINGATAN: npm install opencode-ai
+- `L7.probe.opencode.install` opencode: add-on memasang CLI lewat npm (rc=0) :: pin: opencode-ai@1.19.6 | versi terpasang: 1.19.6 | terbaru di npm: 1.19.6 |   memasang opencode-ai@1.19.6 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   opencode 1.19.6 siap. Di dalam proyek: ees harness add opencode 
 - `L7.probe.copilot.install` copilot: add-on memasang CLI lewat npm (rc=0) :: pin: @github/copilot@1.0.121 | versi terpasang: GitHub Copilot CLI 1.0.121. | terbaru di npm: 1.0.121 |   memasang @github/copilot@1.0.121 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   copilot 1.0.121 siap. Di dalam proyek: ees harness add copilo
 - `L7.probe.gemini.skills` gemini skills list --all di proyek EES (tanpa model, tanpa login) :: rc=0, menyebut 0 dari 23 nama skill EES | Skipping project agents due to untrusted folder. To enable, ensure that the project root is trusted. Ripgrep is not available. Falling back to GrepTool. Project hooks disabled because the folder is not trusted. Discove
 - `L7.probe.copilot.skills` copilot skill list di proyek EES :: rc=0, menyebut 23 dari 23 nama skill EES | Project skills:   ees-build - Gates G3 and G4. Build the walking skeleton, then one vertical slice at a time, tests first. Use when implementing tasks from an approved tasks.md.   ees-cad - CAD team. Make or clean 2D 
-- `L7.probe.opencode.skills` opencode debug skill di proyek EES :: rc=0, menyebut 0 dari 23 nama skill EES | timeout: failed to run command ‘opencode’: No such file or directory
-- `L7.probe.opencode.config` opencode debug config di proyek EES (apakah aturan izin terbaca) :: rc=0, menyebut 0 dari 23 nama skill EES | timeout: failed to run command ‘opencode’: No such file or directory
+- `L7.probe.opencode.skills` opencode debug skill di proyek EES :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.rKYIF16kHn/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
+- `L7.probe.opencode.config` opencode debug config di proyek EES (apakah aturan izin terbaca) :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.rKYIF16kHn/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
 - `L7.probe.codex.help` codex --help (adakah perintah daftar skill atau hook tanpa model) :: rc=0, menyebut 0 dari 23 nama skill EES | Codex CLI  If no subcommand is specified, options will be forwarded to the interactive CLI.  Usage: codex [OPTIONS] [PROMPT]        codex [OPTIONS] <COMMAND> [ARGS]  Commands:   agents            Open the agent command
+- `L8.integrity.rules` The scoring rule is the one fixed before the run :: RULES.md 289cb489f8ef0c7e, manifest 289cb489f8ef0c7e
+- `L8.integrity.complete` Both arms have stored output for all 15 tasks :: 15 tasks, missing: none
+- `L8.integrity.frozen` The checkers are the ones frozen when the run was opened, before any solver started :: changed since then: none
+- `L8.info.kit` Kit files (bin, lib/eesx, kit, teams) that differ from the kit the solvers used :: 4: bin/ees, lib/eesx/cli.py, lib/eesx/dxf.py, lib/eesx/worker.py

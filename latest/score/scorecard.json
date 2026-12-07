@@ -1,10 +1,10 @@
 {
  "version": "2.0.0-rc.1",
- "sha": "2e6e8a6545677c11dd05c28a2821abdf8572bf01",
- "score": 84.84,
+ "sha": "257a895c731c93ad31cd5cf05d8783a8e10aedfb",
+ "score": 97.19,
  "ready": false,
- "critical_fails": 3,
- "fails": 10,
+ "critical_fails": 2,
+ "fails": 6,
  "layers": [
   {
    "id": "L0",
@@ -57,10 +57,10 @@
   {
    "id": "L6",
    "weight": 10,
-   "pass": 551,
-   "fail": 9,
-   "info": 0,
-   "points": 9.84
+   "pass": 912,
+   "fail": 0,
+   "info": 9,
+   "points": 10.0
   },
   {
    "id": "L7",
@@ -73,23 +73,19 @@
   {
    "id": "L8",
    "weight": 15,
-   "pass": 0,
-   "fail": 1,
-   "info": 0,
-   "points": 0.0
+   "pass": 26,
+   "fail": 6,
+   "info": 6,
+   "points": 12.19
   }
  ],
  "fail_ids": [
-  "L6.unittest.office",
-  "L6.suite.office",
-  "L6.dxf.binary_parse_fail",
-  "L6.dxf.missing_entities_fail",
-  "L6.dxf.missing_units_warn_even_r12_and_clean_fails",
-  "L6.dxf.odd_parse_fail",
-  "L6.dxf.r12_crlf_without_header",
-  "L6.unittest.office",
-  "L6.suite.office",
-  "L8.underreported"
+  "L8.kit.b2-bomfix",
+  "L8.kit.k1-plate",
+  "L8.notworse.k1-plate",
+  "L8.kit.r1-binfmt",
+  "L8.integrity.checkers",
+  "L8.integrity.recompute"
  ],
- "time": "2026-12-07T04:39:18Z"
+ "time": "2026-12-07T04:53:19Z"
 }
