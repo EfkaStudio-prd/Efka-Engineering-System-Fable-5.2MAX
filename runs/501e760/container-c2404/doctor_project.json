@@ -1,0 +1,182 @@
+{
+ "kit_version": "2.0.0-rc.1",
+ "root": "/home/dev/.ees/src",
+ "project": "/home/dev/demo",
+ "checks": [
+  {
+   "id": "sys.os",
+   "name": "Sistem operasi",
+   "status": "PASS",
+   "detail": "Linux (7.0.0-1018-aws)",
+   "fix": ""
+  },
+  {
+   "id": "sys.python",
+   "name": "Python 3.8+",
+   "status": "PASS",
+   "detail": "3.12.3",
+   "fix": "sudo apt-get install -y python3"
+  },
+  {
+   "id": "sys.git",
+   "name": "git",
+   "status": "PASS",
+   "detail": "git version 2.43.0",
+   "fix": ""
+  },
+  {
+   "id": "sys.git_identity",
+   "name": "Identitas git",
+   "status": "PASS",
+   "detail": "ees-ci@example.invalid",
+   "fix": ""
+  },
+  {
+   "id": "sys.claude",
+   "name": "Claude Code",
+   "status": "PASS",
+   "detail": "2.1.332 (diuji dengan 2.1.331, minimum 2.1.314)",
+   "fix": ""
+  },
+  {
+   "id": "sys.auth",
+   "name": "Login Claude",
+   "status": "WARN",
+   "detail": "belum login",
+   "fix": "Jalankan `claude`, lalu /login"
+  },
+  {
+   "id": "sys.bwrap",
+   "name": "Sandbox: bubblewrap",
+   "status": "PASS",
+   "detail": "/usr/bin/bwrap",
+   "fix": ""
+  },
+  {
+   "id": "sys.socat",
+   "name": "Sandbox: socat",
+   "status": "PASS",
+   "detail": "/usr/bin/socat",
+   "fix": ""
+  },
+  {
+   "id": "sys.sandbox",
+   "name": "Sandbox: bubblewrap bisa jalan",
+   "status": "PASS",
+   "detail": "ok",
+   "fix": ""
+  },
+  {
+   "id": "sys.node",
+   "name": "Node.js untuk add-on RE dan browser",
+   "status": "PASS",
+   "detail": "v24.23.0",
+   "fix": ""
+  },
+  {
+   "id": "sys.gateway",
+   "name": "Jalur model",
+   "status": "PASS",
+   "detail": "jalur resmi",
+   "fix": ""
+  },
+  {
+   "id": "sys.ram",
+   "name": "RAM",
+   "status": "PASS",
+   "detail": "7.6 GB",
+   "fix": ""
+  },
+  {
+   "id": "sys.disk",
+   "name": "Ruang disk",
+   "status": "PASS",
+   "detail": "15.1 GB bebas",
+   "fix": ""
+  },
+  {
+   "id": "sys.path",
+   "name": "PATH berisi ~/.local/bin",
+   "status": "PASS",
+   "detail": "/home/dev/.local/bin",
+   "fix": "Buka terminal baru, atau: export PATH=\"$HOME/.local/bin:$PATH\""
+  },
+  {
+   "id": "sys.install",
+   "name": "Catatan instalasi",
+   "status": "INFO",
+   "detail": "profil std, add-on: node, re",
+   "fix": ""
+  },
+  {
+   "id": "proj.manifest",
+   "name": "Manifest kit",
+   "status": "PASS",
+   "detail": "versi 2.0.0-rc.1",
+   "fix": ""
+  },
+  {
+   "id": "proj.guardrails",
+   "name": "Guardrail (hook, sandbox, bypass mati)",
+   "status": "PASS",
+   "detail": "ok",
+   "fix": ""
+  },
+  {
+   "id": "proj.hooks_intact",
+   "name": "File hook sama dengan kit",
+   "status": "PASS",
+   "detail": "ok",
+   "fix": ""
+  },
+  {
+   "id": "proj.selftest",
+   "name": "Uji guard (323 fixture)",
+   "status": "PASS",
+   "detail": "ALL PASS",
+   "fix": ""
+  },
+  {
+   "id": "proj.mcp",
+   "name": "MCP di scope proyek (maks 4)",
+   "status": "PASS",
+   "detail": "0 server",
+   "fix": ""
+  },
+  {
+   "id": "proj.agents_md",
+   "name": "AGENTS.md di bawah 200 baris",
+   "status": "PASS",
+   "detail": "50 baris",
+   "fix": ""
+  },
+  {
+   "id": "proj.commands",
+   "name": "Perintah proyek di AGENTS.md",
+   "status": "INFO",
+   "detail": "7 perintah belum diisi",
+   "fix": "Diisi saat gate G2/G3 (ees-plan, ees-build)"
+  },
+  {
+   "id": "proj.claude_md",
+   "name": "CLAUDE.md mengimpor AGENTS.md",
+   "status": "PASS",
+   "detail": "ok",
+   "fix": ""
+  },
+  {
+   "id": "proj.git",
+   "name": "Repo git",
+   "status": "PASS",
+   "detail": "",
+   "fix": "git init"
+  }
+ ],
+ "summary": {
+  "PASS": 21,
+  "WARN": 1,
+  "FAIL": 0,
+  "INFO": 2
+ },
+ "ready": true
+}
