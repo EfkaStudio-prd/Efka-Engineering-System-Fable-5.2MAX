@@ -5,7 +5,7 @@ PASS  L1.files.allow             Guard file: 20 akses wajar tidak diblok
 PASS  L1.wrapper.exitcodes       Hook: exit code benar untuk 18 kasus (blok=2, lolos=0, input rusak=blok)
 PASS  L1.failclosed.nopython     Hook fail closed: tanpa python3, Bash dan file tool diblok, session tidak
 PASS  L1.failclosed.noguard      Hook fail closed: ees_guard.py hilang, perintah diblok
-PASS  L1.perf                    Hook cepat (rata-rata 40 ms per panggilan, batas 800 ms)
+PASS  L1.perf                    Hook cepat (rata-rata 30 ms per panggilan, batas 800 ms)
 PASS  L1.robust                  Hook tahan perintah 200 KB dan teks unicode
 PASS  L1.session.memory          SessionStart: status guardrail, isi STATE.md (Now), handoff terakhir dan pengingat compaction masuk konteks
 PASS  L1.session.tamper          SessionStart: setting yang dilemahkan memunculkan GUARDRAIL WARNING
