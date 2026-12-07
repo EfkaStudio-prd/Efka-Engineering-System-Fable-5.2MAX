@@ -1,5 +1,5 @@
 {
- "kit_version": "1.0.0-rc.1",
+ "kit_version": "2.0.0-rc.1",
  "root": "/home/dev/.ees/src",
  "project": "/home/dev",
  "checks": [
@@ -35,7 +35,7 @@
    "id": "sys.claude",
    "name": "Claude Code",
    "status": "PASS",
-   "detail": "2.1.331 (diuji dengan 2.1.331, minimum 2.1.314)",
+   "detail": "2.1.332 (diuji dengan 2.1.331, minimum 2.1.314)",
    "fix": ""
   },
   {

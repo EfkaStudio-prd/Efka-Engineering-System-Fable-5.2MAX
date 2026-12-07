@@ -10,9 +10,9 @@ debconf: delaying package configuration, since apt-utils is not installed
 PASS  L3.c2204.clone  Perintah README: apt install git + git clone ke ~/.ees/src 
 PASS  L3.c2204.root_refused  install.sh menolak dijalankan sebagai root 
 INFO  L3.c2204.sandbox_in_container  Sandbox di dalam container (tergantung izin container, bukan kit) sys.sandbox=PASS install_rc=0
-PASS  L3.c2204.install.rc  install.sh --yes --profile std dari OS kosong: rc 0, 38 detik 
+PASS  L3.c2204.install.rc  install.sh --yes --profile std dari OS kosong: rc 0, 41 detik 
 PASS  L3.c2204.doctor  ees doctor: tidak ada FAIL selain sandbox container 
-PASS  L3.c2204.claude  Claude Code terpasang: 2.1.331 (Claude Code) 
+PASS  L3.c2204.claude  Claude Code terpasang: 2.1.332 (Claude Code) 
 PASS  L3.c2204.deps  Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz) 
 PASS  L3.c2204.interactive_path  Terminal baru (bash interaktif) menemukan ees dan claude 
 PASS  L3.c2204.node  Node ruang user terpasang dengan checksum cocok: v24.23.0 
