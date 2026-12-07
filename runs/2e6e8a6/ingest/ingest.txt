@@ -1,0 +1,5 @@
+download rc=0 http=200 bytes=1646958
+sha256 wanted faa7b5ea1e1119129ac7b431b5e14247a012e6ccfe038ee5618ada0df7c5980c
+sha256 got    faa7b5ea1e1119129ac7b431b5e14247a012e6ccfe038ee5618ada0df7c5980c
+files in tree: 819
+tested commit: 2e6e8a6545677c11dd05c28a2821abdf8572bf01
