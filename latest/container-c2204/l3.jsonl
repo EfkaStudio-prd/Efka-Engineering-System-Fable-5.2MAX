@@ -1,7 +1,7 @@
 {"id":"L3.c2204.clone","layer":"L3","name":"Perintah README: apt install git + git clone ke ~/.ees/src","status":"PASS","critical":true,"detail":""}
 {"id":"L3.c2204.root_refused","layer":"L3","name":"install.sh menolak dijalankan sebagai root","status":"PASS","critical":false,"detail":""}
 {"id":"L3.c2204.sandbox_in_container","layer":"L3","name":"Sandbox di dalam container (tergantung izin container, bukan kit)","status":"INFO","critical":false,"detail":"sys.sandbox=PASS install_rc=0"}
-{"id":"L3.c2204.install.rc","layer":"L3","name":"install.sh --yes --profile std dari OS kosong: rc 0, 41 detik","status":"PASS","critical":true,"detail":""}
+{"id":"L3.c2204.install.rc","layer":"L3","name":"install.sh --yes --profile std dari OS kosong: rc 0, 26 detik","status":"PASS","critical":true,"detail":""}
 {"id":"L3.c2204.doctor","layer":"L3","name":"ees doctor: tidak ada FAIL selain sandbox container","status":"PASS","critical":true,"detail":""}
 {"id":"L3.c2204.claude","layer":"L3","name":"Claude Code terpasang: 2.1.332 (Claude Code)","status":"PASS","critical":true,"detail":""}
 {"id":"L3.c2204.deps","layer":"L3","name":"Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz)","status":"PASS","critical":true,"detail":""}

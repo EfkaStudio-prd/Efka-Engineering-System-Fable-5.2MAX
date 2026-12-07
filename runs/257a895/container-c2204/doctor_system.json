@@ -1,0 +1,126 @@
+{
+ "kit_version": "2.0.0-rc.1",
+ "root": "/home/dev/.ees/src",
+ "project": "/home/dev",
+ "checks": [
+  {
+   "id": "sys.os",
+   "name": "Sistem operasi",
+   "status": "PASS",
+   "detail": "Linux (7.0.0-1018-aws)",
+   "fix": ""
+  },
+  {
+   "id": "sys.python",
+   "name": "Python 3.8+",
+   "status": "PASS",
+   "detail": "3.10.12",
+   "fix": "sudo apt-get install -y python3"
+  },
+  {
+   "id": "sys.git",
+   "name": "git",
+   "status": "PASS",
+   "detail": "git version 2.34.1",
+   "fix": ""
+  },
+  {
+   "id": "sys.git_identity",
+   "name": "Identitas git",
+   "status": "WARN",
+   "detail": "belum diset",
+   "fix": "git config --global user.name \"Nama\" && git config --global user.email \"email\""
+  },
+  {
+   "id": "sys.claude",
+   "name": "Claude Code",
+   "status": "PASS",
+   "detail": "2.1.332 (diuji dengan 2.1.331, minimum 2.1.314)",
+   "fix": ""
+  },
+  {
+   "id": "sys.auth",
+   "name": "Login Claude",
+   "status": "WARN",
+   "detail": "belum login",
+   "fix": "Jalankan `claude`, lalu /login"
+  },
+  {
+   "id": "sys.bwrap",
+   "name": "Sandbox: bubblewrap",
+   "status": "PASS",
+   "detail": "/usr/bin/bwrap",
+   "fix": ""
+  },
+  {
+   "id": "sys.socat",
+   "name": "Sandbox: socat",
+   "status": "PASS",
+   "detail": "/usr/bin/socat",
+   "fix": ""
+  },
+  {
+   "id": "sys.sandbox",
+   "name": "Sandbox: bubblewrap bisa jalan",
+   "status": "PASS",
+   "detail": "ok",
+   "fix": ""
+  },
+  {
+   "id": "sys.node",
+   "name": "Node.js untuk add-on RE dan browser",
+   "status": "PASS",
+   "detail": "v24.23.0",
+   "fix": ""
+  },
+  {
+   "id": "sys.gateway",
+   "name": "Jalur model",
+   "status": "PASS",
+   "detail": "jalur resmi",
+   "fix": ""
+  },
+  {
+   "id": "sys.ram",
+   "name": "RAM",
+   "status": "PASS",
+   "detail": "7.6 GB",
+   "fix": ""
+  },
+  {
+   "id": "sys.disk",
+   "name": "Ruang disk",
+   "status": "PASS",
+   "detail": "15.0 GB bebas",
+   "fix": ""
+  },
+  {
+   "id": "sys.path",
+   "name": "PATH berisi ~/.local/bin",
+   "status": "PASS",
+   "detail": "/home/dev/.local/bin",
+   "fix": "Buka terminal baru, atau: export PATH=\"$HOME/.local/bin:$PATH\""
+  },
+  {
+   "id": "sys.install",
+   "name": "Catatan instalasi",
+   "status": "INFO",
+   "detail": "profil std, add-on: node, re",
+   "fix": ""
+  },
+  {
+   "id": "proj.none",
+   "name": "Proyek",
+   "status": "INFO",
+   "detail": "/home/dev bukan proyek EES",
+   "fix": "ees new <nama>  atau  ees init"
+  }
+ ],
+ "summary": {
+  "PASS": 12,
+  "WARN": 2,
+  "FAIL": 0,
+  "INFO": 2
+ },
+ "ready": true
+}
