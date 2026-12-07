@@ -11,37 +11,62 @@ concurrency:
 env:
   GH_TOKEN: ${{ github.token }}
 jobs:
-  unit:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, ubuntu-22.04]
-    runs-on: ${{ matrix.os }}
+  ingest:
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      sha: ${{ steps.ing.outputs.sha }}
     steps:
       - name: Clone
         run: |
           git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
           git -C src checkout -q "${GITHUB_SHA}"
-      - name: Lint and unit tests (L0, L1, L2)
+      - name: Unpack a kit archive when inbox/relay.json asks for it
+        id: ing
+        run: bash src/tools/ci/ingest.sh "$PWD/ev"
+      - name: Push evidence
+        if: always()
+        run: EES_SHA="${{ steps.ing.outputs.sha }}" bash src/tools/push_evidence.sh ev ingest
+  unit:
+    needs: ingest
+    env:
+      EES_SHA: ${{ needs.ingest.outputs.sha }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${EES_SHA:-$GITHUB_SHA}"
+      - name: Lint, guard, CLI, team tools, harness adapters (L0, L1, L2, L6, L7)
         run: bash src/tools/ci/unit.sh "$PWD/ev"
       - name: Push evidence
         if: always()
         run: bash src/tools/push_evidence.sh ev "unit-${{ matrix.os }}"
   live:
+    needs: ingest
+    env:
+      EES_SHA: ${{ needs.ingest.outputs.sha }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Clone
         run: |
           git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
-          git -C src checkout -q "${GITHUB_SHA}"
+          git -C src checkout -q "${EES_SHA:-$GITHUB_SHA}"
       - name: Live install, real CLI harness, MCP in session (L3, L5, L4)
         run: bash src/tools/ci/live.sh "$PWD/ev"
       - name: Push evidence
         if: always()
         run: bash src/tools/push_evidence.sh ev live
   container:
+    needs: ingest
+    env:
+      EES_SHA: ${{ needs.ingest.outputs.sha }}
     strategy:
       fail-fast: false
       matrix:
@@ -56,38 +81,77 @@ jobs:
       - name: Clone
         run: |
           git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
-          git -C src checkout -q "${GITHUB_SHA}"
+          git -C src checkout -q "${EES_SHA:-$GITHUB_SHA}"
       - name: README one-liner in a fresh container (L3)
-        run: TAG="${{ matrix.tag }}" bash src/tools/ci/container.sh "${{ matrix.image }}" std "$PWD/ev"
+        run: GITHUB_SHA="${EES_SHA:-$GITHUB_SHA}" TAG="${{ matrix.tag }}" bash src/tools/ci/container.sh "${{ matrix.image }}" std "$PWD/ev"
       - name: Push evidence
         if: always()
         run: bash src/tools/push_evidence.sh ev "container-${{ matrix.tag }}"
   addons:
+    needs: ingest
+    env:
+      EES_SHA: ${{ needs.ingest.outputs.sha }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Clone
         run: |
           git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
-          git -C src checkout -q "${GITHUB_SHA}"
+          git -C src checkout -q "${EES_SHA:-$GITHUB_SHA}"
       - name: Profile max plus native in a fresh container (L3, L4)
-        run: TAG=max2404 bash src/tools/ci/container.sh "ubuntu:24.04" max "$PWD/ev" --with native
+        run: GITHUB_SHA="${EES_SHA:-$GITHUB_SHA}" TAG=max2404 bash src/tools/ci/container.sh "ubuntu:24.04" max "$PWD/ev" --with native
       - name: Push evidence
         if: always()
         run: bash src/tools/push_evidence.sh ev addons
+  harness:
+    needs: ingest
+    env:
+      EES_SHA: ${{ needs.ingest.outputs.sha }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${EES_SHA:-$GITHUB_SHA}"
+      - name: Other coding-agent CLIs with an EES project, observations only (L7 INFO)
+        run: bash src/tools/ci/harness_probe.sh "$PWD/ev"
+      - name: Push evidence
+        if: always()
+        run: bash src/tools/push_evidence.sh ev harness
+  bench:
+    needs: ingest
+    env:
+      EES_SHA: ${{ needs.ingest.outputs.sha }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Clone
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
+          git -C src checkout -q "${EES_SHA:-$GITHUB_SHA}"
+      - name: Team benchmark recomputed from stored solver output (L8)
+        run: bash src/tools/ci/bench.sh "$PWD/ev"
+      - name: Push evidence
+        if: always()
+        run: bash src/tools/push_evidence.sh ev bench
   score:
-    needs: [unit, live, container, addons]
+    needs: [ingest, unit, live, container, addons, harness, bench]
     if: always()
+    env:
+      EES_SHA: ${{ needs.ingest.outputs.sha }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Clone
         run: |
           git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" src
-          git -C src checkout -q "${GITHUB_SHA}"
+          git -C src checkout -q "${EES_SHA:-$GITHUB_SHA}"
           git clone -q --depth 1 -b ci-evidence "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" evb
       - name: Scorecard
-        run: python3 src/tools/scorecard.py --evidence "evb/runs/${GITHUB_SHA:0:7}" --sha "${GITHUB_SHA}" --out "$PWD/ev"
+        run: |
+          SHA="${EES_SHA:-$GITHUB_SHA}"
+          python3 src/tools/scorecard.py --evidence "evb/runs/${SHA:0:7}" --sha "${SHA}" --out "$PWD/ev"
       - name: Push evidence
         if: always()
         run: bash src/tools/push_evidence.sh ev score
