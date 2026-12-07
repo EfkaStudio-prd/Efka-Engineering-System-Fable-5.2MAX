@@ -1,6 +1,6 @@
-{"id":"L3.live.install.rc","layer":"L3","name":"install.sh --yes (profil std) selesai rc 0 di runner bersih, 46 detik","status":"PASS","critical":true,"detail":""}
+{"id":"L3.live.install.rc","layer":"L3","name":"install.sh --yes (profil std) selesai rc 0 di runner bersih, 42 detik","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.sandbox_fix","layer":"L3","name":"bubblewrap jalan setelah installer (profil AppArmor resmi dipasang kalau Ubuntu membatasi user namespace)","status":"PASS","critical":true,"detail":"  Ubuntu membatasi user namespace lewat AppArmor. Memasang profil resmi untuk /usr/bin/bwrap (sudo).   sandbox bisa jalan setelah profil AppArmor dipasang"}
-{"id":"L3.live.claude","layer":"L3","name":"Claude Code terpasang dari installer resmi: 2.1.331 (Claude Code)","status":"PASS","critical":true,"detail":""}
+{"id":"L3.live.claude","layer":"L3","name":"Claude Code terpasang dari installer resmi: 2.1.332 (Claude Code)","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.doctor","layer":"L3","name":"ees doctor: mesin SIAP (nol FAIL)","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.doctor.sandbox","layer":"L3","name":"ees doctor: sys.sandbox PASS","status":"PASS","critical":true,"detail":""}
 {"id":"L3.live.doctor.bwrap","layer":"L3","name":"ees doctor: sys.bwrap PASS","status":"PASS","critical":true,"detail":""}

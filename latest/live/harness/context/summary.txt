@@ -1,16 +1,16 @@
 scenario context rc=0 events=5 requests=1 result='EES_DONE'
-init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
+init: mode=acceptEdits sandbox=True mcp=[] version=2.1.332
 init.sandbox           PASS True
 init.mode              PASS acceptEdits
 init.skills            PASS []
 init.agents            PASS []
-hook.session           PASS EES Fable MAX 1.0.0-rc.1. Tracks: build G0-G8, reverse engineering R0-R8, craft C0-C5. Status words: PASS, FAIL, NOT_RUN, each with an evidence path. | Guardrails: OK (hooks, sandbox, bypass off). | Proje
+hook.session           PASS EES Fable MAX 2.0.0-rc.1. Tracks: build G0-G8, reverse engineering R0-R8, craft C0-C5. Status words: PASS, FAIL, NOT_RUN, each with an evidence path. | Guardrails: OK (hooks, sandbox, bypass off). | Proje
 mem.agents_md          PASS 
 mem.claude_md          PASS 
 mem.rules              PASS 
 mem.session            PASS 
 mem.state              PASS 
 mem.scoped             INFO False
-mem.skill_index        PASS 15 dari 18
+mem.skill_index        PASS 20 dari 23
 stderr.clean           PASS 
 result                 PASS rc=0 result='EES_DONE'

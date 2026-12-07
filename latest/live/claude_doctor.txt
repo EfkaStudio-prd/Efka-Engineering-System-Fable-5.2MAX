@@ -1,10 +1,10 @@
-Ignoring 18 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/runner/ees-ci/proj"].hasTrustDialogAccepted: true in /home/runner/.claude.json.
+Ignoring 23 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/runner/ees-ci/proj"].hasTrustDialogAccepted: true in /home/runner/.claude.json.
 Claude Code doctor
 
-Running: native (2.1.331)
-Commit: 3c6b6136f768
+Running: native (2.1.332)
+Commit: f2426755e0f1
 Platform: linux-x64
-Path: /home/runner/.local/share/claude/versions/2.1.331
+Path: /home/runner/.local/share/claude/versions/2.1.332
 Config install method: native
 Search: OK (bundled)
 Auto-updates: enabled
@@ -14,8 +14,8 @@ Managed settings (remote): not fetched — no usable credentials for the setting
 Organization policy: not fetched: no API key or claude.ai sign-in for the policy lookup (apiKeyHelper keys are not used for it)
 
 API connectivity
-- API (api.anthropic.com): answered HTTP 200 in 93 ms
-- Sign-in (platform.claude.com): answered HTTP 200 in 122 ms
+- API (api.anthropic.com): answered HTTP 200 in 32 ms
+- Sign-in (platform.claude.com): answered HTTP 200 in 72 ms
 - ANTHROPIC_BASE_URL: not set · NODE_EXTRA_CA_CERTS: not set · CLAUDE_CODE_CLIENT_CERT: not set
 
 Remote Control

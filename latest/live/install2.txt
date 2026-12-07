@@ -1,4 +1,4 @@
-Efka Engineering System Fable 5.2 MAX 1.0.0-rc.1
+Efka Engineering System Fable 5.2 MAX 2.0.0-rc.1
 Sumber kit : /home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src
 Profil     : std   add-on: node re
 Yang akan dilakukan:
@@ -13,7 +13,7 @@ Tidak disentuh: ~/.claude/settings.json, kredensial, proyek yang sudah ada.
   paket apt sudah lengkap: git curl ca-certificates python3 bubblewrap socat ripgrep jq unzip xz-utils
 
 == Claude Code
-  Claude Code 2.1.331 sudah ada, tidak disentuh
+  Claude Code 2.1.332 sudah ada, tidak disentuh
 
 == Sandbox (bubblewrap)
   sandbox bisa jalan
@@ -33,13 +33,13 @@ Tidak disentuh: ~/.claude/settings.json, kredensial, proyek yang sudah ada.
   /home/runner/.bashrc sudah punya blok PATH
 
 == Pemeriksaan akhir (ees doctor)
-EES Fable MAX 1.0.0-rc.1 doctor
+EES Fable MAX 2.0.0-rc.1 doctor
 [PASS] Sistem operasi                           Linux (7.0.0-1020-azure)
 [PASS] Python 3.8+                              3.12.3
 [PASS] git                                      git version 2.56.1
 [WARN] Identitas git                            belum diset
        perbaiki: git config --global user.name "Nama" && git config --global user.email "email"
-[PASS] Claude Code                              2.1.331 (diuji dengan 2.1.331, minimum 2.1.314)
+[PASS] Claude Code                              2.1.332 (diuji dengan 2.1.331, minimum 2.1.314)
 [WARN] Login Claude                             belum login
        perbaiki: Jalankan `claude`, lalu /login
 [PASS] Sandbox: bubblewrap                      /usr/bin/bwrap
@@ -48,7 +48,7 @@ EES Fable MAX 1.0.0-rc.1 doctor
 [PASS] Node.js untuk add-on RE dan browser      v22.23.5
 [PASS] Jalur model                              jalur resmi
 [PASS] RAM                                      7.7 GB
-[PASS] Ruang disk                               12.1 GB bebas
+[PASS] Ruang disk                               12.2 GB bebas
 [PASS] PATH berisi ~/.local/bin                 /home/runner/.local/bin
 [INFO] Catatan instalasi                        profil std, add-on: node, re
 [INFO] Proyek                                   /home/runner bukan proyek EES
@@ -58,3 +58,5 @@ Hasil: 12 PASS, 2 WARN, 0 FAIL -> SIAP
 Selesai. Buka terminal baru, lalu:
   ees new proyek-pertama && cd proyek-pertama && claude
   di dalam Claude Code ketik: /ees-start
+  Agent lain (codex, gemini, opencode, copilot, Cursor): ees harness add <nama> di dalam proyek, lalu minta "pakai skill ees-start"
+  Enam tim dan alatnya: ees team

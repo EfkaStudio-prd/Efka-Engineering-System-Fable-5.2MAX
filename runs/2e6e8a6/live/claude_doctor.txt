@@ -1,0 +1,32 @@
+Ignoring 23 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/runner/ees-ci/proj"].hasTrustDialogAccepted: true in /home/runner/.claude.json.
+Claude Code doctor
+
+Running: native (2.1.332)
+Commit: f2426755e0f1
+Platform: linux-x64
+Path: /home/runner/.local/share/claude/versions/2.1.332
+Config install method: native
+Search: OK (bundled)
+Auto-updates: enabled
+Auto-update channel: stable
+Last update attempt: none recorded
+Managed settings (remote): not fetched — no usable credentials for the settings fetch
+Organization policy: not fetched: no API key or claude.ai sign-in for the policy lookup (apiKeyHelper keys are not used for it)
+
+API connectivity
+- API (api.anthropic.com): answered HTTP 200 in 32 ms
+- Sign-in (platform.claude.com): answered HTTP 200 in 72 ms
+- ANTHROPIC_BASE_URL: not set · NODE_EXTRA_CA_CERTS: not set · CLAUDE_CODE_CLIENT_CERT: not set
+
+Remote Control
+Remote Control requires a claude.ai subscription. Run claude auth login to sign in with your claude.ai account.
+- Not signed in to claude.ai
+- claude.ai subscription auth not active
+- Sign-in is missing the user:profile scope
+- Organization not found
+- Remote Control availability could not be verified (no server response this session)
+
+No installation issues found.
+
+For a full setup checkup that can also fix issues, run /doctor in a Claude Code session.
+claude doctor rc=0

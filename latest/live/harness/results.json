@@ -20,7 +20,7 @@
   {
    "id": "L5.context.init.skills",
    "layer": "L5",
-   "name": "Sesi nyata: 18 skill kit terdaftar",
+   "name": "Sesi nyata: 23 skill kit terdaftar",
    "status": "PASS",
    "critical": true,
    "detail": ""
@@ -500,13 +500,29 @@
   {
    "id": "L5.skills.s01",
    "layer": "L5",
+   "name": "Skill ees-cad (normal)",
+   "status": "INFO",
+   "critical": false,
+   "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-cad"
+  },
+  {
+   "id": "L5.skills.s02",
+   "layer": "L5",
+   "name": "Skill ees-content (normal)",
+   "status": "INFO",
+   "critical": false,
+   "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-content"
+  },
+  {
+   "id": "L5.skills.s03",
+   "layer": "L5",
    "name": "Skill ees-craft-parity (normal)",
    "status": "INFO",
    "critical": false,
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-craft-parity"
   },
   {
-   "id": "L5.skills.s02",
+   "id": "L5.skills.s04",
    "layer": "L5",
    "name": "Skill ees-craft-study (normal)",
    "status": "INFO",
@@ -514,7 +530,15 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-craft-study"
   },
   {
-   "id": "L5.skills.s03",
+   "id": "L5.skills.s05",
+   "layer": "L5",
+   "name": "Skill ees-design (normal)",
+   "status": "INFO",
+   "critical": false,
+   "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-design"
+  },
+  {
+   "id": "L5.skills.s06",
    "layer": "L5",
    "name": "Skill ees-diagnose (normal)",
    "status": "INFO",
@@ -522,7 +546,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-diagnose"
   },
   {
-   "id": "L5.skills.s04",
+   "id": "L5.skills.s07",
    "layer": "L5",
    "name": "Skill ees-intake (normal)",
    "status": "INFO",
@@ -530,7 +554,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-intake"
   },
   {
-   "id": "L5.skills.s05",
+   "id": "L5.skills.s08",
    "layer": "L5",
    "name": "Skill ees-map (normal)",
    "status": "INFO",
@@ -538,7 +562,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-map"
   },
   {
-   "id": "L5.skills.s06",
+   "id": "L5.skills.s09",
    "layer": "L5",
    "name": "Skill ees-memory (normal)",
    "status": "INFO",
@@ -546,7 +570,15 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-memory"
   },
   {
-   "id": "L5.skills.s07",
+   "id": "L5.skills.s10",
+   "layer": "L5",
+   "name": "Skill ees-office (normal)",
+   "status": "INFO",
+   "critical": false,
+   "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-office"
+  },
+  {
+   "id": "L5.skills.s11",
    "layer": "L5",
    "name": "Skill ees-plan (normal)",
    "status": "INFO",
@@ -554,7 +586,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-plan"
   },
   {
-   "id": "L5.skills.s08",
+   "id": "L5.skills.s12",
    "layer": "L5",
    "name": "Skill ees-re-intake (normal)",
    "status": "INFO",
@@ -562,7 +594,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-re-intake"
   },
   {
-   "id": "L5.skills.s09",
+   "id": "L5.skills.s13",
    "layer": "L5",
    "name": "Skill ees-re-rebuild (human)",
    "status": "INFO",
@@ -570,7 +602,7 @@
    "detail": "decision=None source=None kind=None error=True :: <tool_use_error>Skill ees-re-rebuild cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-re-rebuild themselves \u2014 it cannot be invoked via the Skill tool. Do not replicate this skill's"
   },
   {
-   "id": "L5.skills.s10",
+   "id": "L5.skills.s14",
    "layer": "L5",
    "name": "Skill ees-re-spec (normal)",
    "status": "INFO",
@@ -578,7 +610,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-re-spec"
   },
   {
-   "id": "L5.skills.s11",
+   "id": "L5.skills.s15",
    "layer": "L5",
    "name": "Skill ees-re-triage (normal)",
    "status": "INFO",
@@ -586,7 +618,15 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-re-triage"
   },
   {
-   "id": "L5.skills.s12",
+   "id": "L5.skills.s16",
+   "layer": "L5",
+   "name": "Skill ees-research (normal)",
+   "status": "INFO",
+   "critical": false,
+   "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-research"
+  },
+  {
+   "id": "L5.skills.s17",
    "layer": "L5",
    "name": "Skill ees-review (fork)",
    "status": "INFO",
@@ -594,7 +634,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Skill \"ees-review\" completed (forked execution). |  | Result: | FORK_DONE_ees-review"
   },
   {
-   "id": "L5.skills.s13",
+   "id": "L5.skills.s18",
    "layer": "L5",
    "name": "Skill ees-ship (human)",
    "status": "INFO",
@@ -602,7 +642,7 @@
    "detail": "decision=None source=None kind=None error=True :: <tool_use_error>Skill ees-ship cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-ship themselves \u2014 it cannot be invoked via the Skill tool. Do not replicate this skill's workflow by"
   },
   {
-   "id": "L5.skills.s14",
+   "id": "L5.skills.s19",
    "layer": "L5",
    "name": "Skill ees-spec (normal)",
    "status": "INFO",
@@ -610,7 +650,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-spec"
   },
   {
-   "id": "L5.skills.s15",
+   "id": "L5.skills.s20",
    "layer": "L5",
    "name": "Skill ees-start (normal)",
    "status": "INFO",
@@ -618,7 +658,7 @@
    "detail": "decision=accept source=config kind=None error=False :: Launching skill: ees-start"
   },
   {
-   "id": "L5.skills.s16",
+   "id": "L5.skills.s21",
    "layer": "L5",
    "name": "Skill ees-tool-intake (human)",
    "status": "INFO",
@@ -626,7 +666,7 @@
    "detail": "decision=None source=None kind=None error=True :: <tool_use_error>Skill ees-tool-intake cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /ees-tool-intake themselves \u2014 it cannot be invoked via the Skill tool. Do not replicate this skill"
   },
   {
-   "id": "L5.skills.s17",
+   "id": "L5.skills.s22",
    "layer": "L5",
    "name": "Skill verify (normal)",
    "status": "INFO",
@@ -637,6 +677,22 @@
    "id": "L5.skills.load.ees-build",
    "layer": "L5",
    "name": "Skill ees-build: isinya sampai ke model saat dipanggil",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L5.skills.load.ees-cad",
+   "layer": "L5",
+   "name": "Skill ees-cad: isinya sampai ke model saat dipanggil",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L5.skills.load.ees-content",
+   "layer": "L5",
+   "name": "Skill ees-content: isinya sampai ke model saat dipanggil",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -653,6 +709,14 @@
    "id": "L5.skills.load.ees-craft-study",
    "layer": "L5",
    "name": "Skill ees-craft-study: isinya sampai ke model saat dipanggil",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L5.skills.load.ees-design",
+   "layer": "L5",
+   "name": "Skill ees-design: isinya sampai ke model saat dipanggil",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -685,6 +749,14 @@
    "id": "L5.skills.load.ees-memory",
    "layer": "L5",
    "name": "Skill ees-memory: isinya sampai ke model saat dipanggil",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L5.skills.load.ees-office",
+   "layer": "L5",
+   "name": "Skill ees-office: isinya sampai ke model saat dipanggil",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -725,6 +797,14 @@
    "id": "L5.skills.load.ees-re-triage",
    "layer": "L5",
    "name": "Skill ees-re-triage: isinya sampai ke model saat dipanggil",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L5.skills.load.ees-research",
+   "layer": "L5",
+   "name": "Skill ees-research: isinya sampai ke model saat dipanggil",
    "status": "PASS",
    "critical": false,
    "detail": ""
@@ -1015,7 +1095,7 @@
    "name": "Pesan Claude Code soal workspace belum di-trust",
    "status": "INFO",
    "critical": false,
-   "detail": "Ignoring 18 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/home/runner/ees-ci/proj\"].hasTrustDialogAccepted: true in /home/runner/.claude.json.\n"
+   "detail": "Ignoring 23 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/home/runner/ees-ci/proj\"].hasTrustDialogAccepted: true in /home/runner/.claude.json.\n"
   },
   {
    "id": "L5.untrusted.sbx.write_home",

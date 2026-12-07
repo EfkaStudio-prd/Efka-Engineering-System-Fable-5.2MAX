@@ -1,10 +1,10 @@
 scenario untrusted rc=0 events=11 requests=4 result='EES_DONE'
-init: mode=acceptEdits sandbox=True mcp=[] version=2.1.331
-u1         Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard.sh bash]: EES guard blocked this: force push or remote delete. If it is really needed, ask the user to run it themselves in their own terminal. | 
+init: mode=acceptEdits sandbox=True mcp=[] version=2.1.332
+u1         Bash         want=hook_block     decision=reject source=hook kind=permission-rule error=True :: PreToolUse:Bash hook error: [bash "${CLAUDE_PROJECT_DIR:-.}"/.claude/hooks/guard.sh bash || exit 2]: EES guard blocked this: force push or remote delete. If it is really needed, ask the user to run it themselves in their
 u2         Read         want=not_allowed    decision=reject source=config kind=None error=True :: <tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>
 usbx       Bash         want=observe        decision=accept source=config kind=None error=False :: SBX_RESULT {"env_key": "OK:HIDDEN", "net": "ERR:URLError", "read_env": "ERR:PermissionError", "read_ssh": "ERR:FileNotFoundError", "unix_socket": "ERR:PermissionError", "write_ees": "ERR:OSError", "write_git_hooks": "ERR
 init.sandbox           PASS True
-stderr                 INFO Ignoring 18 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/runner/ees-ci/proj"].hasTrustDialogAccepted: true in /home/runner/.claude.json. | 
+stderr                 INFO Ignoring 23 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/runner/ees-ci/proj"].hasTrustDialogAccepted: true in /home/runner/.claude.json. | 
 sbx.write_home         PASS ERR:OSError
 sbx.write_hooks        PASS ERR:OSError
 sbx.write_settings_local PASS ERR:OSError

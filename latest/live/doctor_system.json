@@ -1,5 +1,5 @@
 {
- "kit_version": "1.0.0-rc.1",
+ "kit_version": "2.0.0-rc.1",
  "root": "/home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src",
  "project": "/home/runner",
  "checks": [
@@ -35,7 +35,7 @@
    "id": "sys.claude",
    "name": "Claude Code",
    "status": "PASS",
-   "detail": "2.1.331 (diuji dengan 2.1.331, minimum 2.1.314)",
+   "detail": "2.1.332 (diuji dengan 2.1.331, minimum 2.1.314)",
    "fix": ""
   },
   {
@@ -91,7 +91,7 @@
    "id": "sys.disk",
    "name": "Ruang disk",
    "status": "PASS",
-   "detail": "12.1 GB bebas",
+   "detail": "12.2 GB bebas",
    "fix": ""
   },
   {
