@@ -1,0 +1,60 @@
+Setting up ripgrep (14.1.0-1) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-07T04:50:27Z 
+2026-12-07T04:50:27Z == Claude Code
+2026-12-07T04:50:27Z   installer resmi diunduh ke file (sha256 2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44), tidak di-pipe ke shell
+Setting up Claude Code...
+
+Checking installation…
+Installing Claude Code native build stable…
+Setting up launcher and shell integration…
+✔ Claude Code successfully installed!
+
+  Version: 2.1.332
+
+  Location: ~/.local/bin/claude
+
+
+  Next: Run claude to get started
+
+✅ Installation complete!
+
+2026-12-07T04:50:41Z   Claude Code 2.1.332 terpasang
+2026-12-07T04:50:41Z 
+2026-12-07T04:50:41Z == Sandbox (bubblewrap)
+2026-12-07T04:50:41Z   Ubuntu membatasi user namespace lewat AppArmor. Memasang profil resmi untuk /usr/bin/bwrap (sudo).
+2026-12-07T04:50:41Z   sandbox bisa jalan setelah profil AppArmor dipasang
+2026-12-07T04:50:41Z 
+2026-12-07T04:50:41Z == Add-on: node
+2026-12-07T04:50:41Z   Node v22.23.5 sudah cocok
+2026-12-07T04:50:41Z 
+2026-12-07T04:50:41Z == Add-on: re
+2026-12-07T04:50:41Z   Node v22.23.5 sudah cocok
+2026-12-07T04:50:41Z   mengambil rea-agents@7.0.0 (sekali, masuk cache npm)
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+2026-12-07T04:50:51Z   REA 7.0.0 siap. Pakai dari root proyek: ees re
+2026-12-07T04:50:51Z 
+2026-12-07T04:50:51Z == Perintah ees
+2026-12-07T04:50:51Z   ~/.local/bin/ees -> /home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/bin/ees
+2026-12-07T04:50:51Z 
+2026-12-07T04:50:51Z == PATH
+2026-12-07T04:50:51Z   blok PATH ditambahkan ke /home/runner/.bashrc (berlaku di terminal baru)
+2026-12-07T04:50:51Z 
+2026-12-07T04:50:51Z == Pemeriksaan akhir (ees doctor)
+2026-12-07T04:50:51Z 
+2026-12-07T04:50:51Z Selesai. Buka terminal baru, lalu:
+2026-12-07T04:50:51Z   ees new proyek-pertama && cd proyek-pertama && claude
+2026-12-07T04:50:51Z   di dalam Claude Code ketik: /ees-start
+2026-12-07T04:50:51Z   Agent lain (codex, gemini, opencode, copilot, Cursor): ees harness add <nama> di dalam proyek, lalu minta "pakai skill ees-start"
+2026-12-07T04:50:51Z   Enam tim dan alatnya: ees team

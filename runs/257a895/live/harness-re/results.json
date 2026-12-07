@@ -1,0 +1,21 @@
+{
+ "suite": "harness",
+ "checks": [
+  {
+   "id": "L4.mcp-re.connected",
+   "layer": "L4",
+   "name": "REA tersambung sebagai MCP di sesi Claude Code nyata",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L4.mcp-re.tools",
+   "layer": "L4",
+   "name": "Tool REA yang langsung terlihat model (sisanya lewat pencarian tool)",
+   "status": "INFO",
+   "critical": false,
+   "detail": "0 dari 12 tool"
+  }
+ ]
+}
