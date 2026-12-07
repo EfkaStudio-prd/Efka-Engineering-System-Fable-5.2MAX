@@ -1,60 +1,95 @@
 {
- "version": "1.0.0-rc.1",
- "sha": "1477938936831d7e240fad2a568c010459cfc790",
- "score": 100.0,
- "ready": true,
- "critical_fails": 0,
- "fails": 0,
+ "version": "2.0.0-rc.1",
+ "sha": "2e6e8a6545677c11dd05c28a2821abdf8572bf01",
+ "score": 84.84,
+ "ready": false,
+ "critical_fails": 3,
+ "fails": 10,
  "layers": [
   {
    "id": "L0",
-   "weight": 10,
-   "pass": 54,
+   "weight": 5,
+   "pass": 66,
    "fail": 0,
    "info": 0,
-   "points": 10.0
+   "points": 5.0
   },
   {
    "id": "L1",
-   "weight": 15,
-   "pass": 24,
-   "fail": 0,
-   "info": 0,
-   "points": 15.0
-  },
-  {
-   "id": "L2",
-   "weight": 15,
-   "pass": 106,
-   "fail": 0,
-   "info": 0,
-   "points": 15.0
-  },
-  {
-   "id": "L3",
-   "weight": 20,
-   "pass": 60,
-   "fail": 0,
-   "info": 4,
-   "points": 20.0
-  },
-  {
-   "id": "L4",
    "weight": 10,
-   "pass": 13,
+   "pass": 68,
    "fail": 0,
-   "info": 1,
+   "info": 0,
    "points": 10.0
   },
   {
-   "id": "L5",
-   "weight": 30,
-   "pass": 111,
+   "id": "L2",
+   "weight": 10,
+   "pass": 126,
    "fail": 0,
-   "info": 27,
-   "points": 30.0
+   "info": 0,
+   "points": 10.0
+  },
+  {
+   "id": "L3",
+   "weight": 15,
+   "pass": 60,
+   "fail": 0,
+   "info": 4,
+   "points": 15.0
+  },
+  {
+   "id": "L4",
+   "weight": 5,
+   "pass": 13,
+   "fail": 0,
+   "info": 1,
+   "points": 5.0
+  },
+  {
+   "id": "L5",
+   "weight": 20,
+   "pass": 116,
+   "fail": 0,
+   "info": 32,
+   "points": 20.0
+  },
+  {
+   "id": "L6",
+   "weight": 10,
+   "pass": 551,
+   "fail": 9,
+   "info": 0,
+   "points": 9.84
+  },
+  {
+   "id": "L7",
+   "weight": 10,
+   "pass": 38,
+   "fail": 0,
+   "info": 10,
+   "points": 10.0
+  },
+  {
+   "id": "L8",
+   "weight": 15,
+   "pass": 0,
+   "fail": 1,
+   "info": 0,
+   "points": 0.0
   }
  ],
- "fail_ids": [],
- "time": "2026-12-02T04:10:43Z"
+ "fail_ids": [
+  "L6.unittest.office",
+  "L6.suite.office",
+  "L6.dxf.binary_parse_fail",
+  "L6.dxf.missing_entities_fail",
+  "L6.dxf.missing_units_warn_even_r12_and_clean_fails",
+  "L6.dxf.odd_parse_fail",
+  "L6.dxf.r12_crlf_without_header",
+  "L6.unittest.office",
+  "L6.suite.office",
+  "L8.underreported"
+ ],
+ "time": "2026-12-07T04:39:18Z"
 }
