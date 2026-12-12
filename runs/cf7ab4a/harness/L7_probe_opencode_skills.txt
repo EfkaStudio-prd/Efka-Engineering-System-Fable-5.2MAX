@@ -1,0 +1,2 @@
+[91m[1mError: [0mConfiguration is invalid at /tmp/tmp.u9HicQqx3E/proj/opencode.jsonc
+↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
