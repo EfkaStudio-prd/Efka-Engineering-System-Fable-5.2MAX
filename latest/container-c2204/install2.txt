@@ -19,10 +19,10 @@ Tidak disentuh: ~/.claude/settings.json, kredensial, proyek yang sudah ada.
   sandbox bisa jalan
 
 == Add-on: node
-  Node v24.23.0 sudah cocok
+  Node v24.24.0 sudah cocok
 
 == Add-on: re
-  Node v24.23.0 sudah cocok
+  Node v24.24.0 sudah cocok
   mengambil rea-agents@7.0.0 (sekali, masuk cache npm)
   REA 7.0.0 siap. Pakai dari root proyek: ees re
 
@@ -44,7 +44,7 @@ EES Fable MAX 2.0.0-rc.1 doctor
 [PASS] Sandbox: bubblewrap                      /usr/bin/bwrap
 [PASS] Sandbox: socat                           /usr/bin/socat
 [PASS] Sandbox: bubblewrap bisa jalan           ok
-[PASS] Node.js untuk add-on RE dan browser      v24.23.0
+[PASS] Node.js untuk add-on RE dan browser      v24.24.0
 [PASS] Jalur model                              jalur resmi
 [PASS] RAM                                      7.7 GB
 [PASS] Ruang disk                               11.6 GB bebas
