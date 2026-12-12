@@ -19,6 +19,12 @@ BUILD tetap mencakup tiga jalur kerja lama:
 
 Untuk rujukan rinci enam tim, lihat [docs/TEAMS.md](docs/TEAMS.md). Katalog kit eksternal di `teams/CATALOG.md` hanya referensi; tidak ada yang dipasang otomatis.
 
+## Referensi penerapan MAX di mesin produksi
+
+![Struktur sistem MAX](docs/assets/system-structure-max.png)
+
+Pada 2026-12-11 kit ini diterapkan penuh dari profil `min` menjadi sistem engineering maksimal di satu mesin produksi (WSL2, 92/93 tool terpasang, LSP 12 server, GPU RTX 3050 aktif, REA + Ghidra + IDA Free ter-wire). Tahapan upgrade, skor sebelum-sesudah, dan bukti test-nya dicatat di [docs/UPGRADE-MAX-2026-12-11.md](docs/UPGRADE-MAX-2026-12-11.md); catatan kanonis lengkap ada di repository penerapan `EfkaStudio-prd/efka-production`. Catatan ini adalah bukti penerapan lokal, bukan skor CI - skor resmi tetap hanya di cabang `ci-evidence`.
+
 ## Untuk siapa
 
 Pemula vibe coding yang tidak mau pusing menyiapkan sandbox, guardrail, skill, memori, alat deterministik dan add-on dari nol. Cocok juga untuk engineering yang perlu bukti, pemeriksaan file dan handoff yang konsisten.
