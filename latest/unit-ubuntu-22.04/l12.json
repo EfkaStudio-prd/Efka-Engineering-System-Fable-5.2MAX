@@ -60,7 +60,7 @@
   {
    "id": "L1.perf",
    "layer": "L1",
-   "name": "Hook cepat (rata-rata 33 ms per panggilan, batas 800 ms)",
+   "name": "Hook cepat (rata-rata 39 ms per panggilan, batas 800 ms)",
    "status": "PASS",
    "critical": false,
    "detail": ""

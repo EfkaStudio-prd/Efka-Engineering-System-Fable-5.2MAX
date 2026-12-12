@@ -1,7 +1,7 @@
 8adc392006f3f5125d976a5d5e7fe1fd59e4f30e .github/workflows/ci.yml
 14e20cf9fb8302a05fa3b2ae4d9304c970f26da2 CHANGELOG.md
 3296c1d89a6e68230fbe93fc8d8dc1f725637865 LICENSE
-8ec40da6b46fa4d5832be3244937f243aa0a4eeb README.md
+95064d0f5c9f22d6dc58900302befacdb7aad62f README.md
 97041a78cf564cb56f4391fb7150bc66737f8bd0 VERSION
 47b9985ebfe03e72d0baf0d13447ec38cd3044d5 addons/android.sh
 3720546858013cb9352965882bf775c9db5843be addons/browser.mcp.json
@@ -677,8 +677,10 @@ f89b4baeff9cf3e1c8ee9f5248f4e78c9d0069ec docs/SECURITY.md
 a0aa420e4787e861417a4a4354afffc3a11a6b67 docs/TEAMS.md
 db442f5b568b4d5b79bf063b00b32ff11a31c25b docs/TESTING.md
 8ea5d41800412b7de4e0579b0dbd87cfa310194c docs/TROUBLESHOOTING.md
+7ebf65c05731019e0b2720e133f5198ae0955d52 docs/UPGRADE-MAX-2026-12-11.md
 fea7249f40aaed7e7fa9e65d4eaf2d863358a6fc docs/WINDOWS-WSL2.md
 34e6459d1ee26497358af1a9b9918fd9f09f54e4 docs/WORKER-LINK.md
+b5ed2abac97fcde05833decd879c1c1953755a73 docs/assets/system-structure-max.png
 dae8aba9d8991b037302276ee9ea3efed8fe7c31 docs/research/harness_map.md
 4945bc777455f1c12b4910c1a8eb2f340ac83ac0 docs/research/laptop_link.md
 2f82ed9baff5272b0bd0885b00c36110400ee5ce install.sh
