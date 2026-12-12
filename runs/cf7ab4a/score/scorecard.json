@@ -1,0 +1,88 @@
+{
+ "version": "2.0.0-rc.1",
+ "sha": "cf7ab4aa656988f8276ad3d9da3dc3891ebf7c0f",
+ "score": 98.5,
+ "ready": true,
+ "critical_fails": 0,
+ "fails": 3,
+ "layers": [
+  {
+   "id": "L0",
+   "weight": 5,
+   "pass": 66,
+   "fail": 0,
+   "info": 0,
+   "points": 5.0
+  },
+  {
+   "id": "L1",
+   "weight": 10,
+   "pass": 68,
+   "fail": 0,
+   "info": 0,
+   "points": 10.0
+  },
+  {
+   "id": "L2",
+   "weight": 10,
+   "pass": 126,
+   "fail": 0,
+   "info": 0,
+   "points": 10.0
+  },
+  {
+   "id": "L3",
+   "weight": 15,
+   "pass": 60,
+   "fail": 0,
+   "info": 4,
+   "points": 15.0
+  },
+  {
+   "id": "L4",
+   "weight": 5,
+   "pass": 13,
+   "fail": 0,
+   "info": 1,
+   "points": 5.0
+  },
+  {
+   "id": "L5",
+   "weight": 20,
+   "pass": 116,
+   "fail": 0,
+   "info": 32,
+   "points": 20.0
+  },
+  {
+   "id": "L6",
+   "weight": 10,
+   "pass": 912,
+   "fail": 0,
+   "info": 9,
+   "points": 10.0
+  },
+  {
+   "id": "L7",
+   "weight": 10,
+   "pass": 38,
+   "fail": 0,
+   "info": 10,
+   "points": 10.0
+  },
+  {
+   "id": "L8",
+   "weight": 15,
+   "pass": 27,
+   "fail": 3,
+   "info": 8,
+   "points": 13.5
+  }
+ ],
+ "fail_ids": [
+  "L8.kit.b2-bomfix",
+  "L8.kit.k1-plate",
+  "L8.notworse.k1-plate"
+ ],
+ "time": "2026-12-12T02:45:40Z"
+}

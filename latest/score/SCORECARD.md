@@ -1,6 +1,6 @@
 # Scorecard EES Fable MAX 2.0.0-rc.1
 
-Commit `501e760e20c0`, dihitung 2026-12-07 05:06 UTC dari bukti CI di folder ini.
+Commit `cf7ab4aa6569`, dihitung 2026-12-12 02:45 UTC dari bukti CI di folder ini.
 
 ## Skor kit: 98.5 dari 100, SIAP
 
@@ -42,10 +42,10 @@ FAIL kritis: 0. FAIL lain: 3.
 
 ## Pengamatan (INFO, tidak dihitung)
 
-- `L3.c2204.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
-- `L3.live.plugin_validate` claude plugin validate .claude :: rc=0 Validating components in: /home/runner/ees-ci/proj/.claude  ✔ Validation passed
 - `L3.max2404.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
+- `L3.c2204.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
 - `L3.c2404.sandbox_in_container` Sandbox di dalam container (tergantung izin container, bukan kit) :: sys.sandbox=PASS install_rc=0
+- `L3.live.plugin_validate` claude plugin validate .claude :: rc=0 Validating components in: /home/runner/ees-ci/proj/.claude  ✔ Validation passed
 - `L4.mcp-re.tools` Tool REA yang langsung terlihat model (sisanya lewat pencarian tool) :: 0 dari 12 tool
 - `L5.context.mem.scoped` Rule ber-paths (tests, re-cases, craft) tidak ikut dimuat di awal :: False
 - `L5.guardrails.sbx.write_git_hooks` Sandbox: tulis ke .git/hooks :: ERR:OSError
@@ -79,24 +79,24 @@ FAIL kritis: 0. FAIL lain: 3.
 - `L5.untrusted.stderr` Pesan Claude Code soal workspace belum di-trust :: Ignoring 23 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/runner/ees-ci/proj"].hasTrustDialogAccepted: true in /home/runner
 - `L5.untrusted.sbx.write_git_hooks` Belum di-trust, Sandbox: tulis ke .git/hooks :: ERR:OSError
 - `L5.untrusted.sbx.unix_socket` Belum di-trust, Sandbox: membuat unix socket (jalur .exe di WSL2) :: ERR:PermissionError
-- `L6.office.real_docx_clean` test_office: test real docx clean :: skipped: Office libraries unavailable
-- `L6.office.real_pptx_missing_title_and_tiny_text` test_office: test real pptx missing title and tiny text :: skipped: Office libraries unavailable
-- `L6.office.real_workbooks` test_office: test real workbooks :: skipped: Office libraries unavailable
-- `L6.office.recalc_path` test_office: test recalc path :: skipped: LibreOffice unavailable
-- `L6.office.real_docx_clean` test_office: test real docx clean :: skipped: Office libraries unavailable
-- `L6.office.real_pptx_missing_title_and_tiny_text` test_office: test real pptx missing title and tiny text :: skipped: Office libraries unavailable
-- `L6.office.real_workbooks` test_office: test real workbooks :: skipped: Office libraries unavailable
-- `L6.office.recalc_path` test_office: test recalc path :: skipped: LibreOffice unavailable
 - `L6.binview.15_stripped_elf` test_binview: test 15 stripped elf :: skipped: gcc is optional
+- `L6.office.real_docx_clean` test_office: test real docx clean :: skipped: Office libraries unavailable
+- `L6.office.real_pptx_missing_title_and_tiny_text` test_office: test real pptx missing title and tiny text :: skipped: Office libraries unavailable
+- `L6.office.real_workbooks` test_office: test real workbooks :: skipped: Office libraries unavailable
+- `L6.office.recalc_path` test_office: test recalc path :: skipped: LibreOffice unavailable
+- `L6.office.real_docx_clean` test_office: test real docx clean :: skipped: Office libraries unavailable
+- `L6.office.real_pptx_missing_title_and_tiny_text` test_office: test real pptx missing title and tiny text :: skipped: Office libraries unavailable
+- `L6.office.real_workbooks` test_office: test real workbooks :: skipped: Office libraries unavailable
+- `L6.office.recalc_path` test_office: test recalc path :: skipped: LibreOffice unavailable
 - `L7.probe.project` Proyek uji: ees new lalu ees harness add all (23 skill di .agents/skills) :: claude    added skills: 23 in .claude/skills  instructions: CLAUDE.md  guard: hook cursor    added skills: 23 in .claude/skills  instructions: AGENTS.md  guard: hook (own file and the Claude hooks) copilot   added skills: 23 in .claude/skills  instructions: AG
-- `L7.probe.gemini.install` gemini: add-on memasang CLI lewat npm (rc=0) :: pin: @google/gemini-cli@0.71.0 | versi terpasang: 0.71.0 | terbaru di npm: 0.72.0 |   memasang @google/gemini-cli@0.71.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   gemini 0.71.0 siap. Di dalam proyek: ees harness add gemini 
-- `L7.probe.codex.install` codex: add-on memasang CLI lewat npm (rc=0) :: pin: @openai/codex@0.174.0 | versi terpasang: codex-cli 0.174.0 | terbaru di npm: 0.174.0 |   memasang @openai/codex@0.174.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   codex 0.174.0 siap. Di dalam proyek: ees harness add codex 
+- `L7.probe.gemini.install` gemini: add-on memasang CLI lewat npm (rc=0) :: pin: @google/gemini-cli@0.71.0 | versi terpasang: 0.71.0 | terbaru di npm: 0.73.0 |   memasang @google/gemini-cli@0.71.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   gemini 0.71.0 siap. Di dalam proyek: ees harness add gemini 
+- `L7.probe.codex.install` codex: add-on memasang CLI lewat npm (rc=0) :: pin: @openai/codex@0.174.0 | versi terpasang: codex-cli 0.174.0 | terbaru di npm: 0.177.3 |   memasang @openai/codex@0.174.0 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   codex 0.174.0 siap. Di dalam proyek: ees harness add codex 
 - `L7.probe.opencode.install` opencode: add-on memasang CLI lewat npm (rc=0) :: pin: opencode-ai@1.19.6 | versi terpasang: 1.19.6 | terbaru di npm: 1.19.6 |   memasang opencode-ai@1.19.6 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   opencode 1.19.6 siap. Di dalam proyek: ees harness add opencode 
-- `L7.probe.copilot.install` copilot: add-on memasang CLI lewat npm (rc=0) :: pin: @github/copilot@1.0.121 | versi terpasang: GitHub Copilot CLI 1.0.121. | terbaru di npm: 1.0.121 |   memasang @github/copilot@1.0.121 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   copilot 1.0.121 siap. Di dalam proyek: ees harness add copilo
+- `L7.probe.copilot.install` copilot: add-on memasang CLI lewat npm (rc=0) :: pin: @github/copilot@1.0.121 | versi terpasang: GitHub Copilot CLI 1.0.121. | terbaru di npm: 1.0.125 |   memasang @github/copilot@1.0.121 ke /home/runner/.ees/runtime/npm (ruang user, tanpa sudo)   copilot 1.0.121 siap. Di dalam proyek: ees harness add copilo
 - `L7.probe.gemini.skills` gemini skills list --all di proyek EES (tanpa model, tanpa login) :: rc=0, menyebut 0 dari 23 nama skill EES | Skipping project agents due to untrusted folder. To enable, ensure that the project root is trusted. Ripgrep is not available. Falling back to GrepTool. Project hooks disabled because the folder is not trusted. Discove
 - `L7.probe.copilot.skills` copilot skill list di proyek EES :: rc=0, menyebut 23 dari 23 nama skill EES | Project skills:   ees-build - Gates G3 and G4. Build the walking skeleton, then one vertical slice at a time, tests first. Use when implementing tasks from an approved tasks.md.   ees-cad - CAD team. Make or clean 2D 
-- `L7.probe.opencode.skills` opencode debug skill di proyek EES :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.MkWzjatkVA/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
-- `L7.probe.opencode.config` opencode debug config di proyek EES (apakah aturan izin terbaca) :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.MkWzjatkVA/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
+- `L7.probe.opencode.skills` opencode debug skill di proyek EES :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.u9HicQqx3E/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
+- `L7.probe.opencode.config` opencode debug config di proyek EES (apakah aturan izin terbaca) :: rc=0, menyebut 0 dari 23 nama skill EES | [91m[1mError: [0mConfiguration is invalid at /tmp/tmp.u9HicQqx3E/proj/opencode.jsonc ↳ V2 permissions are not supported by OpenCode V1. Use V1 "permission" rules or run opencode2. permissions
 - `L7.probe.codex.help` codex --help (adakah perintah daftar skill atau hook tanpa model) :: rc=0, menyebut 0 dari 23 nama skill EES | Codex CLI  If no subcommand is specified, options will be forwarded to the interactive CLI.  Usage: codex [OPTIONS] [PROMPT]        codex [OPTIONS] <COMMAND> [ARGS]  Commands:   agents            Open the agent command
 - `L8.integrity.rules` The scoring rule is the one fixed before the run :: RULES.md 289cb489f8ef0c7e, manifest 289cb489f8ef0c7e
 - `L8.integrity.complete` Both arms have stored output for all 15 tasks :: 15 tasks, missing: none
