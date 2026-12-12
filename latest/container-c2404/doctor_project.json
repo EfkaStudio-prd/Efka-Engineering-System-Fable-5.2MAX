@@ -7,7 +7,7 @@
    "id": "sys.os",
    "name": "Sistem operasi",
    "status": "PASS",
-   "detail": "Linux (7.0.0-1018-aws)",
+   "detail": "Linux (7.0.0-1020-azure)",
    "fix": ""
   },
   {
@@ -70,7 +70,7 @@
    "id": "sys.node",
    "name": "Node.js untuk add-on RE dan browser",
    "status": "PASS",
-   "detail": "v24.23.0",
+   "detail": "v24.24.0",
    "fix": ""
   },
   {
@@ -84,14 +84,14 @@
    "id": "sys.ram",
    "name": "RAM",
    "status": "PASS",
-   "detail": "7.6 GB",
+   "detail": "7.7 GB",
    "fix": ""
   },
   {
    "id": "sys.disk",
    "name": "Ruang disk",
    "status": "PASS",
-   "detail": "15.1 GB bebas",
+   "detail": "11.6 GB bebas",
    "fix": ""
   },
   {
