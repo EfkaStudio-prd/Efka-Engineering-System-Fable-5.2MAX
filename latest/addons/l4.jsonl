@@ -1,4 +1,4 @@
-{"id":"L4.max2404.node","layer":"L4","name":"node: Node ruang user dalam rentang REA (v24.23.0)","status":"PASS","critical":false,"detail":""}
+{"id":"L4.max2404.node","layer":"L4","name":"node: Node ruang user dalam rentang REA (v24.24.0)","status":"PASS","critical":false,"detail":""}
 {"id":"L4.max2404.re","layer":"L4","name":"re: REA menjawab initialize dan tools/list (274 tool)","status":"PASS","critical":false,"detail":""}
 {"id":"L4.max2404.browser","layer":"L4","name":"browser: Playwright MCP membuka halaman lokal dengan Chromium dan membaca isinya","status":"PASS","critical":false,"detail":""}
 {"id":"L4.max2404.dotnet","layer":"L4","name":"dotnet: ilspycmd mendekompilasi DLL uji menjadi C# (ilspycmd: 9.1.0.7988)","status":"PASS","critical":false,"detail":""}

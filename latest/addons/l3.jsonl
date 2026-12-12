@@ -6,7 +6,7 @@
 {"id":"L3.max2404.claude","layer":"L3","name":"Claude Code terpasang: 2.1.332 (Claude Code)","status":"PASS","critical":true,"detail":""}
 {"id":"L3.max2404.deps","layer":"L3","name":"Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz)","status":"PASS","critical":true,"detail":""}
 {"id":"L3.max2404.interactive_path","layer":"L3","name":"Terminal baru (bash interaktif) menemukan ees dan claude","status":"PASS","critical":false,"detail":""}
-{"id":"L3.max2404.node","layer":"L3","name":"Node ruang user terpasang dengan checksum cocok: v24.23.0","status":"PASS","critical":false,"detail":""}
+{"id":"L3.max2404.node","layer":"L3","name":"Node ruang user terpasang dengan checksum cocok: v24.24.0","status":"PASS","critical":false,"detail":""}
 {"id":"L3.max2404.rea","layer":"L3","name":"REA 7.0.0 siap dipakai","status":"PASS","critical":false,"detail":""}
 {"id":"L3.max2404.new","layer":"L3","name":"ees new membuat proyek","status":"PASS","critical":true,"detail":""}
 {"id":"L3.max2404.selftest","layer":"L3","name":"ees selftest: selftest guard: 323 fixture, 0 gagal -> ALL PASS","status":"PASS","critical":true,"detail":""}

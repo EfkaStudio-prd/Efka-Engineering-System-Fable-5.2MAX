@@ -3,7 +3,7 @@ INFO  Using log config file: jar:file:/home/dev/.ees/runtime/ghidra/Ghidra/Frame
 INFO  Using log file: /home/dev/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
 INFO  Loading user preferences: /home/dev/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
 INFO  Searching for classes... (ClassSearcher)  
-INFO  Class search complete (875 ms) (ClassSearcher)  
+INFO  Class search complete (850 ms) (ClassSearcher)  
 INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
 INFO  Initializing Random Number Generator... (SecureRandomFactory)  
 INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
@@ -12,7 +12,7 @@ INFO  Loaded 112 trusted CA certificates from the OS trust store. (DefaultTrustM
 INFO  Loaded 112 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
 INFO  Starting cache cleanup: /var/tmp/dev-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
 INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
-INFO  Headless startup complete (2298 ms) (AnalyzeHeadless)  
+INFO  Headless startup complete (2304 ms) (AnalyzeHeadless)  
 INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
 INFO  HEADLESS Script Paths:
     /home/dev/.ees/runtime/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
@@ -38,10 +38,10 @@ INFO  HEADLESS Script Paths:
     /home/dev/.ees/runtime/ghidra/Ghidra/Processors/JVM/ghidra_scripts
     /home/dev/.ees/runtime/ghidra/Ghidra/Features/Swift/ghidra_scripts (HeadlessAnalyzer)  
 INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
-INFO  Creating project: /tmp/tmp.3c72WrgUUb/smoke (HeadlessAnalyzer)  
-INFO  Creating project: /tmp/tmp.3c72WrgUUb/smoke (DefaultProject)  
+INFO  Creating project: /tmp/tmp.lavDMTsZYX/smoke (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/tmp.lavDMTsZYX/smoke (DefaultProject)  
 INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
-INFO       project: /tmp/tmp.3c72WrgUUb/smoke (HeadlessAnalyzer)  
+INFO       project: /tmp/tmp.lavDMTsZYX/smoke (HeadlessAnalyzer)  
 INFO  IMPORTING: file:///usr/bin/true (HeadlessAnalyzer)  
 INFO  Using Loader: Executable and Linking Format (ELF) (ProgramLoader)  
 INFO  Using Language/Compiler: x86:LE:64:default:gcc (ProgramLoader)  
@@ -63,18 +63,18 @@ INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)
 INFO  /true: file created (dev) (LocalFileSystem)  
 INFO  REPORT: Save succeeded for: /true (smoke:/true) (HeadlessAnalyzer)  
 INFO  REPORT: Import succeeded (HeadlessAnalyzer)  
-2026-12-07T05:05:38Z   Ghidra siap: ghidra-headless <folder proyek> <nama> -import <file>
-2026-12-07T05:05:38Z 
-2026-12-07T05:05:38Z == Perintah ees
-2026-12-07T05:05:38Z   ~/.local/bin/ees -> /home/dev/.ees/src/bin/ees
-2026-12-07T05:05:38Z 
-2026-12-07T05:05:38Z == PATH
-2026-12-07T05:05:38Z   blok PATH ditambahkan ke /home/dev/.bashrc (berlaku di terminal baru)
-2026-12-07T05:05:38Z 
-2026-12-07T05:05:38Z == Pemeriksaan akhir (ees doctor)
-2026-12-07T05:05:38Z 
-2026-12-07T05:05:38Z Selesai. Buka terminal baru, lalu:
-2026-12-07T05:05:38Z   ees new proyek-pertama && cd proyek-pertama && claude
-2026-12-07T05:05:38Z   di dalam Claude Code ketik: /ees-start
-2026-12-07T05:05:38Z   Agent lain (codex, gemini, opencode, copilot, Cursor): ees harness add <nama> di dalam proyek, lalu minta "pakai skill ees-start"
-2026-12-07T05:05:38Z   Enam tim dan alatnya: ees team
+2026-12-12T02:44:57Z   Ghidra siap: ghidra-headless <folder proyek> <nama> -import <file>
+2026-12-12T02:44:57Z 
+2026-12-12T02:44:57Z == Perintah ees
+2026-12-12T02:44:57Z   ~/.local/bin/ees -> /home/dev/.ees/src/bin/ees
+2026-12-12T02:44:57Z 
+2026-12-12T02:44:57Z == PATH
+2026-12-12T02:44:57Z   blok PATH ditambahkan ke /home/dev/.bashrc (berlaku di terminal baru)
+2026-12-12T02:44:57Z 
+2026-12-12T02:44:57Z == Pemeriksaan akhir (ees doctor)
+2026-12-12T02:44:57Z 
+2026-12-12T02:44:57Z Selesai. Buka terminal baru, lalu:
+2026-12-12T02:44:57Z   ees new proyek-pertama && cd proyek-pertama && claude
+2026-12-12T02:44:57Z   di dalam Claude Code ketik: /ees-start
+2026-12-12T02:44:57Z   Agent lain (codex, gemini, opencode, copilot, Cursor): ees harness add <nama> di dalam proyek, lalu minta "pakai skill ees-start"
+2026-12-12T02:44:57Z   Enam tim dan alatnya: ees team

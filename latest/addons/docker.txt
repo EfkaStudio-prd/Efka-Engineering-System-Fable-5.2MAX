@@ -1,7 +1,6 @@
 Unable to find image 'ubuntu:24.04' locally
 24.04: Pulling from library/ubuntu
 245c91b0e5fd: Pulling fs layer
-245c91b0e5fd: Verifying Checksum
 245c91b0e5fd: Download complete
 245c91b0e5fd: Pull complete
 Digest: sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
@@ -15,13 +14,13 @@ PASS  L3.max2404.doctor  ees doctor: tidak ada FAIL selain sandbox container
 PASS  L3.max2404.claude  Claude Code terpasang: 2.1.332 (Claude Code) 
 PASS  L3.max2404.deps  Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz) 
 PASS  L3.max2404.interactive_path  Terminal baru (bash interaktif) menemukan ees dan claude 
-PASS  L3.max2404.node  Node ruang user terpasang dengan checksum cocok: v24.23.0 
+PASS  L3.max2404.node  Node ruang user terpasang dengan checksum cocok: v24.24.0 
 PASS  L3.max2404.rea  REA 7.0.0 siap dipakai 
 PASS  L3.max2404.new  ees new membuat proyek 
 PASS  L3.max2404.selftest  ees selftest: selftest guard: 323 fixture, 0 gagal -> ALL PASS 
 PASS  L3.max2404.project.guardrails  ees doctor proyek: guardrail, hook utuh dan selftest PASS 
 PASS  L3.max2404.idempotent  install.sh kedua kali: hasil sama, blok PATH tetap satu 
-PASS  L4.max2404.node  node: Node ruang user dalam rentang REA (v24.23.0) 
+PASS  L4.max2404.node  node: Node ruang user dalam rentang REA (v24.24.0) 
 PASS  L4.max2404.re  re: REA menjawab initialize dan tools/list (274 tool) 
 PASS  L4.max2404.browser  browser: Playwright MCP membuka halaman lokal dengan Chromium dan membaca isinya 
 PASS  L4.max2404.dotnet  dotnet: ilspycmd mendekompilasi DLL uji menjadi C# (ilspycmd: 9.1.0.7988) 
