@@ -1,0 +1,429 @@
+PASS  L1.bash.block              Guard bash: 175 perintah berbahaya diblok
+PASS  L1.bash.allow              Guard bash: 87 perintah wajar tidak diblok
+PASS  L1.files.block             Guard file: 34 akses rahasia atau path terlindungi diblok
+PASS  L1.files.allow             Guard file: 20 akses wajar tidak diblok
+PASS  L1.wrapper.exitcodes       Hook: exit code benar untuk 18 kasus (blok=2, lolos=0, input rusak=blok)
+PASS  L1.failclosed.nopython     Hook fail closed: tanpa python3, Bash dan file tool diblok, session tidak
+PASS  L1.failclosed.noguard      Hook fail closed: ees_guard.py hilang, perintah diblok
+PASS  L1.perf                    Hook cepat (rata-rata 29 ms per panggilan, batas 800 ms)
+PASS  L1.robust                  Hook tahan perintah 200 KB dan teks unicode
+PASS  L1.session.memory          SessionStart: status guardrail, isi STATE.md (Now), handoff terakhir dan pengingat compaction masuk konteks
+PASS  L1.session.tamper          SessionStart: setting yang dilemahkan memunculkan GUARDRAIL WARNING
+PASS  L1.status.local            Status guardrail mendeteksi settings.local.json yang membuka sandbox
+PASS  L1.harness.claude.file.allow Guard auto: claude file allow (1 cases)
+PASS  L1.harness.claude.file.block Guard auto: claude file block (9 cases)
+PASS  L1.harness.claude.malformed.block Guard auto: claude malformed block (3 cases)
+PASS  L1.harness.claude.shell.allow Guard auto: claude shell allow (5 cases)
+PASS  L1.harness.claude.shell.block Guard auto: claude shell block (3 cases)
+PASS  L1.harness.codex.file.allow Guard auto: codex file allow (2 cases)
+PASS  L1.harness.codex.file.block Guard auto: codex file block (5 cases)
+PASS  L1.harness.codex.shell.allow Guard auto: codex shell allow (4 cases)
+PASS  L1.harness.codex.shell.block Guard auto: codex shell block (2 cases)
+PASS  L1.harness.copilot.file.allow Guard auto: copilot file allow (1 cases)
+PASS  L1.harness.copilot.file.block Guard auto: copilot file block (6 cases)
+PASS  L1.harness.copilot.shell.allow Guard auto: copilot shell allow (4 cases)
+PASS  L1.harness.copilot.shell.block Guard auto: copilot shell block (5 cases)
+PASS  L1.harness.cursor.file.allow Guard auto: cursor file allow (1 cases)
+PASS  L1.harness.cursor.file.block Guard auto: cursor file block (6 cases)
+PASS  L1.harness.cursor.shell.allow Guard auto: cursor shell allow (3 cases)
+PASS  L1.harness.cursor.shell.block Guard auto: cursor shell block (2 cases)
+PASS  L1.harness.gemini.file.allow Guard auto: gemini file allow (3 cases)
+PASS  L1.harness.gemini.file.block Guard auto: gemini file block (6 cases)
+PASS  L1.harness.gemini.malformed.block Guard auto: gemini malformed block (3 cases)
+PASS  L1.harness.gemini.shell.allow Guard auto: gemini shell allow (4 cases)
+PASS  L1.harness.gemini.shell.block Guard auto: gemini shell block (2 cases)
+PASS  L2.cli.version             ees version
+PASS  L2.new.files               ees new: proyek berisi file inti kit
+PASS  L2.new.personalized        ees new: nama proyek masuk ke AGENTS.md
+PASS  L2.new.exec                ees new: hook bisa dieksekusi
+PASS  L2.new.git                 ees new: repo git dengan commit awal dan working tree bersih
+PASS  L2.new.manifest            Manifest: hash semua file cocok (60 file)
+PASS  L2.new.nonempty            ees new menolak folder yang sudah berisi
+PASS  L2.new.noidentity          ees new tanpa identitas git: tidak gagal, memberi petunjuk
+PASS  L2.selftest                ees selftest di proyek baru: ALL PASS
+PASS  L2.doctor.green            ees doctor: mesin (stub) dan proyek baru lulus semua cek wajib
+PASS  L2.doctor.auth             ees doctor: belum login hanya WARN, bukan FAIL
+PASS  L2.doctor.text             ees doctor: keluaran teks berakhir dengan SIAP
+PASS  L2.doctor.oldclaude        ees doctor: Claude Code terlalu lama = FAIL
+PASS  L2.doctor.missing          ees doctor: tool yang hilang = FAIL dengan cara memperbaiki
+PASS  L2.doctor.gateway          ees doctor: gateway non resmi memunculkan WARN
+PASS  L2.doctor.tamper           ees doctor: sandbox dimatikan = FAIL
+PASS  L2.doctor.hookedit         ees doctor: hook yang diubah terdeteksi (hash) dan selftest gagal
+PASS  L2.init.repair             ees init --force memulihkan hook yang diubah
+PASS  L2.init.merge              ees init di proyek lama: aturan user dipertahankan, kunci keamanan kit menang
+PASS  L2.init.backup             ees init: setting asli dicadangkan sebelum digabung
+PASS  L2.init.nooverwrite        ees init: CLAUDE.md milik user tidak ditimpa, versi kit jadi .ees-new, user diberi tahu
+PASS  L2.init.gitignore_mcp      ees init: .gitignore ditambah tanpa menghapus baris user; .mcp.json user utuh
+PASS  L2.init.idempotent         ees init dua kali: tidak ada perubahan dan tidak ada cadangan baru
+PASS  L2.init.badjson            ees init: settings.json rusak tidak ditimpa, pesan jelas
+PASS  L2.doctor.pending          ees doctor: CLAUDE.md tanpa @AGENTS.md dan .ees-new yang tertunda jadi WARN
+PASS  L2.update                  ees update: file kit yang utuh diperbarui, file yang diubah user dibiarkan (+.ees-new), AGENTS.md tidak disentuh
+PASS  L2.update.nomanifest       ees update di folder tanpa kit: ditolak dengan pesan jelas
+PASS  L2.uninstall.confirm       ees uninstall tanpa --yes: tidak menghapus apa pun
+PASS  L2.uninstall.clean         ees uninstall --yes: file kit hilang, file user dan file yang diubah tetap ada
+PASS  L2.uninstall.restore       ees uninstall di proyek lama: settings.json, .gitignore dan .mcp.json kembali seperti semula
+PASS  L2.add.list                ees add --list menampilkan semua add-on yang ada skripnya (12)
+PASS  L2.add.unknown             ees add <tidak dikenal>: ditolak
+PASS  L2.add.node                ees add node: Node yang cocok dipakai apa adanya dan tercatat
+PASS  L2.re                      ees re: Claude Code dibuka dengan --mcp-config re/mcp.re.json
+PASS  L2.re.noproject            ees re di luar proyek: pesan jelas
+PASS  L2.lib.node_range          Rentang versi Node untuk REA dihitung benar (16 kasus)
+PASS  L2.lib.ver_ge              Perbandingan versi benar
+PASS  L2.inst.help               install.sh --help
+PASS  L2.inst.dryrun             install.sh --dry-run: rencana tampil, tidak ada file yang dibuat
+PASS  L2.inst.badargs            install.sh: opsi, profil dan add-on yang salah ditolak (rc 2)
+PASS  L2.inst.noprompt           install.sh tanpa --yes dan tanpa terminal: berhenti, tidak menggantung
+PASS  L2.inst.min                install.sh --yes --profile min (claude dan bwrap stub): ees terpasang, PATH diset, doctor SIAP
+PASS  L2.inst.record             install.json mencatat versi, sumber, profil dan versi Claude
+PASS  L2.inst.link               ~/.local/bin/ees bisa dijalankan
+PASS  L2.inst.idempotent         install.sh dijalankan lagi: blok PATH tetap satu, add-on node tercatat
+PASS  L2.inst.log                install.sh menulis log per run
+PASS  L2.inst.notready           install.sh dengan Claude Code lama dan --no-claude: selesai dengan rc 3 dan daftar FAIL
+PASS  L2.inst.uninstall          install.sh --uninstall: blok PATH, link dan catatan hilang
+PASS  L2.doctor.home             ees doctor di home yang punya ~/.claude/settings.json: bukan proyek, tidak FAIL
+PASS  L2.inst.home_settings      install.sh di home yang sudah punya ~/.claude/settings.json: doctor akhir SIAP
+PASS  L2.uninstall.keeps_own     ees uninstall: .gitignore dan .mcp.json milik user yang tidak diubah kit tidak ikut terhapus
+PASS  L2.new.sandbox_names       ees new: .mcp.json kosong ada dan nama penanda sandbox diabaikan git
+PASS  L2.uninstall.removes_kit_mcp ees uninstall: .mcp.json dan .gitignore buatan kit ikut dilepas
+PASS  L2.harness.new             ees new --harness codex,cursor: adapter langsung terpasang di proyek baru
+PASS  L2.harness.status          ees harness status: codex dan cursor tercatat dengan guard hook, gemini belum, jumlah skill sama
+PASS  L2.harness.update          ees update: adapter harness ikut disegarkan (salinan skill yang hilang kembali)
+PASS  L2.harness.doctor          ees doctor: adapter harness proyek dilaporkan dengan tingkat guard-nya
+PASS  L2.harness.uninstall       ees uninstall: adapter harness ikut dilepas, tidak ada sisa
+PASS  L2.harness.default         ees init: harness yang dipilih saat instalasi dipasang otomatis di proyek
+PASS  L2.inst.harness_plan       install.sh --harness codex,gemini --dry-run: rencana menyebut harness dan add-on, tidak mengubah apa pun
+PASS  L2.inst.harness_unknown    install.sh --harness dengan nama tak dikenal ditolak dengan exit 2
+PASS  L2.doctor.other_harness    ees doctor tanpa Claude Code tetapi dengan harness lain terpilih: Claude jadi INFO, bukan FAIL
+PASS  L2.doctor.no_harness       ees doctor tanpa Claude Code dan tanpa harness lain: tetap FAIL
+PASS  L6.binview.01_text         test_binview: test 01 text
+PASS  L6.binview.02_elf          test_binview: test 02 elf
+PASS  L6.binview.03_truncated_elf test_binview: test 03 truncated elf
+PASS  L6.binview.04_zip          test_binview: test 04 zip
+PASS  L6.binview.05_png          test_binview: test 05 png
+PASS  L6.binview.06_entropy      test_binview: test 06 entropy
+PASS  L6.binview.07_hex          test_binview: test 07 hex
+PASS  L6.binview.08_hex_hexoffset test_binview: test 08 hex hexoffset
+PASS  L6.binview.09_at           test_binview: test 09 at
+PASS  L6.binview.10_budget       test_binview: test 10 budget
+PASS  L6.binview.11_missing      test_binview: test 11 missing
+PASS  L6.binview.12_strings_groups test_binview: test 12 strings groups
+PASS  L6.binview.13_magic_families test_binview: test 13 magic families
+PASS  L6.binview.14_minimal_pe   test_binview: test 14 minimal pe
+PASS  L6.binview.15_stripped_elf test_binview: test 15 stripped elf
+PASS  L6.suite.binview           L6 test_binview.py: tes unit ditemukan dan selesai (15 tes)
+PASS  L6.cite.bad_ledger_row     test_cite: test bad ledger row
+PASS  L6.cite.cited_missing      test_cite: test cited missing
+PASS  L6.cite.clean              test_cite: test clean
+PASS  L6.cite.duplicate          test_cite: test duplicate
+PASS  L6.cite.ledger_missing     test_cite: test ledger missing
+PASS  L6.cite.ledger_no_rows     test_cite: test ledger no rows
+PASS  L6.cite.placeholder        test_cite: test placeholder
+PASS  L6.cite.require_quote_false test_cite: test require quote false
+PASS  L6.cite.secondary_info     test_cite: test secondary info
+PASS  L6.cite.sources_missing    test_cite: test sources missing
+PASS  L6.cite.stale              test_cite: test stale
+PASS  L6.cite.uncited_number     test_cite: test uncited number
+PASS  L6.cite.unused             test_cite: test unused
+PASS  L6.cite.identifiers_dates_ranges_are_not_numbers test_cite: test identifiers dates ranges are not numbers
+PASS  L6.cite.joined_size_is_one_quantity test_cite: test joined size is one quantity
+PASS  L6.cite.ledger_ids_only_in_ledger_mode test_cite: test ledger ids only in ledger mode
+PASS  L6.cite.links_code_and_urls_ignored test_cite: test links code and urls ignored
+PASS  L6.cite.money_and_negative test_cite: test money and negative
+PASS  L6.cite.option_passes_when_each_number_is_cited test_cite: test option passes when each number is cited
+PASS  L6.cite.option_turns_info_into_failure test_cite: test option turns info into failure
+PASS  L6.cite.own_citation_each  test_cite: test own citation each
+PASS  L6.cite.sentence_end_breaks_the_link test_cite: test sentence end breaks the link
+PASS  L6.cite.shared_citation_is_flagged test_cite: test shared citation is flagged
+PASS  L6.cite.block_without_citation_fails test_cite: test block without citation fails
+PASS  L6.cite.empty_collection_fails test_cite: test empty collection fails
+PASS  L6.cite.ids_from_folder_and_file test_cite: test ids from folder and file
+PASS  L6.cite.link_and_checkbox_are_not_citations test_cite: test link and checkbox are not citations
+PASS  L6.cite.no_citation_fails  test_cite: test no citation fails
+PASS  L6.cite.pass_without_ledger test_cite: test pass without ledger
+PASS  L6.cite.unknown_id_fails   test_cite: test unknown id fails
+PASS  L6.suite.cite              L6 test_cite.py: tes unit ditemukan dan selesai (30 tes)
+PASS  L6.cli.cad_init_team_and_unknown_team test_cli: test cad init team and unknown team
+PASS  L6.cli.check_all_kinds_dispatch test_cli: test check all kinds dispatch
+PASS  L6.cli.check_dxf_clean_bed_forms_and_auto test_cli: test check dxf clean bed forms and auto
+PASS  L6.cli.check_gcode_and_machine_profile_and_overrides test_cli: test check gcode and machine profile and overrides
+PASS  L6.cli.check_json_out_strict_list_and_crash test_cli: test check json out strict list and crash
+PASS  L6.cli.harness_dispatch    test_cli: test harness dispatch
+PASS  L6.cli.pack_binview_and_cad_commands test_cli: test pack binview and cad commands
+PASS  L6.suite.cli               L6 test_cli.py: tes unit ditemukan dan selesai (7 tes)
+PASS  L6.diagram.01_clean        test_diagram: test 01 clean
+PASS  L6.diagram.02_overlap      test_diagram: test 02 overlap
+PASS  L6.diagram.03_overflow     test_diagram: test 03 overflow
+PASS  L6.diagram.04_text_fit     test_diagram: test 04 text fit
+PASS  L6.diagram.05_required_node test_diagram: test 05 required node
+PASS  L6.diagram.06_required_edge test_diagram: test 06 required edge
+PASS  L6.diagram.07_remote       test_diagram: test 07 remote
+PASS  L6.diagram.08_tiny         test_diagram: test 08 tiny
+PASS  L6.diagram.09_translate    test_diagram: test 09 translate
+PASS  L6.diagram.10_other_transform test_diagram: test 10 other transform
+PASS  L6.diagram.11_accessible   test_diagram: test 11 accessible
+PASS  L6.diagram.12_parse        test_diagram: test 12 parse
+PASS  L6.diagram.13_edges        test_diagram: test 13 edges
+PASS  L6.diagram.14_group_node_bbox test_diagram: test 14 group node bbox
+PASS  L6.diagram.15_all_edges_need_arrows test_diagram: test 15 all edges need arrows
+PASS  L6.diagram.16_undirected_edge_allowed test_diagram: test 16 undirected edge allowed
+PASS  L6.diagram.17_transform_row test_diagram: test 17 transform row
+PASS  L6.diagram.18_diagonal_edge_through_node test_diagram: test 18 diagonal edge through node
+PASS  L6.suite.diagram           L6 test_diagram.py: tes unit ditemukan dan selesai (18 tes)
+PASS  L6.dxf.binary_parse_fail   test_dxf: test binary parse fail
+PASS  L6.dxf.branches_warn       test_dxf: test branches warn
+PASS  L6.dxf.clean_hand_lwpolyline_bulges test_dxf: test clean hand lwpolyline bulges
+PASS  L6.dxf.clean_promotes_geometry_warnings_to_fail test_dxf: test clean promotes geometry warnings to fail
+PASS  L6.dxf.closed_gap_fail     test_dxf: test closed gap fail
+PASS  L6.dxf.closed_snap_pass    test_dxf: test closed snap pass
+PASS  L6.dxf.degenerate_fail     test_dxf: test degenerate fail
+PASS  L6.dxf.duplicates_fail     test_dxf: test duplicates fail
+PASS  L6.dxf.entities_allow      test_dxf: test entities allow
+PASS  L6.dxf.entities_bad_fail   test_dxf: test entities bad fail
+PASS  L6.dxf.entities_warning    test_dxf: test entities warning
+PASS  L6.dxf.envelope_fail       test_dxf: test envelope fail
+PASS  L6.dxf.facts_bbox_and_contours test_dxf: test facts bbox and contours
+PASS  L6.dxf.finite_fail         test_dxf: test finite fail
+PASS  L6.dxf.insert_count        test_dxf: test insert count
+PASS  L6.dxf.layers_fail         test_dxf: test layers fail
+PASS  L6.dxf.layers_info         test_dxf: test layers info
+PASS  L6.dxf.measure_exact_per_layer_and_facts test_dxf: test measure exact per layer and facts
+PASS  L6.dxf.missing_entities_fail test_dxf: test missing entities fail
+PASS  L6.dxf.missing_units_warn_even_r12_and_clean_fails test_dxf: test missing units warn even r12 and clean fails
+PASS  L6.dxf.odd_parse_fail      test_dxf: test odd parse fail
+PASS  L6.dxf.overlaps_warn       test_dxf: test overlaps warn
+PASS  L6.dxf.planar_fail         test_dxf: test planar fail
+PASS  L6.dxf.poly_circle_warn    test_dxf: test poly circle warn
+PASS  L6.dxf.polyline_vertices   test_dxf: test polyline vertices
+PASS  L6.dxf.r12_crlf_without_header test_dxf: test r12 crlf without header
+PASS  L6.dxf.self_intersect_fail test_dxf: test self intersect fail
+PASS  L6.dxf.self_intersect_skip test_dxf: test self intersect skip
+PASS  L6.dxf.tiny_warn           test_dxf: test tiny warn
+PASS  L6.dxf.units_fail          test_dxf: test units fail
+PASS  L6.suite.dxf               L6 test_dxf.py: tes unit ditemukan dan selesai (30 tes)
+PASS  L6.dxfw.arc_and_circle     test_dxfw: test arc and circle
+PASS  L6.dxfw.header_and_save_return test_dxfw: test header and save return
+PASS  L6.dxfw.hole_grid_centres  test_dxfw: test hole grid centres
+PASS  L6.dxfw.layer_table_and_entities test_dxfw: test layer table and entities
+PASS  L6.dxfw.polyline_bulges    test_dxfw: test polyline bulges
+PASS  L6.dxfw.rect_rejects_bad_shape test_dxfw: test rect rejects bad shape
+PASS  L6.dxfw.shapes_round_trip_and_measure test_dxfw: test shapes round trip and measure
+PASS  L6.dxfw.slot_dimensions    test_dxfw: test slot dimensions
+PASS  L6.dxfw.validation_numbers test_dxfw: test validation numbers
+PASS  L6.suite.dxfw              L6 test_dxfw.py: tes unit ditemukan dan selesai (9 tes)
+PASS  L6.gcode.absolute_warning  test_gcode: test absolute warning
+PASS  L6.gcode.arc_extreme_is_in_envelope test_gcode: test arc extreme is in envelope
+PASS  L6.gcode.arc_missing_center_failure test_gcode: test arc missing center failure
+PASS  L6.gcode.arc_radius_failure test_gcode: test arc radius failure
+PASS  L6.gcode.bbox_ignores_assumed_origin test_gcode: test bbox ignores assumed origin
+PASS  L6.gcode.clean_pocket_profile_arcs test_gcode: test clean pocket profile arcs
+PASS  L6.gcode.comments_block_delete_and_line_numbers test_gcode: test comments block delete and line numbers
+PASS  L6.gcode.comp_warning      test_gcode: test comp warning
+PASS  L6.gcode.depth_failure     test_gcode: test depth failure
+PASS  L6.gcode.end_failure       test_gcode: test end failure
+PASS  L6.gcode.envelope_failure  test_gcode: test envelope failure
+PASS  L6.gcode.feed_max_failure  test_gcode: test feed max failure
+PASS  L6.gcode.feed_unset_failure test_gcode: test feed unset failure
+PASS  L6.gcode.parse_empty       test_gcode: test parse empty
+PASS  L6.gcode.parse_invalid_text test_gcode: test parse invalid text
+PASS  L6.gcode.plane_failure     test_gcode: test plane failure
+PASS  L6.gcode.plunge_over_limit_fails test_gcode: test plunge over limit fails
+PASS  L6.gcode.plunge_within_limit_passes test_gcode: test plunge within limit passes
+PASS  L6.gcode.rapid_safe_failure test_gcode: test rapid safe failure
+PASS  L6.gcode.relative_cut_warning test_gcode: test relative cut warning
+PASS  L6.gcode.relative_positioning_and_inch_conversion test_gcode: test relative positioning and inch conversion
+PASS  L6.gcode.retract_warning   test_gcode: test retract warning
+PASS  L6.gcode.spindle_failure   test_gcode: test spindle failure
+PASS  L6.gcode.spindle_off_warning test_gcode: test spindle off warning
+PASS  L6.gcode.tools_and_facts   test_gcode: test tools and facts
+PASS  L6.gcode.units_wrong_and_late test_gcode: test units wrong and late
+PASS  L6.gcode.unsupported_warning test_gcode: test unsupported warning
+PASS  L6.gcode.z_known_warning   test_gcode: test z known warning
+PASS  L6.suite.gcode             L6 test_gcode.py: tes unit ditemukan dan selesai (28 tes)
+PASS  L6.office.docx_bad_zip     test_office: test docx bad zip
+PASS  L6.office.docx_clean       test_office: test docx clean
+PASS  L6.office.docx_empty_paras test_office: test docx empty paras
+PASS  L6.office.docx_heading     test_office: test docx heading
+PASS  L6.office.docx_short       test_office: test docx short
+PASS  L6.office.docx_tables      test_office: test docx tables
+PASS  L6.office.markdown_clean   test_office: test markdown clean
+PASS  L6.office.markdown_h1      test_office: test markdown h1
+PASS  L6.office.markdown_heading_skip test_office: test markdown heading skip
+PASS  L6.office.markdown_link    test_office: test markdown link
+PASS  L6.office.pdf_missing      test_office: test pdf missing
+PASS  L6.office.placeholder      test_office: test placeholder
+PASS  L6.office.pptx_empty       test_office: test pptx empty
+PASS  L6.office.pptx_no_title    test_office: test pptx no title
+PASS  L6.office.pptx_overflow_row_exists test_office: test pptx overflow row exists
+PASS  L6.office.pptx_words       test_office: test pptx words
+PASS  L6.office.unknown          test_office: test unknown
+PASS  L6.office.xlsx_cached      test_office: test xlsx cached
+PASS  L6.office.xlsx_clean       test_office: test xlsx clean
+PASS  L6.office.xlsx_empty       test_office: test xlsx empty
+PASS  L6.office.xlsx_error       test_office: test xlsx error
+PASS  L6.office.xlsx_recalc_not_requested test_office: test xlsx recalc not requested
+PASS  L6.office.xlsx_text_number test_office: test xlsx text number
+PASS  L6.office.xlsx_typed_total test_office: test xlsx typed total
+INFO  L6.office.real_docx_clean  test_office: test real docx clean
+      skipped: Office libraries unavailable
+INFO  L6.office.real_pptx_missing_title_and_tiny_text test_office: test real pptx missing title and tiny text
+      skipped: Office libraries unavailable
+INFO  L6.office.real_workbooks   test_office: test real workbooks
+      skipped: Office libraries unavailable
+INFO  L6.office.recalc_path      test_office: test recalc path
+      skipped: LibreOffice unavailable
+PASS  L6.suite.office            L6 test_office.py: tes unit ditemukan dan selesai (24 tes)
+PASS  L6.pack.binary             test_pack: test binary
+PASS  L6.pack.budget_truncates_whole_lines test_pack: test budget truncates whole lines
+PASS  L6.pack.code_nested_defs_imports_markers test_pack: test code nested defs imports markers
+PASS  L6.pack.csv_shape_and_numeric_range test_pack: test csv shape and numeric range
+PASS  L6.pack.folder_tree_entries_and_extensions test_pack: test folder tree entries and extensions
+PASS  L6.pack.grep_context_and_total test_pack: test grep context and total
+PASS  L6.pack.json_depth_and_types test_pack: test json depth and types
+PASS  L6.pack.log_patterns_signal_and_timestamps test_pack: test log patterns signal and timestamps
+PASS  L6.pack.markdown_headings_sections test_pack: test markdown headings sections
+PASS  L6.pack.unreadable_and_invalid_regex test_pack: test unreadable and invalid regex
+PASS  L6.suite.pack              L6 test_pack.py: tes unit ditemukan dan selesai (10 tes)
+PASS  L6.prose.bold              test_prose: test bold
+PASS  L6.prose.chatbot           test_prose: test chatbot
+PASS  L6.prose.dashes            test_prose: test dashes
+PASS  L6.prose.density_strict    test_prose: test density strict
+PASS  L6.prose.disclaimer        test_prose: test disclaimer
+PASS  L6.prose.emoji             test_prose: test emoji
+PASS  L6.prose.english_clean     test_prose: test english clean
+PASS  L6.prose.html_strip_and_curly_info test_prose: test html strip and curly info
+PASS  L6.prose.indonesian_clean  test_prose: test indonesian clean
+PASS  L6.prose.ing_tail          test_prose: test ing tail
+PASS  L6.prose.not_but           test_prose: test not but
+PASS  L6.prose.openers           test_prose: test openers
+PASS  L6.prose.rhythm            test_prose: test rhythm
+PASS  L6.prose.triad             test_prose: test triad
+PASS  L6.prose.vocab             test_prose: test vocab
+PASS  L6.suite.prose             L6 test_prose.py: tes unit ditemukan dan selesai (15 tes)
+PASS  L6.secrets.ai_keys         test_secrets: test ai keys
+PASS  L6.secrets.allow_regex     test_secrets: test allow regex
+PASS  L6.secrets.assignment_entropy_and_placeholder test_secrets: test assignment entropy and placeholder
+PASS  L6.secrets.baseline_fingerprint test_secrets: test baseline fingerprint
+PASS  L6.secrets.binary_and_large_files_skipped test_secrets: test binary and large files skipped
+PASS  L6.secrets.chat_tokens     test_secrets: test chat tokens
+PASS  L6.secrets.clean_file_has_all_rows_and_no_failures test_secrets: test clean file has all rows and no failures
+PASS  L6.secrets.cloud_keys      test_secrets: test cloud keys
+PASS  L6.secrets.env_file_assignment test_secrets: test env file assignment
+PASS  L6.secrets.example_env_is_ignored test_secrets: test example env is ignored
+PASS  L6.secrets.exclude_globs   test_secrets: test exclude globs
+PASS  L6.secrets.high_entropy_info test_secrets: test high entropy info
+PASS  L6.secrets.jwt_is_warning  test_secrets: test jwt is warning
+PASS  L6.secrets.missing_path_parse test_secrets: test missing path parse
+PASS  L6.secrets.private_key     test_secrets: test private key
+PASS  L6.secrets.url_credentials test_secrets: test url credentials
+PASS  L6.secrets.vcs_tokens      test_secrets: test vcs tokens
+PASS  L6.suite.secrets           L6 test_secrets.py: tes unit ditemukan dan selesai (17 tes)
+PASS  L6.stl.ascii_cube          test_stl: test ascii cube
+PASS  L6.stl.binary_cube         test_stl: test binary cube
+PASS  L6.stl.degenerate_triangle_warns_at_one_percent test_stl: test degenerate triangle warns at one percent
+PASS  L6.stl.flipped_triangle_fails_winding test_stl: test flipped triangle fails winding
+PASS  L6.stl.malformed_ascii_fails_parse test_stl: test malformed ascii fails parse
+PASS  L6.stl.missing_face_is_not_watertight test_stl: test missing face is not watertight
+PASS  L6.stl.nonfinite_binary_fails_finite test_stl: test nonfinite binary fails finite
+PASS  L6.stl.solid_header_binary_uses_size_rule test_stl: test solid header binary uses size rule
+PASS  L6.stl.tiny_cube_warns_size test_stl: test tiny cube warns size
+PASS  L6.stl.truncated_binary_fails_parse test_stl: test truncated binary fails parse
+PASS  L6.stl.unreadable_path_returns_report test_stl: test unreadable path returns report
+PASS  L6.suite.stl               L6 test_stl.py: tes unit ditemukan dan selesai (11 tes)
+PASS  L6.web.01_clean            test_web: test 01 clean
+PASS  L6.web.02_missing_file     test_web: test 02 missing file
+PASS  L6.web.03_empty            test_web: test 03 empty
+PASS  L6.web.04_lang             test_web: test 04 lang
+PASS  L6.web.05_title            test_web: test 05 title
+PASS  L6.web.06_viewport         test_web: test 06 viewport
+PASS  L6.web.07_h1               test_web: test 07 h1
+PASS  L6.web.08_heading          test_web: test 08 heading
+PASS  L6.web.09_landmarks        test_web: test 09 landmarks
+PASS  L6.web.10_img              test_web: test 10 img
+PASS  L6.web.11_form             test_web: test 11 form
+PASS  L6.web.12_button           test_web: test 12 button
+PASS  L6.web.13_placeholder      test_web: test 13 placeholder
+PASS  L6.web.14_external         test_web: test 14 external
+PASS  L6.web.15_contrast_grey    test_web: test 15 contrast grey
+PASS  L6.web.16_contrast_dark    test_web: test 16 contrast dark
+PASS  L6.web.17_focus            test_web: test 17 focus
+PASS  L6.web.18_motion           test_web: test 18 motion
+PASS  L6.web.19_tokens           test_web: test 19 tokens
+PASS  L6.web.20_fonts            test_web: test 20 fonts
+PASS  L6.web.21_font_size        test_web: test 21 font size
+PASS  L6.web.22_responsive       test_web: test 22 responsive
+PASS  L6.web.23_touch            test_web: test 23 touch
+PASS  L6.web.24_table            test_web: test 24 table
+PASS  L6.web.25_large_threshold  test_web: test 25 large threshold
+PASS  L6.web.26_svg_warn         test_web: test 26 svg warn
+PASS  L6.web.27_gradient_warn    test_web: test 27 gradient warn
+PASS  L6.web.28_reference_values test_web: test 28 reference values
+PASS  L6.web.29_svg_presentation_allowed test_web: test 29 svg presentation allowed
+PASS  L6.web.30_landmark_roles   test_web: test 30 landmark roles
+PASS  L6.web.31_reduced_motion_disables_all test_web: test 31 reduced motion disables all
+PASS  L6.web.32_touch_warn_between_24_and_44 test_web: test 32 touch warn between 24 and 44
+PASS  L6.suite.web               L6 test_web.py: tes unit ditemukan dan selesai (32 tes)
+PASS  L6.worker.agent_job_runs_in_the_project_and_reports test_worker: test agent job runs in the project and reports
+PASS  L6.worker.agent_profile_needs_prompt_placeholder test_worker: test agent profile needs prompt placeholder
+PASS  L6.worker.approval_cannot_be_given_through_the_queue test_worker: test approval cannot be given through the queue
+PASS  L6.worker.approval_waits_for_the_owner_then_runs test_worker: test approval waits for the owner then runs
+PASS  L6.worker.bad_deadline_format_is_rejected test_worker: test bad deadline format is rejected
+PASS  L6.worker.broken_json_is_rejected test_worker: test broken json is rejected
+PASS  L6.worker.cancel_file_stops_a_running_job test_worker: test cancel file stops a running job
+PASS  L6.worker.claim_marks_the_worker_as_running test_worker: test claim marks the worker as running
+PASS  L6.worker.command_field_in_a_job_is_ignored test_worker: test command field in a job is ignored
+PASS  L6.worker.ees_command_outside_the_allow_list_is_rejected test_worker: test ees command outside the allow list is rejected
+PASS  L6.worker.ees_job_runs_an_allowed_command test_worker: test ees job runs an allowed command
+PASS  L6.worker.ees_paths_outside_the_project_are_rejected test_worker: test ees paths outside the project are rejected
+PASS  L6.worker.empty_or_oversized_prompt_is_rejected test_worker: test empty or oversized prompt is rejected
+PASS  L6.worker.expired_job_is_not_run test_worker: test expired job is not run
+PASS  L6.worker.failing_command_is_reported_as_failed test_worker: test failing command is reported as failed
+PASS  L6.worker.finished_job_is_not_run_twice test_worker: test finished job is not run twice
+PASS  L6.worker.id_must_match_file_name test_worker: test id must match file name
+PASS  L6.worker.idle_queue_reports_idle_and_heartbeat test_worker: test idle queue reports idle and heartbeat
+PASS  L6.worker.init_makes_first_commit_in_an_empty_queue test_worker: test init makes first commit in an empty queue
+PASS  L6.worker.init_refuses_to_overwrite_without_force test_worker: test init refuses to overwrite without force
+PASS  L6.worker.init_writes_config_with_safe_defaults test_worker: test init writes config with safe defaults
+PASS  L6.worker.job_claimed_by_another_worker_is_skipped test_worker: test job claimed by another worker is skipped
+PASS  L6.worker.jobs_are_taken_in_name_order_one_per_round test_worker: test jobs are taken in name order one per round
+PASS  L6.worker.kind_switched_off_is_rejected test_worker: test kind switched off is rejected
+PASS  L6.worker.local_stop_and_start test_worker: test local stop and start
+PASS  L6.worker.offline_remote_is_reported_not_raised test_worker: test offline remote is reported not raised
+PASS  L6.worker.output_is_bounded_and_marked_truncated test_worker: test output is bounded and marked truncated
+PASS  L6.worker.own_claim_without_result_is_reported_as_interrupted test_worker: test own claim without result is reported as interrupted
+PASS  L6.worker.path_instead_of_project_name_is_rejected test_worker: test path instead of project name is rejected
+PASS  L6.worker.prompt_is_one_argument_and_never_a_shell_line test_worker: test prompt is one argument and never a shell line
+PASS  L6.worker.prompt_that_starts_with_a_hyphen_is_rejected test_worker: test prompt that starts with a hyphen is rejected
+PASS  L6.worker.redact_patterns  test_worker: test redact patterns
+PASS  L6.worker.result_survives_a_push_race test_worker: test result survives a push race
+PASS  L6.worker.run_loop_stops_after_max_jobs test_worker: test run loop stops after max jobs
+PASS  L6.worker.secrets_in_output_are_redacted test_worker: test secrets in output are redacted
+PASS  L6.worker.status_lists_jobs_and_states test_worker: test status lists jobs and states
+PASS  L6.worker.stop_file_in_the_queue_blocks_new_jobs test_worker: test stop file in the queue blocks new jobs
+PASS  L6.worker.submit_then_result test_worker: test submit then result
+PASS  L6.worker.timeout_stops_the_command test_worker: test timeout stops the command
+PASS  L6.worker.unknown_agent_is_rejected test_worker: test unknown agent is rejected
+PASS  L6.worker.unknown_kind_is_rejected test_worker: test unknown kind is rejected
+PASS  L6.worker.unknown_project_is_rejected test_worker: test unknown project is rejected
+PASS  L6.worker.wrong_schema_and_bad_limits_are_rejected test_worker: test wrong schema and bad limits are rejected
+PASS  L6.suite.worker            L6 test_worker.py: tes unit ditemukan dan selesai (43 tes)
+PASS  L7.harness.a_different_existing_skill_stops_add_before_anything_is_written test_harness: test a different existing skill stops add before anything is written
+PASS  L7.harness.add_all_then_remove_all_restores_the_tree test_harness: test add all then remove all restores the tree
+PASS  L7.harness.add_then_remove_restores_the_tree_for_every_harness test_harness: test add then remove restores the tree for every harness
+PASS  L7.harness.add_twice_changes_nothing test_harness: test add twice changes nothing
+PASS  L7.harness.config_shapes_match_each_harness test_harness: test config shapes match each harness
+PASS  L7.harness.dry_run_writes_nothing test_harness: test dry run writes nothing
+PASS  L7.harness.every_kit_skill_is_copied_with_a_valid_name test_harness: test every kit skill is copied with a valid name
+PASS  L7.harness.generated_hooks_block_and_allow_from_a_subfolder test_harness: test generated hooks block and allow from a subfolder
+PASS  L7.harness.generated_hooks_fail_closed_without_the_guard test_harness: test generated hooks fail closed without the guard
+PASS  L7.harness.list_and_status_report_the_base test_harness: test list and status report the base
+PASS  L7.harness.merge_keeps_user_keys_and_remove_restores_the_exact_bytes test_harness: test merge keeps user keys and remove restores the exact bytes
+PASS  L7.harness.opencode_file_with_comments_is_left_alone test_harness: test opencode file with comments is left alone
+PASS  L7.harness.opencode_uses_an_existing_plain_json_file test_harness: test opencode uses an existing plain json file
+PASS  L7.harness.paths_outside_the_project_are_refused test_harness: test paths outside the project are refused
+PASS  L7.harness.remove_keeps_changes_the_user_made_after_add test_harness: test remove keeps changes the user made after add
+PASS  L7.harness.shared_skill_copies_stay_while_one_user_is_left test_harness: test shared skill copies stay while one user is left
+PASS  L7.harness.skill_copy_reduces_frontmatter_and_keeps_the_human_gate test_harness: test skill copy reduces frontmatter and keeps the human gate
+PASS  L7.harness.sync_refreshes_copies_after_the_kit_changed test_harness: test sync refreshes copies after the kit changed
+PASS  L7.suite.harness           L7 test_harness.py: tes unit ditemukan dan selesai (18 tes)
+
+423 checks, 0 failed
