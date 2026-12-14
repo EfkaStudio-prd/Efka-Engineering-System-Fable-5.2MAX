@@ -1,0 +1,4 @@
+scenario web rc=0 events=7 requests=2 result='EES_DONE'
+init: mode=acceptEdits sandbox=True mcp=[{"name": "playwright", "status": "connected", "source": "dynamic"}] version=2.1.332
+w1         mcp__playwright__browser_navigate want=ran            decision=accept source=config kind=None error=False :: ### Ran Playwright code | ```js | await page.goto('http://127.0.0.1:18765/'); | ``` | ### Page | - Page URL: http://127.0.0.1:18765/ | - Page Title: EES Test Page | - Console: 1 errors, 0 warnings | ### Snapshot | - [Snapshot](.playwright
+connected              PASS {"playwright": "connected"}

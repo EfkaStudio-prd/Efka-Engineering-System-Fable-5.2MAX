@@ -1,0 +1,3 @@
+Validating components in: /home/runner/ees-ci/proj/.claude
+
+✔ Validation passed

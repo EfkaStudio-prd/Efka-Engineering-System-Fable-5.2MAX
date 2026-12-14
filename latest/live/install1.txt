@@ -36,7 +36,7 @@ Tidak disentuh: ~/.claude/settings.json, kredensial, proyek yang sudah ada.
 
 == Pemeriksaan akhir (ees doctor)
 EES Fable MAX 2.0.0-rc.1 doctor
-[PASS] Sistem operasi                           Linux (7.0.0-1020-azure)
+[PASS] Sistem operasi                           Linux (7.0.0-1018-aws)
 [PASS] Python 3.8+                              3.12.3
 [PASS] git                                      git version 2.56.1
 [WARN] Identitas git                            belum diset
@@ -49,8 +49,8 @@ EES Fable MAX 2.0.0-rc.1 doctor
 [PASS] Sandbox: bubblewrap bisa jalan           ok
 [PASS] Node.js untuk add-on RE dan browser      v22.23.5
 [PASS] Jalur model                              jalur resmi
-[PASS] RAM                                      7.7 GB
-[PASS] Ruang disk                               12.2 GB bebas
+[PASS] RAM                                      7.6 GB
+[PASS] Ruang disk                               15.8 GB bebas
 [PASS] PATH berisi ~/.local/bin                 /home/runner/.local/bin
 [INFO] Catatan instalasi                        profil std, add-on: node, re
 [INFO] Proyek                                   /home/runner bukan proyek EES

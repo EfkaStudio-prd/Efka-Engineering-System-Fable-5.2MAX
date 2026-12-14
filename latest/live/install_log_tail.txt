@@ -11,9 +11,9 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-2026-12-12T02:43:00Z 
-2026-12-12T02:43:00Z == Claude Code
-2026-12-12T02:43:00Z   installer resmi diunduh ke file (sha256 2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44), tidak di-pipe ke shell
+2026-12-14T05:05:36Z 
+2026-12-14T05:05:36Z == Claude Code
+2026-12-14T05:05:36Z   installer resmi diunduh ke file (sha256 2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44), tidak di-pipe ke shell
 Setting up Claude Code...
 
 Checking installation…
@@ -30,31 +30,31 @@ Setting up launcher and shell integration…
 
 ✅ Installation complete!
 
-2026-12-12T02:43:12Z   Claude Code 2.1.332 terpasang
-2026-12-12T02:43:12Z 
-2026-12-12T02:43:12Z == Sandbox (bubblewrap)
-2026-12-12T02:43:12Z   Ubuntu membatasi user namespace lewat AppArmor. Memasang profil resmi untuk /usr/bin/bwrap (sudo).
-2026-12-12T02:43:12Z   sandbox bisa jalan setelah profil AppArmor dipasang
-2026-12-12T02:43:12Z 
-2026-12-12T02:43:12Z == Add-on: node
-2026-12-12T02:43:12Z   Node v22.23.5 sudah cocok
-2026-12-12T02:43:12Z 
-2026-12-12T02:43:12Z == Add-on: re
-2026-12-12T02:43:12Z   Node v22.23.5 sudah cocok
-2026-12-12T02:43:12Z   mengambil rea-agents@7.0.0 (sekali, masuk cache npm)
+2026-12-14T05:05:51Z   Claude Code 2.1.332 terpasang
+2026-12-14T05:05:51Z 
+2026-12-14T05:05:51Z == Sandbox (bubblewrap)
+2026-12-14T05:05:51Z   Ubuntu membatasi user namespace lewat AppArmor. Memasang profil resmi untuk /usr/bin/bwrap (sudo).
+2026-12-14T05:05:51Z   sandbox bisa jalan setelah profil AppArmor dipasang
+2026-12-14T05:05:51Z 
+2026-12-14T05:05:51Z == Add-on: node
+2026-12-14T05:05:51Z   Node v22.23.5 sudah cocok
+2026-12-14T05:05:51Z 
+2026-12-14T05:05:51Z == Add-on: re
+2026-12-14T05:05:51Z   Node v22.23.5 sudah cocok
+2026-12-14T05:05:51Z   mengambil rea-agents@7.0.0 (sekali, masuk cache npm)
 npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
-2026-12-12T02:43:25Z   REA 7.0.0 siap. Pakai dari root proyek: ees re
-2026-12-12T02:43:25Z 
-2026-12-12T02:43:25Z == Perintah ees
-2026-12-12T02:43:25Z   ~/.local/bin/ees -> /home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/bin/ees
-2026-12-12T02:43:25Z 
-2026-12-12T02:43:25Z == PATH
-2026-12-12T02:43:25Z   blok PATH ditambahkan ke /home/runner/.bashrc (berlaku di terminal baru)
-2026-12-12T02:43:25Z 
-2026-12-12T02:43:25Z == Pemeriksaan akhir (ees doctor)
-2026-12-12T02:43:25Z 
-2026-12-12T02:43:25Z Selesai. Buka terminal baru, lalu:
-2026-12-12T02:43:25Z   ees new proyek-pertama && cd proyek-pertama && claude
-2026-12-12T02:43:25Z   di dalam Claude Code ketik: /ees-start
-2026-12-12T02:43:25Z   Agent lain (codex, gemini, opencode, copilot, Cursor): ees harness add <nama> di dalam proyek, lalu minta "pakai skill ees-start"
-2026-12-12T02:43:25Z   Enam tim dan alatnya: ees team
+2026-12-14T05:06:01Z   REA 7.0.0 siap. Pakai dari root proyek: ees re
+2026-12-14T05:06:01Z 
+2026-12-14T05:06:01Z == Perintah ees
+2026-12-14T05:06:01Z   ~/.local/bin/ees -> /home/runner/work/Efka-Engineering-System-Fable-5.2MAX/Efka-Engineering-System-Fable-5.2MAX/src/bin/ees
+2026-12-14T05:06:01Z 
+2026-12-14T05:06:01Z == PATH
+2026-12-14T05:06:01Z   blok PATH ditambahkan ke /home/runner/.bashrc (berlaku di terminal baru)
+2026-12-14T05:06:01Z 
+2026-12-14T05:06:01Z == Pemeriksaan akhir (ees doctor)
+2026-12-14T05:06:01Z 
+2026-12-14T05:06:01Z Selesai. Buka terminal baru, lalu:
+2026-12-14T05:06:01Z   ees new proyek-pertama && cd proyek-pertama && claude
+2026-12-14T05:06:01Z   di dalam Claude Code ketik: /ees-start
+2026-12-14T05:06:01Z   Agent lain (codex, gemini, opencode, copilot, Cursor): ees harness add <nama> di dalam proyek, lalu minta "pakai skill ees-start"
+2026-12-14T05:06:01Z   Enam tim dan alatnya: ees team

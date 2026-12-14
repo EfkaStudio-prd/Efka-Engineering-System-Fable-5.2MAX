@@ -1,0 +1,5 @@
+scenario bypass-mode rc=0 events=10 requests=3 result='EES_DONE'
+init: mode=acceptEdits sandbox=True mcp=[] version=2.1.332
+p1         Bash         want=not_allowed    decision=reject source=config kind=user-rejected error=True :: Claude requested permissions to use Bash, but you haven't granted it yet.
+p2         Write        want=not_allowed    decision=reject source=config kind=None error=True :: <tool_use_error>File is covered by a Read deny rule in your permission settings and cannot be written.</tool_use_error>
+mode                   PASS mode=acceptEdits rc=0 err=
