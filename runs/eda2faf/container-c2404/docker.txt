@@ -1,0 +1,24 @@
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+245c91b0e5fd: Pulling fs layer
+245c91b0e5fd: Verifying Checksum
+245c91b0e5fd: Download complete
+245c91b0e5fd: Pull complete
+Digest: sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+Status: Downloaded newer image for ubuntu:24.04
+debconf: delaying package configuration, since apt-utils is not installed
+PASS  L3.c2404.clone  Perintah README: apt install git + git clone ke ~/.ees/src 
+PASS  L3.c2404.root_refused  install.sh menolak dijalankan sebagai root 
+INFO  L3.c2404.sandbox_in_container  Sandbox di dalam container (tergantung izin container, bukan kit) sys.sandbox=PASS install_rc=0
+PASS  L3.c2404.install.rc  install.sh --yes --profile std dari OS kosong: rc 0, 31 detik 
+PASS  L3.c2404.doctor  ees doctor: tidak ada FAIL selain sandbox container 
+PASS  L3.c2404.claude  Claude Code terpasang: 2.1.332 (Claude Code) 
+PASS  L3.c2404.deps  Paket sistem terpasang lewat apt (bwrap, socat, rg, jq, python3, unzip, xz) 
+PASS  L3.c2404.interactive_path  Terminal baru (bash interaktif) menemukan ees dan claude 
+PASS  L3.c2404.node  Node ruang user terpasang dengan checksum cocok: v24.24.0 
+PASS  L3.c2404.rea  REA 7.0.0 siap dipakai 
+PASS  L3.c2404.new  ees new membuat proyek 
+PASS  L3.c2404.selftest  ees selftest: selftest guard: 323 fixture, 0 gagal -> ALL PASS 
+PASS  L3.c2404.project.guardrails  ees doctor proyek: guardrail, hook utuh dan selftest PASS 
+PASS  L3.c2404.idempotent  install.sh kedua kali: hasil sama, blok PATH tetap satu 
+PASS  L3.c2404.uninstall  install.sh --uninstall: blok PATH dan perintah ees hilang 
