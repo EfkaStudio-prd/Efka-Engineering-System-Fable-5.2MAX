@@ -63,6 +63,25 @@ WARN: login Claude Code, terpisah dari login OpenCode). Skor CI resmi kit
 tetap hanya yang tertulis di cabang `ci-evidence` - catatan ini adalah
 bukti penerapan lokal, bukan pengganti scorecard.
 
+## Pembaruan model routing (2026-12-14)
+
+9Router di mesin penerapan di-upgrade `0.5.119` → `0.6.2` (image dipin,
+backup pra-upgrade disimpan). Sumopod didaftarkan sebagai provider
+OpenAI-compatible; 48 dari 53 model yang diimpor benar-benar menjawab chat,
+10 di antaranya sudah diketahui harganya dan dipakai sebagai lapisan paid
+fallback. Enam alias task (`plan`, `build`, `researcher`, `coding`, `re`,
+`craft`) plus dua combo legacy (`claude`, `gemini-efka`) dibangun ulang hanya
+dari model yang lolos uji **chat + tool-calling**. Sebanyak 43 koneksi
+provider yang sudah tidak bisa autentikasi dihapus, 2 koneksi DeepSeek
+dinonaktifkan karena saldo 402 (key tetap disimpan), dan 23 ID model mati
+dinonaktifkan. Hasil: 8/8 alias menjawab chat dan memanggil tool dengan benar.
+OpenCode kemudian di-wire ke gateway sebagai provider `9router` (delapan alias,
+key dibaca dari file terpisah) dan uji end-to-end `opencode run -m
+9router/plan` berhasil memanggil shell tool. Catatan lengkap, inventaris model,
+batasan harga, dan rollback ada di repo penerapan:
+`docs/SUMOPOD-MODEL-MAPPING.md`; bukti:
+`docs/evidence/9router-mapping-20261214.json`.
+
 ## Rencana hardware lanjutan (belum dikerjakan)
 
 RAM maksimum firmware laptop ini 64 GB (2 slot SO-DIMM DDR4-3200) → setelah
