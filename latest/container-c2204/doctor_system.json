@@ -7,7 +7,7 @@
    "id": "sys.os",
    "name": "Sistem operasi",
    "status": "PASS",
-   "detail": "Linux (7.0.0-1020-azure)",
+   "detail": "Linux (7.0.0-1018-aws)",
    "fix": ""
   },
   {
@@ -84,14 +84,14 @@
    "id": "sys.ram",
    "name": "RAM",
    "status": "PASS",
-   "detail": "7.7 GB",
+   "detail": "7.6 GB",
    "fix": ""
   },
   {
    "id": "sys.disk",
    "name": "Ruang disk",
    "status": "PASS",
-   "detail": "11.6 GB bebas",
+   "detail": "15.0 GB bebas",
    "fix": ""
   },
   {
