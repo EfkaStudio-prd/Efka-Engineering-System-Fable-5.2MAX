@@ -1,0 +1,269 @@
+{
+ "suite": "lint",
+ "checks": [
+  {
+   "id": "L0.json",
+   "layer": "L0",
+   "name": "Semua file JSON valid",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.settings.security",
+   "layer": "L0",
+   "name": "settings.json: sandbox ketat, bypass mati, mode aman",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.settings.rules",
+   "layer": "L0",
+   "name": "settings.json: 66 aturan izin berbentuk benar, tidak ada allow yang terlalu lebar",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.settings.hooks",
+   "layer": "L0",
+   "name": "settings.json: empat hook terpasang lewat `bash ... guard.sh <mode>` (tidak bergantung bit eksekusi)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.settings.credentials",
+   "layer": "L0",
+   "name": "settings.json: file dan variabel kredensial disembunyikan dari sandbox",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.settings.denywrite",
+   "layer": "L0",
+   "name": "settings.json: .claude dan .ees tidak bisa ditulis dari sandbox",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.kit.files",
+   "layer": "L0",
+   "name": "Kit berisi 32 file wajib (template, aturan, hook)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.repo.files",
+   "layer": "L0",
+   "name": "Repo berisi 29 file wajib (installer, CLI, docs)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.skills.frontmatter",
+   "layer": "L0",
+   "name": "Skill: 23 skill dengan frontmatter valid",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.skills.set",
+   "layer": "L0",
+   "name": "Skill: 23 skill wajib ada (build, RE, craft, bedah, pendukung, lima tim)",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.skills.human",
+   "layer": "L0",
+   "name": "Skill gate manusia (ship, tool-intake, re-rebuild) tidak bisa dipanggil model",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.agents",
+   "layer": "L0",
+   "name": "Subagent: 4 subagent valid dan tidak bisa mengedit file",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.rules",
+   "layer": "L0",
+   "name": "Rules: frontmatter paths valid",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.xref.skills",
+   "layer": "L0",
+   "name": "Rujukan silang: semua nama skill dan subagent yang disebut di docs benar-benar ada",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.xref.claude_md",
+   "layer": "L0",
+   "name": "CLAUDE.md menyebut semua skill dan subagent kit, dan mengimpor AGENTS.md",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.agents_md",
+   "layer": "L0",
+   "name": "AGENTS.md: di bawah 200 baris dan punya semua bagian",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.links",
+   "layer": "L0",
+   "name": "Tautan relatif di semua Markdown mengarah ke file yang ada",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.shell.syntax",
+   "layer": "L0",
+   "name": "Semua skrip shell lolos bash -n",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.shell.shellcheck",
+   "layer": "L0",
+   "name": "shellcheck tanpa temuan tingkat error",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.python.syntax",
+   "layer": "L0",
+   "name": "Semua file Python lolos kompilasi",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.pins.consistent",
+   "layer": "L0",
+   "name": "Pin versi konsisten antara pins.env dan konfigurasi MCP",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.pins.nolatest",
+   "layer": "L0",
+   "name": "Tidak ada @latest di kit, add-on atau installer",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.addons.consistent",
+   "layer": "L0",
+   "name": "Add-on: daftar di ees, skrip di addons/ dan profil installer cocok",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.version",
+   "layer": "L0",
+   "name": "VERSION berformat semver dan tercatat di CHANGELOG",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.text.hygiene",
+   "layer": "L0",
+   "name": "Teks bersih: LF, newline akhir, tanpa em atau en dash",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.text.nosecrets",
+   "layer": "L0",
+   "name": "Tidak ada pola token atau kunci rahasia di repo",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.text.noleftover",
+   "layer": "L0",
+   "name": "Tidak ada sisa nama lama (ues-, UES-MAX)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.teams",
+   "layer": "L0",
+   "name": "teams.json: enam tim, tiap skill dan subagent yang disebut ada, tiap skill kit punya tim",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.tools.stdlib",
+   "layer": "L0",
+   "name": "Alat tim (lib/eesx, 20 modul) hanya memakai pustaka standar Python",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.harness.docs",
+   "layer": "L0",
+   "name": "docs/HARNESSES.md menjelaskan ketujuh target `ees harness` berikut tingkat guard-nya",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.tools.docs",
+   "layer": "L0",
+   "name": "docs/TEAMS.md menyebut setiap jenis `ees check` (9 jenis)",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  },
+  {
+   "id": "L0.bench.rules",
+   "layer": "L0",
+   "name": "Aturan skor benchmark (bench/RULES.md) sama dengan yang dicatat sebelum run terakhir",
+   "status": "PASS",
+   "critical": true,
+   "detail": ""
+  },
+  {
+   "id": "L0.bench.errata",
+   "layer": "L0",
+   "name": "Setiap checker benchmark yang dikoreksi (11 dari 15) punya versi asli dan dijelaskan di bench/ERRATA.md",
+   "status": "PASS",
+   "critical": false,
+   "detail": ""
+  }
+ ]
+}
