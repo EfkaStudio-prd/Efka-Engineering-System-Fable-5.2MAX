@@ -86,6 +86,14 @@ if ($gl) {
     Add-Section 'gitleaks' 'INFO' 'gitleaks not on PATH - install Gitleaks.Gitleaks (winget) to enable history scan' @()
 }
 
+# YARA capability: yara-python lives in WSL (no wheel for Python 3.15 here). INFO when WSL is absent.
+$wslYara = & wsl.exe -d Ubuntu-24.04 -u efka -- python3 -c "import yara; print(yara.__version__)" 2>&1
+if ($LASTEXITCODE -eq 0 -and "$wslYara" -match '^\d+\.\d+\.\d+') {
+    Add-Section 'yara' 'OK' ('yara-python ' + "$wslYara".Trim() + ' via WSL (Windows wrapper: scripts/yara-scan.ps1)') @()
+} else {
+    Add-Section 'yara' 'INFO' 'yara-python not reachable (install in WSL: python3 -m pip install yara-python)' @("$wslYara")
+}
+
 # execution boundary: preflight only (fails closed at run time, not at gate time)
 $sandboxRunner = Join-Path $PSScriptRoot 'sandbox-run.ps1'
 if (-not (Test-Path -LiteralPath $sandboxRunner)) {

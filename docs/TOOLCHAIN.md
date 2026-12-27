@@ -23,6 +23,7 @@ PS 5.1 (Windows) tetap didukung: skrip core sengaja kompatibel agar bisa jalan d
 | `rg` | pencarian teks cepat | `winget install BurntSushi.ripgrep.MSVC` | `winget uninstall …` |
 | `gitleaks` | scan secret di history git (seksi `gitleaks` di `verify-all`) | `winget install Gitleaks.Gitleaks` / binary ke `~/.local/bin` | `winget uninstall Gitleaks.Gitleaks` |
 | `osv-scanner` | scan kerentanan dependency terpasang | `winget install Google.OSVScanner` / binary ke `~/.local/bin` | `winget uninstall Google.OSVScanner` |
+| `yara-python` | aturan YARA untuk triage/klasifikasi binary (seksi `yara` di `verify-all`) | `python3 -m pip install yara-python` di WSL; dari Windows pakai `scripts/yara-scan.ps1` | `pip uninstall yara-python` |
 | `podman` | sandbox eksekusi (modul, bukan bagian EES) | `apt install podman` di WSL | `apt remove podman` |
 
 ## 3. Sengaja tidak dipasang

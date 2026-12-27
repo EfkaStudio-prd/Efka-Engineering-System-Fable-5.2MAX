@@ -11,17 +11,17 @@
 - **Gate `daily-gate.sh` (WSL):** GREEN.
 - **Skor sistem (audit Codex 2026-12-27):** 87/100; evidence 96/100.
 
-## Gap Terbuka (dari audit 2026-12-27)
+## Gap Terbuka
 
-## Gap Terbuka (sisa setelah P0+P1, 2026-12-27)
+Tidak ada gap terbuka (2026-12-28). Tiga item terakhir ditutup:
 
 | Item | Status |
 |---|---|
-| `yara-python` | BLOCKED — tidak ada wheel utk Python 3.15 Windows; revisit saat wheel rilis |
-| `gbrain` PATH (+`~/.bun/bin`) | Menunggu edit manual Dwi di `~/.codex/config.toml` (guardrail melarang agen) |
-| 9router 0.6.3 → 0.6.5 | DITUNDA oleh Dwi (P2) |
+| `yara-python` | **CLOSED** — 4.5.4 di WSL python3.12; wrapper Windows `scripts/yara-scan.ps1`; seksi `yara` di `verify-all` |
+| 9Router 0.6.5 | **CLOSED** — `/api/version` reports `currentVersion 0.6.5`, `hasUpdate false` |
+| Remote `9Router_Backup` | **CLOSED** — repo privat `EfkaStudio-prd/9Router_Backup`, push OK |
 
-Sudah tertutup 2026-12-27: gitleaks 8.30.1 (Win+WSL, masuk gate), osv-scanner 2.8.1 (Win+WSL), rea-agents 7.2.0, rules `allow` ad-hoc bersih, tag `baseline-20261227`.
+Sudah tertutup 2026-12-27: gitleaks 8.30.1 (Win+WSL, masuk gate), osv-scanner 2.8.1, rea-agents 7.2.0, rules `allow` ad-hoc bersih, tag `baseline-20261227`.
 
 ## Selesai
 
