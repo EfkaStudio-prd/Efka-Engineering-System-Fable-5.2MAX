@@ -13,16 +13,15 @@
 
 ## Gap Terbuka (dari audit 2026-12-27)
 
-| Item | Kategori | Butuh ACC |
-|---|---|---|
-| `gitleaks` MISSING (Win & WSL) | install | Ya |
-| `osv-scanner` MISSING | install | Ya |
-| `rea-agents` 7.1.0 → 7.2.0 | upgrade MCP | Ya |
-| 9router container 0.6.3 → 0.6.5 | upgrade gateway produksi | Ya |
-| `yara-python` MISSING (Windows Python 3.15) | install | Ya |
-| `gbrain` MCP FAIL: PATH tanpa `~/.local/bin` (bun) | config `~/.codex` | Ya |
-| 32 rule `allow` ad-hoc di `rules/default.rules` sisa 24–25 Des | config keamanan | Ya |
-| Tag `baseline-20261227` setelah gate hijau | git tag | Tidak |
+## Gap Terbuka (sisa setelah P0+P1, 2026-12-27)
+
+| Item | Status |
+|---|---|
+| `yara-python` | BLOCKED — tidak ada wheel utk Python 3.15 Windows; revisit saat wheel rilis |
+| `gbrain` PATH (+`~/.bun/bin`) | Menunggu edit manual Dwi di `~/.codex/config.toml` (guardrail melarang agen) |
+| 9router 0.6.3 → 0.6.5 | DITUNDA oleh Dwi (P2) |
+
+Sudah tertutup 2026-12-27: gitleaks 8.30.1 (Win+WSL, masuk gate), osv-scanner 2.8.1 (Win+WSL), rea-agents 7.2.0, rules `allow` ad-hoc bersih, tag `baseline-20261227`.
 
 ## Selesai
 

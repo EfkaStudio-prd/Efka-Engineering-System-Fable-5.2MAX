@@ -21,6 +21,8 @@ PS 5.1 (Windows) tetap didukung: skrip core sengaja kompatibel agar bisa jalan d
 | `jq` | membaca `logs/verify-*.json`, inspeksi JSON | `winget install jqlang.jq` / `apt install jq` | `winget uninstall jqlang.jq` |
 | `gh` | PR/issue/release, bahan menuju CI | `winget install GitHub.cli` | `winget uninstall GitHub.cli` |
 | `rg` | pencarian teks cepat | `winget install BurntSushi.ripgrep.MSVC` | `winget uninstall …` |
+| `gitleaks` | scan secret di history git (seksi `gitleaks` di `verify-all`) | `winget install Gitleaks.Gitleaks` / binary ke `~/.local/bin` | `winget uninstall Gitleaks.Gitleaks` |
+| `osv-scanner` | scan kerentanan dependency terpasang | `winget install Google.OSVScanner` / binary ke `~/.local/bin` | `winget uninstall Google.OSVScanner` |
 | `podman` | sandbox eksekusi (modul, bukan bagian EES) | `apt install podman` di WSL | `apt remove podman` |
 
 ## 3. Sengaja tidak dipasang
