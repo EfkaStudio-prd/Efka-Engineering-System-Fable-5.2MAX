@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret pattern scan (working tree)
+        run: pwsh -NoProfile -File scripts/scan-secrets.ps1
+      - name: Gitleaks history scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Manifest + VERSION sanity
+        run: |
+          jq -e . manifest.json > /dev/null
+          grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' VERSION
+      - name: PowerShell script syntax check
+        run: |
+          for f in scripts/*.ps1; do
+            pwsh -NoProfile -Command "\$null = [System.Management.Automation.Language.Parser]::ParseFile('$PWD/$f', [ref]\$null, [ref]\$err); if (\$err) { Write-Host \$err; exit 1 }"
+          done
