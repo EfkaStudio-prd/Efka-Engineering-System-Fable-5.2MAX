@@ -77,8 +77,14 @@ if (-not $key) {
     $payloadPath = [System.IO.Path]::GetTempFileName()
     try {
         [System.IO.File]::WriteAllText($payloadPath, $payload, (New-Object System.Text.UTF8Encoding($false)))
-        $body = (& curl.exe --fail-with-body --max-time 30 --silent --show-error -X POST -H ('Authorization: Bearer ' + $key) -H 'Content-Type: application/json' --data-binary ('@' + $payloadPath) $respUrl) 2>$null
-        $respExit = $LASTEXITCODE
+        # One retry: a slow upstream must not read as a broken gateway (transient hangs seen 2026-12-27).
+        $body = $null; $respExit = 1
+        foreach ($attempt in 1..2) {
+            $body = (& curl.exe --fail-with-body --max-time 30 --silent --show-error -X POST -H ('Authorization: Bearer ' + $key) -H 'Content-Type: application/json' --data-binary ('@' + $payloadPath) $respUrl) 2>$null
+            $respExit = $LASTEXITCODE
+            if ($respExit -eq 0 -and $body) { break }
+            if ($attempt -lt 2) { Write-Output '9router-local: responses probe attempt 1 failed, retrying once' }
+        }
         Remove-Variable key -ErrorAction SilentlyContinue
         if ($respExit -eq 0 -and $body) {
             try {
