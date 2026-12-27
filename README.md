@@ -113,7 +113,7 @@ irm https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-/main/inst
 curl -fsSL https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-/main/install.sh | bash
 ```
 
-Mulai dari **[docs/INSTALL.md](docs/INSTALL.md)** → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** → **[docs/GATES.md](docs/GATES.md)**.
+Mulai dari **[docs/INSTALL.md](docs/INSTALL.md)** → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** → **[docs/GATES.md](docs/GATES.md)**. Dokumentasi lengkap ekosistem (paper): **[PAPER.md](PAPER.md)**.
 
 ## Isi Repo
 
