@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Secret pattern scan (working tree)
-        run: pwsh -NoProfile -File scripts/scan-secrets.ps1
+        run: pwsh -NoProfile -File scripts/scan-secrets.ps1 -Paths $PWD
       - name: Gitleaks history scan
         uses: gitleaks/gitleaks-action@v2
         env:
