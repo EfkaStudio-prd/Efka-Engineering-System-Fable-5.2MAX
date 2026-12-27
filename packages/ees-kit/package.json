@@ -1,0 +1,11 @@
+{
+	"name": "ees-kit",
+	"version": "2.4.0",
+	"keywords": ["pi-package"],
+	"description": "Efka Engineering System agent kit: system-doctor skill for running and interpreting the EES gates.",
+	"license": "MIT",
+	"private": true,
+	"pi": {
+		"skills": ["./skills"]
+	}
+}
