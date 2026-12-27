@@ -29,6 +29,4 @@ jobs:
           grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' VERSION
       - name: PowerShell script syntax check
         run: |
-          for f in scripts/*.ps1; do
-            pwsh -NoProfile -Command "\$null = [System.Management.Automation.Language.Parser]::ParseFile('$PWD/$f', [ref]\$null, [ref]\$err); if (\$err) { Write-Host \$err; exit 1 }"
-          done
+          pwsh -NoProfile -Command 'Get-ChildItem scripts/*.ps1 | ForEach-Object { $t=$null; $e=$null; $null=[System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$t, [ref]$e); if ($e) { $e | ForEach-Object { Write-Host $_.Message }; exit 1 }; Write-Host ("OK " + $_.Name) }'
