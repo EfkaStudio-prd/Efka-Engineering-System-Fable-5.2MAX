@@ -1,0 +1,11 @@
+# Gitleaks config for the EES hub.
+# Scope: history + working tree of this repo. Keep allowlists PATH-NARROW and justified;
+# never disable a rule globally.
+title = "EES hub"
+
+[[allowlists]]
+description = "Upstream Fable-5.2MAX benchmark fixtures: content hashes in a manifest and an intentionally dummy SECRET literal."
+paths = [
+  '''bench/results/2026-12-06-dev1/MANIFEST\.json''',
+  '''tools/scenarios\.py''',
+]
