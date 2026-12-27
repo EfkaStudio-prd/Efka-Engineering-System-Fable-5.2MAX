@@ -1,113 +1,147 @@
-# Efka Engineering System
+# Efka Engineering System (EES)
 
-Lapisan kontrol untuk pekerjaan engineering di mesin mana pun: memeriksa kesiapan, menegakkan
-invarian, menjalankan perintah di dalam batas, menyediakan kontrak kerja, dan mencatat bukti.
-**Berdiri sendiri** - semua sistem lain (gateway model, eval, agen) adalah *modul* yang
-diverifikasi, bukan diinstal.
+> Lapisan kontrol engineering siap produksi: gerbang verifikasi, batas eksekusi, admission control,
+> dan bukti kerja — untuk mesin mana pun, berdiri sendiri, tanpa kredensial di repo.
 
-```
-Windows   : irm https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-System/main/install.ps1 | iex
-Linux/WSL : curl -fsSL https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-System/main/install.sh | bash
-```
+![status](https://img.shields.io/badge/gate-verify--all%20OK%206%2F6-brightgreen) ![version](https://img.shields.io/badge/version-2.4.0-blue) ![baseline](https://img.shields.io/badge/baseline-20261227-informational) ![license platform](https://img.shields.io/badge/platform-Windows%20%7C%20WSL2-lightgrey)
 
-Mulai dari **[docs/INSTALL.md](docs/INSTALL.md)**, lalu **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+**EES bukan aplikasi.** EES adalah *fondasi kerja* untuk agen AI + manusia: memeriksa kesiapan
+toolchain, menegakkan invarian, menjalankan perintah di dalam sandbox yang fail-closed, dan
+mencatat bukti bahwa pekerjaan benar-benar lulus uji — bukan sekadar klaim "done".
 
 ---
 
-## 1. Apa yang ada di dalam
+## Cara EES Bekerja
 
-| Komponen | Fungsi | Bukti kerja |
+```mermaid
+flowchart LR
+    T[Task / Brief] --> A[admit-task.ps1<br/>Admission Control]
+    A -->|kontrak valid| S[sandbox-run.ps1<br/>Podman rootless]
+    A -->|kontrak lemah| X[BLOCKED]
+    S --> G[verify-all.ps1<br/>Gerbang Utama]
+    G -->|FAIL=0| E[Evidence Receipt<br/>logs/verify-*.json]
+    G -->|FAIL| R[Perbaiki, ulangi]
+    R --> S
+    E --> M[(Vault / STATE.md<br/>Memori G8)]
+
+    style X fill:#f4cccc,color:#7a0c0c
+    style G fill:#d9ead3,color:#274e13
+    style E fill:#d0e0e3,color:#123f47
+```
+
+Alur minimal: **kontrak kerja dulu** (goal, scope, acceptance, stop-condition), baru eksekusi
+di dalam batas, lalu gerbang memutuskan. Tidak ada jalur pintas — kapabilitas yang tidak
+didukung berhenti dengan `BLOCKED`, bukan fallback diam-diam.
+
+## Arsitektur Satu Halaman
+
+```mermaid
+flowchart TB
+    subgraph WIN["Windows Host"]
+        CODEX[Codex CLI 0.180<br/>Primary Orchestrator]
+        HUB["Repo Hub (EES)<br/>scripts · githooks · docs"]
+        HOOKS[githooks pre-commit<br/>penjaga rahasia]
+    end
+
+    subgraph WSL["WSL2 (Ubuntu 24.04)"]
+        PI[pi coding agent<br/>workbench/worker]
+        PODMAN[Podman rootless<br/>sandbox eksekusi]
+        GW["9Router Gateway :20128<br/>196 model via 1 endpoint"]
+    end
+
+    subgraph GATE["Dua Gerbang"]
+        V["verify-all.ps1<br/>doctor · secrets · gitleaks<br/>sandbox · adapters · integrations"]
+        D["daily-gate.sh<br/>gateway · disk · vault · arsip"]
+    end
+
+    subgraph CLOUD["Cadangan & Bukti"]
+        GH[GitHub<br/>repo ini]
+        VAULT[(Obsidian Vault<br/>task-log & status)]
+    end
+
+    CODEX --> HUB
+    HUB --> HOOKS
+    CODEX --> GW
+    PI --> GW
+    PI --> PODMAN
+    HUB --> V
+    PI --> D
+    V --> GH
+    D --> VAULT
+    GW --- PI
+```
+
+Setiap kotak **modul** (gateway, MCP, add-on) diverifikasi lewat `adapters/<nama>/verify.ps1`
+dan muncul sebagai seksi terpisah di gerbang — dipakai, bukan dikelola. EES tidak memasang
+Podman dan tidak mengubah konfigurasinya; Podman hilang = eksekusi `BLOCKED`.
+
+## Struktur Validasi (Gerbang)
+
+| Seksi gerbang | Yang diperiksa | Bukti |
 |---|---|---|
-| `core/scripts/system-doctor.ps1` | kesiapan toolchain, surface agen, MCP, repo, file kredensial, disk | exit code + tabel per item |
-| `core/scripts/verify-all.ps1` | gate: doctor + secrets + preflight sandbox + setiap `adapters/*/verify.ps1` | `logs/verify-<ts>.json`, retensi 60 run |
-| `core/scripts/sandbox-run.ps1` | **batas eksekusi**: image dipin, tanpa jaringan, rootfs read-only, satu mount, non-root, limit memori/CPU/PID, timeout | `logs/sandbox/*.json` per run |
-| `core/scripts/admit-task.ps1` | **admission control**: menolak kontrak tanpa goal teruji, scope, acceptance, stop_condition, limit, trust profile | `logs/jobs/<job_id>/state.json` |
-| `core/scripts/scan-secrets.ps1` | pemindai kredensial (nama file + isi) | exit 1 saat menemukan |
-| `core/scripts/validate-review.ps1` | menegakkan kontrak review + kecocokan dengan receipt | exit 1 + daftar pelanggaran |
-| `core/scripts/New-EfkaProject.ps1` | proyek baru: AGENTS.md, `.gitignore`, `.gitattributes`, `check.ps1`, commit + tag | repo langsung patuh baseline |
-| `core/githooks/pre-commit` | penjaga rahasia untuk setiap commit | commit berisi kredensial ditolak |
-| `core/templates/` | `TASK_CONTRACT`, `EVIDENCE_RECEIPT`, `HANDOFF`, `review-output.schema.json`, `AGENTS.project.md` | dipakai sebelum/selama/sesudah kerja |
-| `core/tests/` | self-test batas eksekusi (10 kasus) + admission kontrak (5 kasus) | 15/15 hijau atau gate FAIL |
-| `integrations/understand-anything/` | **add-on opt-in**: 9 skill peta kode (upstream MIT, dipin, tidak di-vendor) | `integration:understand-anything` di gate |
-| `skills/efka-system-doctor` | skill agen untuk menjalankan & menafsirkan gate | dipasang ke surface agen yang terdeteksi |
-| `docs/` | INSTALL, ARCHITECTURE, MODULES, GATES, SANDBOX, CONTRACTS, ADDONS, MEMORY, TOOLCHAIN, SCORE, GEMS | rujukan kerja |
+| `doctor` | toolchain, surface agen, MCP, repo, kredensial, disk | exit code + tabel |
+| `secrets` | pola kredensial file+isi | exit 1 saat ketemu |
+| `gitleaks` | rahasia di **seluruh history git** | exit 1 + laporan |
+| `sandbox` | Podman rootless + image ter-pin siap | preflight JSON |
+| `adapters/*` | modul khusus host (mis. `9router-local`) | health/models/responses probe |
+| `integrations/*` | add-on opt-in (mis. understand-anything) | versi + pin + jumlah skill |
 
-## 2. Prinsip
+Aturan status: **selesai = gate hijau + output teramati**. `PASS / FAIL / NOT_CHECKED / NOT_RUN`
+— tanpa bukti bukan temuan, klaim tes wajib cocok dengan receipt sistem.
 
-1. **Berdiri sendiri.** `core/` tidak tahu nama host, path pengguna, atau produk tertentu.
-   Yang khusus mesin hidup di `adapters/` dan tidak ikut tercopy ke mesin lain.
-2. **Tidak ada kredensial di repo.** Semua dari environment (`secrets.example.env`).
-3. **Gerbang, bukan opini.** "Selesai" = gate hijau + tes teramati, bukan kalimat "done".
-4. **Fail-closed.** Kapabilitas tak didukung = `BLOCKED`, bukan fallback diam-diam.
-5. **Satu sumber kebenaran.** Instalasi dihasilkan dari repo ini; tidak ada salinan manual.
-6. **Tanpa bukti bukan temuan.** Finding review wajib menyertakan kutipan/output, dan klaim tes
-   harus cocok dengan receipt yang dihasilkan sistem.
+## Kegunaan & Fungsi
 
-## 3. Struktur
+| Kebutuhan | Yang disediakan EES |
+|---|---|
+| Memastikan mesin siap kerja | `system-doctor.ps1` — 20+ pemeriksaan toolchain/MCP/repo |
+| Mencegah commit bocor | `githooks/pre-commit` + `scan-secrets.ps1` + `gitleaks` |
+| Menahan eksekusi liar | `sandbox-run.ps1` — tanpa jaringan, rootfs read-only, non-root, limit resource |
+| Menolak tugas tanpa kontrak | `admit-task.ps1` — goal/scope/acceptance/stop-condition wajib |
+| Membuktikan "selesai" | `verify-all.ps1` + receipt JSON (retensi 60 run) |
+| Meninjau keluaran review | `validate-review.ps1` + `review-output.schema.json` |
+| Proyek baru langsung patuh | `New-EfkaProject.ps1` — scaffold + hook + tag baseline |
+| Peta kode | add-on [understand-anything](docs/ADDONS.md) — 9 skill, opt-in |
 
-```
-install.ps1 / install.sh     bootstrapper 1-klik (Windows / Unix)
-manifest.json · VERSION      daftar komponen, invarian, versi
-core/
-  scripts/                   doctor · gate · sandbox-run · admit-task · secret-scan · validate-review · scaffold
-  githooks/                  secret guard
-  templates/                 kontrak kerja + schema review + AGENTS proyek
-  tests/                     self-test batas eksekusi
-skills/                      skill agen yang ikut dipasang
-docs/                        INSTALL · ARCHITECTURE · MODULES · GATES · SANDBOX · CONTRACTS · ADDONS · MEMORY · TOOLCHAIN · SCORE · GEMS
-adapters/                    lapisan khusus host/modul (tidak tercopy, tidak wajib)
-integrations/                add-on pihak ketiga: wrapper opt-in + verifikasi (isi upstream tidak di-vendor)
-```
-
-## 4. Modul, bukan bagian sistem
-
-EES **tidak** memasang atau mengonfigurasi gateway model atau eval harness. Cara memverifikasinya
-ada di [docs/MODULES.md](docs/MODULES.md): satu folder `adapters/<nama>/verify.ps1` di mesinmu,
-otomatis dijalankan gate. Status modul muncul sebagai `adapter:<nama>`, terpisah dari status EES.
-
-Satu-satunya runtime yang **dipakai** (bukan dikelola) adalah rootless Podman di WSL untuk batas
-eksekusi: EES tidak memasang Podman, tidak menarik image, dan tidak mengubah konfigurasinya. Bila
-Podman atau image tidak ada, eksekusi berhenti dengan `BLOCKED`.
-
-## 4b. Add-on: Understand-Anything
-
-Kategori ketiga setelah core dan modul: **add-on** = konten agen pihak ketiga yang dipasang hanya
-kalau kamu minta. Yang disimpan di repo ini cuma wrapper-nya; isi upstream tidak di-vendor.
+## Instalasi
 
 ```powershell
-# peta kode interaktif: 9 skill (understand, understand-chat, understand-diff, ...)
-powershell -File "$HOME\Efka Engineering System\integrations\understand-anything\install.ps1" -DryRun
-powershell -File "$HOME\Efka Engineering System\integrations\understand-anything\install.ps1" -Yes
+# Windows
+irm https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-/main/install.ps1 | iex
+```
+```bash
+# Linux / WSL
+curl -fsSL https://raw.githubusercontent.com/EfkaStudio-prd/Efka-Engineering-/main/install.sh | bash
 ```
 
-Tanpa `-Yes` installer keluar `2` (BLOCKED). Pin commit upstream dicek oleh `verify.ps1`; drift =
-FAIL. Aturan lengkap: [docs/ADDONS.md](docs/ADDONS.md).
+Mulai dari **[docs/INSTALL.md](docs/INSTALL.md)** → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** → **[docs/GATES.md](docs/GATES.md)**.
 
-## 5. Perintah yang sering dipakai
+## Isi Repo
 
-```powershell
-# gate lengkap (+ uji batas eksekusi dan admission)
-powershell -ExecutionPolicy Bypass -File "$HOME\Efka Engineering System\scripts\verify-all.ps1" -DeepSandbox
+| Komponen | Fungsi |
+|---|---|
+| `scripts/` | doctor · gate · sandbox-run · admit-task · secret-scan · validate-review · scaffold |
+| `githooks/` | secret guard pre-commit (dipasang via `core.hooksPath`) |
+| `templates/` | TASK_CONTRACT · EVIDENCE_RECEIPT · HANDOFF · review-output.schema.json |
+| `tests/` | self-test batas eksekusi (10 kasus) + admission (5 kasus) — 15/15 hijau atau gate FAIL |
+| `adapters/` | lapisan khusus host/modul — tidak tercopy ke mesin lain |
+| `integrations/` | add-on pihak ketiga (wrapper opt-in, upstream tidak di-vendor) |
+| `skills/` | skill agen `efka-system-doctor` |
+| `docs/` | INSTALL · ARCHITECTURE · MODULES · GATES · SANDBOX · CONTRACTS · ADDONS · MEMORY · TOOLCHAIN · SCORE · GEMS |
 
-# admission kontrak sebelum kerja, lalu jalankan perintah di dalam batas
-powershell -ExecutionPolicy Bypass -File "$HOME\Efka Engineering System\scripts\admit-task.ps1" -Path .\docs\tasks\20261028-add-login.md
-powershell -ExecutionPolicy Bypass -File "$HOME\Efka Engineering System\scripts\sandbox-run.ps1" `
-  -Command 'npm ci && npm test' -WorkDir 'C:\Projects\my-api' -WorkWrite -TimeoutSec 600 -MemoryMB 2048
+## Prinsip
 
-# proyek baru yang langsung patuh baseline
-powershell -ExecutionPolicy Bypass -File "$HOME\Efka Engineering System\scripts\New-EfkaProject.ps1" `
-  -Path 'C:\Projects\my-api' -Name 'My API' -Kind node
+1. **Berdiri sendiri** — `core/` tidak tahu nama host atau path pengguna.
+2. **Tidak ada kredensial di repo** — semua dari environment / file ACL-restricted di luar repo.
+3. **Gerbang, bukan opini** — "selesai" didefinisikan oleh exit code, bukan kalimat.
+4. **Fail-closed** — kapabilitas tak didukung = `BLOCKED`.
+5. **Satu sumber kebenaran** — status hanya di hub (`docs/STATE.md`), modul diverifikasi bukan diinstal.
+6. **Tanpa bukti bukan temuan** — finding wajib bawa kutipan/output.
 
-# validasi keluaran review sebelum merge
-Get-Content .\review.json -Raw | powershell -File "$HOME\Efka Engineering System\scripts\validate-review.ps1"
-```
+## Status & Batas
 
-## 6. Status dan batas
-
-- Skor **manajemen sistem 85/100**, **kematangan harness engineering ±70/100** (naik dari 52
-  setelah batas eksekusi, receipt otomatis, dan admission kontrak ada dan diuji 15 kasus). Rincian:
-  [docs/SCORE.md](docs/SCORE.md).
-- Sudah ada: eksekusi terisolasi dengan limit, receipt otomatis, admission kontrak, gate yang
-  memeriksa ketiganya.
-- Belum ada: pemantauan scope otomatis, reviewer independen, eval matrix, CI.
-- Lisensi belum ditetapkan. Tambahkan `LICENSE` sebelum dipakai pihak lain.
+- Versi saat ini: **2.4.0** (commit log: admission control → contracts selftest → execution
+  boundary → Understand-Anything → gitleaks gate section).
+- Dikembangkan dan diverifikasi pada satu host produksi (Windows + WSL2). Podman hanya diuji
+  rootless di WSL. Kontribusi: jalankan `verify-all.ps1` sampai hijau sebelum propose perubahan.
+- Bacaan lebih lanjut: [docs/SCORE.md](docs/SCORE.md) (metode skor), [docs/MODULES.md](docs/MODULES.md)
+  (cara memverifikasi modul), [docs/SANDBOX.md](docs/SANDBOX.md) (jaminan batas eksekusi).
