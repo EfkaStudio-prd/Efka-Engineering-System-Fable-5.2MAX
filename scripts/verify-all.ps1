@@ -75,6 +75,17 @@ $secretPaths = (@($HubRoot) + $Repos) -join ','
 $secretArgs = @('-Paths', $secretPaths)
 Invoke-Child -Name 'secrets' -ScriptPath (Join-Path $PSScriptRoot 'scan-secrets.ps1') -ScriptArgs $secretArgs
 
+# gitleaks history scan on the hub itself (skipped INFO when binary absent)
+$gl = Get-Command gitleaks -ErrorAction SilentlyContinue
+if ($gl) {
+    $glOut = @(& gitleaks detect --source (Split-Path $PSScriptRoot -Parent) --no-banner --redact --report-format json --report-path (Join-Path $env:TEMP ('gitleaks-' + [guid]::NewGuid() + '.json')) 2>&1 | ForEach-Object { $_.ToString() })
+    $glCode = $LASTEXITCODE
+    if ($glCode -eq 0) { Add-Section 'gitleaks' 'OK' 'no secrets in hub history' @($glOut | Select-Object -Last 1) }
+    else { Add-Section 'gitleaks' 'FAIL' ("exit=$glCode; findings written to temp report") @($glOut | Select-Object -Last 3) }
+} else {
+    Add-Section 'gitleaks' 'INFO' 'gitleaks not on PATH - install Gitleaks.Gitleaks (winget) to enable history scan' @()
+}
+
 # execution boundary: preflight only (fails closed at run time, not at gate time)
 $sandboxRunner = Join-Path $PSScriptRoot 'sandbox-run.ps1'
 if (-not (Test-Path -LiteralPath $sandboxRunner)) {
